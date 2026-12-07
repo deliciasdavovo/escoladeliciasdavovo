@@ -539,11 +539,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Entregar o café e seguir para outra mesa como se tudo estivesse pronto.",
         "quiz": [
           "O café chegou e o pão está pendente. A chapa não informa um prazo exato. Como agir?",
-          null,
-          "Dizer que deve chegar em dois minutos.|Informar que vai verificar, acompanhar e retornar com uma atualização.|Esperar o pão ficar pronto para só então falar com o cliente.",
-          1,
-          "O cliente não precisa descobrir sozinho que há uma pendência; atualize sem inventar prazo.",
-          null
+          "Informar que vai verificar, acompanhar e retornar com uma atualização.",
+          "Dizer que deve chegar em dois minutos.",
+          "Esperar o pão ficar pronto para só então falar com o cliente.",
+          "O cliente não precisa descobrir sozinho que há uma pendência; atualize sem inventar prazo."
         ]
       },
       {
@@ -561,11 +560,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Só atender quem levanta a mão ou chama “garçom”.",
         "quiz": [
           "Uma cliente olha para você uma vez enquanto conversa. Qual é o próximo passo?",
-          null,
-          "Fazer contato visual e observar se há sinal de solicitação; confirmar discretamente se necessário.|Levar a conta, pois provavelmente quer pagar.|Interromper a conversa para anotar algo.",
-          0,
-          "Observe e confirme; não transforme um sinal ambíguo em ordem.",
-          null
+          "Fazer contato visual e observar se há sinal de solicitação; confirmar discretamente se necessário.",
+          "Levar a conta, pois provavelmente quer pagar.",
+          "Interromper a conversa para anotar algo.",
+          "Observe e confirme; não transforme um sinal ambíguo em ordem."
         ]
       },
       {
@@ -583,11 +581,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Atender tudo na ordem em que enxergou, sem avisar ninguém.",
         "quiz": [
           "Duas mesas precisam de você e um colega está disponível. Como evitar que uma fique esquecida?",
-          null,
-          "Fazer tudo sozinho pela ordem de chegada.|Pedir ao colega que cuide das duas sem explicar nada.|Combinar uma demanda específica, reconhecer a outra e acompanhar o encaminhamento.",
-          2,
-          "Uma divisão clara preserva responsabilidades e evita duplicidade.",
-          null
+          "Combinar uma demanda específica, reconhecer a outra e acompanhar o encaminhamento.",
+          "Fazer tudo sozinho pela ordem de chegada.",
+          "Pedir ao colega que cuide das duas sem explicar nada.",
+          "Uma divisão clara preserva responsabilidades e evita duplicidade."
         ]
       },
       {
@@ -605,11 +602,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Ignorar a cliente até terminar todo o lançamento ou abandonar a comanda no meio.",
         "quiz": [
           "A cliente chegou enquanto você confirma uma observação importante. O melhor é:",
-          null,
-          "Reconhecer a chegada brevemente e concluir a confirmação antes de atendê-la.|Parar de ouvir o primeiro cliente para atender a chegada.|Não estabelecer contato até estar livre.",
-          0,
-          "Acolhimento e concentração podem coexistir.",
-          null
+          "Reconhecer a chegada brevemente e concluir a confirmação antes de atendê-la.",
+          "Parar de ouvir o primeiro cliente para atender a chegada.",
+          "Não estabelecer contato até estar livre.",
+          "Acolhimento e concentração podem coexistir."
         ]
       },
       {
@@ -627,11 +623,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Trazer vários pratos e ocupar toda a mesa sem perguntar.",
         "quiz": [
           "Uma mesa recebeu salgados para compartilhar. O que é mais adequado?",
-          null,
-          "Trazer automaticamente um prato por cadeira.|Perguntar se desejam pratinhos e trazer a quantidade solicitada.|Esperar sempre que alguém peça.",
-          1,
-          "Oferecer com contexto e confirmar é o meio-termo entre passividade e invasão.",
-          null
+          "Perguntar se desejam pratinhos e trazer a quantidade solicitada.",
+          "Trazer automaticamente um prato por cadeira.",
+          "Esperar sempre que alguém peça.",
+          "Oferecer com contexto e confirmar é o meio-termo entre passividade e invasão."
         ]
       }
     ]
@@ -662,11 +657,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Esperar faltar um item para procurar, interrompendo o atendimento.",
         "quiz": [
           "Há copos suficientes, mas faltam guardanapos antes de abrir. O que fazer?",
-          null,
-          "Abrir e buscar só após o primeiro pedido.|Esconder a falta para não atrasar a abertura.|Sinalizar a falta e providenciar reposição conforme a organização da unidade.",
-          2,
-          "A preparação é uma tarefa operacional, não uma reação ao problema.",
-          null
+          "Sinalizar a falta e providenciar reposição conforme a organização da unidade.",
+          "Abrir e buscar só após o primeiro pedido.",
+          "Esconder a falta para não atrasar a abertura.",
+          "A preparação é uma tarefa operacional, não uma reação ao problema."
         ]
       },
       {
@@ -684,11 +678,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Dar três voltas separadas sem necessidade ou carregar louça usada junto de itens prontos para servir.",
         "quiz": [
           "Ao voltar de uma mesa, você vê pratos usados e uma bebida pronta para entregar. Como agir?",
-          null,
-          "Combinar a ordem das tarefas mantendo louça usada separada dos itens de serviço.|Levar tudo na mesma bandeja para ganhar tempo.|Ignorar uma das demandas até o fim do turno.",
-          0,
-          "Economia de percurso nunca deve comprometer higiene e segurança.",
-          null
+          "Combinar a ordem das tarefas mantendo louça usada separada dos itens de serviço.",
+          "Levar tudo na mesma bandeja para ganhar tempo.",
+          "Ignorar uma das demandas até o fim do turno.",
+          "Economia de percurso nunca deve comprometer higiene e segurança."
         ]
       },
       {
@@ -706,11 +699,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Sair depressa e descobrir o destino de cada item no salão.",
         "quiz": [
           "A bandeja está cheia e uma xícara quente instável. A melhor decisão é:",
-          null,
-          "Andar bem devagar com tudo.|Reorganizar ou dividir a entrega antes de sair.|Pedir ao cliente para retirar o item no balcão sem orientação.",
-          1,
-          "A estabilidade precisa ser resolvida antes do deslocamento.",
-          null
+          "Reorganizar ou dividir a entrega antes de sair.",
+          "Andar bem devagar com tudo.",
+          "Pedir ao cliente para retirar o item no balcão sem orientação.",
+          "A estabilidade precisa ser resolvida antes do deslocamento."
         ]
       },
       {
@@ -728,11 +720,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Guardar onde houver espaço e confiar que todos encontrem.",
         "quiz": [
           "O local habitual está lotado e chegou mais material. O que fazer?",
-          null,
-          "Guardar onde couber sem avisar.|Trocar todos os endereços por conta própria.|Combinar o excedente com a liderança e registrar onde ficará.",
-          2,
-          "Um endereço temporário também precisa ser conhecido.",
-          null
+          "Combinar o excedente com a liderança e registrar onde ficará.",
+          "Guardar onde couber sem avisar.",
+          "Trocar todos os endereços por conta própria.",
+          "Um endereço temporário também precisa ser conhecido."
         ]
       },
       {
@@ -750,11 +741,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Convidar a família a se sentar e limpar depois, entre os clientes.",
         "quiz": [
           "A mesa vazia está com migalhas e uma família chega. Você deve:",
-          null,
-          "Orientar a família a aguardar brevemente enquanto prepara a mesa.|Sentá-la e passar o pano entre os clientes.|Dizer que a mesa está ocupada sem explicar.",
-          0,
-          "O atendimento começa também na comunicação sobre a espera.",
-          null
+          "Orientar a família a aguardar brevemente enquanto prepara a mesa.",
+          "Sentá-la e passar o pano entre os clientes.",
+          "Dizer que a mesa está ocupada sem explicar.",
+          "O atendimento começa também na comunicação sobre a espera."
         ]
       }
     ]
@@ -785,11 +775,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Deduzir pela aparência e servir para não atrasar.",
         "quiz": [
           "Há dois produtos iguais visualmente e apenas um tem observação importante. Você deve:",
-          null,
-          "Entregar ambos e perguntar se estão certos.|Conferir a identificação com o responsável pela preparação antes de servir.|Escolher pelo lado em que estão na bancada.",
-          1,
-          "Dúvidas de identificação devem ser resolvidas antes da entrega.",
-          null
+          "Conferir a identificação com o responsável pela preparação antes de servir.",
+          "Entregar ambos e perguntar se estão certos.",
+          "Escolher pelo lado em que estão na bancada.",
+          "Dúvidas de identificação devem ser resolvidas antes da entrega."
         ]
       },
       {
@@ -807,11 +796,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Responder “já está saindo” sem ter conferido.",
         "quiz": [
           "A chapa diz que está em preparo, mas não consegue estimar o tempo. O que falar?",
-          null,
-          "“Dois minutinhos.”|“A chapa está atrasada, não sei de nada.”|“Está em preparo. Ainda não tenho um tempo confirmado, mas vou acompanhar e te atualizar.”",
-          2,
-          "Informação honesta e acompanhamento valem mais que promessa vazia.",
-          null
+          "“Está em preparo. Ainda não tenho um tempo confirmado, mas vou acompanhar e te atualizar.”",
+          "“Dois minutinhos.”",
+          "“A chapa está atrasada, não sei de nada.”",
+          "Informação honesta e acompanhamento valem mais que promessa vazia."
         ]
       },
       {
@@ -829,11 +817,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Empurrar os objetos com a mão ou apoiar os cafés no espaço apertado.",
         "quiz": [
           "Não há espaço seguro para a bebida quente. O que fazer?",
-          null,
-          "Pedir licença para que o cliente libere um ponto seguro e aguardar.|Apoiar na beirada enquanto o cliente arruma as coisas.|Mover o celular sem perguntar.",
-          0,
-          "Segurança e respeito vêm antes da pressa.",
-          null
+          "Pedir licença para que o cliente libere um ponto seguro e aguardar.",
+          "Apoiar na beirada enquanto o cliente arruma as coisas.",
+          "Mover o celular sem perguntar.",
+          "Segurança e respeito vêm antes da pressa."
         ]
       },
       {
@@ -851,11 +838,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Dar uma instrução incompleta e esquecer a embalagem.",
         "quiz": [
           "O cliente vai ao caixa, mas o doce para viagem não está pronto. O melhor é:",
-          null,
-          "Deixar o caixa descobrir depois.|Avisar a pendência e combinar quem acompanha a retirada.|Pedir que o cliente volte ao salão e espere sem explicação.",
-          1,
-          "A passagem de responsabilidade precisa ser explícita.",
-          null
+          "Avisar a pendência e combinar quem acompanha a retirada.",
+          "Deixar o caixa descobrir depois.",
+          "Pedir que o cliente volte ao salão e espere sem explicação.",
+          "A passagem de responsabilidade precisa ser explícita."
         ]
       },
       {
@@ -873,11 +859,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Dizer “está tudo tranquilo” e sair.",
         "quiz": [
           "Qual repasse é mais útil?",
-          null,
-          "“Tem uma mesa esperando, acho.”|“Olha o sistema depois.”|“Mesa 4: pão pendente, chapa informada; precisa atualizar o cliente. Você assume?”",
-          2,
-          "Identificação, estado, próximo passo e confirmação permitem continuidade.",
-          null
+          "“Mesa 4: pão pendente, chapa informada; precisa atualizar o cliente. Você assume?”",
+          "“Tem uma mesa esperando, acho.”",
+          "“Olha o sistema depois.”",
+          "Identificação, estado, próximo passo e confirmação permitem continuidade."
         ]
       }
     ]
@@ -908,11 +893,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Listar todos os doces ou insistir em um produto maior.",
         "quiz": [
           "O cliente diz que está com pressa e quer só café. Você deve:",
-          null,
-          "Respeitar a escolha; se houver abertura, fazer uma oferta breve e adequada.|Insistir porque a meta é aumentar a venda.|Listar tudo que está disponível.",
-          0,
-          "A sugestão ajuda quando é útil e o cliente continua decidindo.",
-          null
+          "Respeitar a escolha; se houver abertura, fazer uma oferta breve e adequada.",
+          "Insistir porque a meta é aumentar a venda.",
+          "Listar tudo que está disponível.",
+          "A sugestão ajuda quando é útil e o cliente continua decidindo."
         ]
       },
       {
@@ -930,11 +914,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Dizer “acabou” e encerrar a conversa ou prometer reposição sem confirmação.",
         "quiz": [
           "A cliente queria a torta para dividir entre pessoas. Qual alternativa priorizar?",
-          null,
-          "O produto mais caro, independentemente do tamanho.|Uma opção disponível adequada à ocasião, explicando as diferenças.|Afirmar que a torta voltará em breve.",
-          1,
-          "A necessidade do cliente é o critério para selecionar uma alternativa.",
-          null
+          "Uma opção disponível adequada à ocasião, explicando as diferenças.",
+          "O produto mais caro, independentemente do tamanho.",
+          "Afirmar que a torta voltará em breve.",
+          "A necessidade do cliente é o critério para selecionar uma alternativa."
         ]
       },
       {
@@ -952,11 +935,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Dizer “foi a cozinha” e mandar o cliente procurar o caixa.",
         "quiz": [
           "O erro aconteceu na produção. O cliente fala com você. Como responder?",
-          null,
-          "Explicar que a produção é responsável e ir embora.|Prometer desconto sem autorização.|Reconhecer o transtorno, verificar a comanda e coordenar a correção.",
-          2,
-          "Responsabilidade pelo atendimento é diferente de atribuir culpa.",
-          null
+          "Reconhecer o transtorno, verificar a comanda e coordenar a correção.",
+          "Explicar que a produção é responsável e ir embora.",
+          "Prometer desconto sem autorização.",
+          "Responsabilidade pelo atendimento é diferente de atribuir culpa."
         ]
       },
       {
@@ -974,11 +956,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Responder de longe “já falei que vou aí” ou trocar de tarefa a cada chamado.",
         "quiz": [
           "Um cliente insiste enquanto você confere pedido importante. O que fazer?",
-          null,
-          "Reconhecer, finalizar a conferência e retornar ou coordenar ajuda.|Responder com impaciência para impor ordem.|Largar a conferência e correr para a mesa.",
-          0,
-          "Calma não é lentidão: é manter controle e continuidade.",
-          null
+          "Reconhecer, finalizar a conferência e retornar ou coordenar ajuda.",
+          "Responder com impaciência para impor ordem.",
+          "Largar a conferência e correr para a mesa.",
+          "Calma não é lentidão: é manter controle e continuidade."
         ]
       },
       {
@@ -996,11 +977,10 @@ document.head.appendChild(estiloEscola);
         "pitfall": "Entrar na chapa sem combinar e deixar as mesas sem responsável.",
         "quiz": [
           "A chapa está sobrecarregada; você está responsável pelo salão. Qual ação é melhor?",
-          null,
-          "Ir direto para a chapa e deixar a mesa aguardando.|Comunicar o gargalo, propor apoio autorizado e combinar cobertura.|Ignorar porque não pertence ao seu setor.",
-          1,
-          "Ajuda coordenada mantém o fluxo inteiro funcionando.",
-          null
+          "Comunicar o gargalo, propor apoio autorizado e combinar cobertura.",
+          "Ir direto para a chapa e deixar a mesa aguardando.",
+          "Ignorar porque não pertence ao seu setor.",
+          "Ajuda coordenada mantém o fluxo inteiro funcionando."
         ]
       }
     ]
@@ -1014,28 +994,5 @@ document.head.appendChild(estiloEscola);
     icons[curso.id]=icons[figuras[curso.id]];
     courses.push(curso);
   }
-  const alvo = document.querySelector('#treinamentos .filterbar');
-  if (alvo) {
-    const trilha = document.createElement('section');
-    trilha.setAttribute('aria-label','Nova coleção A Inteligência de Servir');
-    trilha.id='inteligencia-de-servir';
-    trilha.className='is-collection';
-    trilha.innerHTML='<div><span class="small-tag">FORMAÇÃO PRÁTICA · 20 ATITUDES</span><h3>A Inteligência de Servir</h3><p>Aprenda com cenas do nosso salão, balcão e chapa. Compare atitudes, pratique com a liderança e teste suas decisões em 20 aulas.</p></div><button class="action" type="button" id="isOpenTrack">Ver coleção →</button>';
-    alvo.before(trilha);
-    const estilo = document.createElement('style');
-    estilo.textContent='.is-collection{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 25px;margin:15px 0 24px;border:1px solid #d5e2d4;border-radius:14px;background:#edf3e9}.is-collection .small-tag{color:#ad6343}.is-collection h3{font-size:clamp(22px,3vw,29px);letter-spacing:-.045em;color:#25513e;margin:8px 0}.is-collection p{font-size:14px;line-height:1.6;color:#516a59;margin:0;max-width:600px}.is-collection button{min-height:44px;white-space:nowrap;flex-shrink:0}@media(max-width:600px){.is-collection{flex-direction:column;align-items:stretch;padding:20px;gap:15px}.is-collection button{width:100%}}';
-    document.head.appendChild(estilo);
-    document.getElementById('isOpenTrack').addEventListener('click', () => {
-      location.href='inteligencia-de-servir.html';
-    });
-  }
-  const originalOpenCourse=openCourse;
-  openCourse=function(id){
-    const curso=novos.find(c=>c.id===id);
-    if(!curso)return originalOpenCourse.apply(this,arguments);
-    const i=curso.lessons.findIndex((l,i)=>!checked[id+'-'+i]);
-    location.href='inteligencia-de-servir.html#'+curso.lessons[Math.max(i,0)].code;
-  };
-  if(new URLSearchParams(location.search).get('trilha')==='inteligencia-de-servir')location.replace('inteligencia-de-servir.html');
   renderFilters(); renderCards(); updateProgress();
 })();
