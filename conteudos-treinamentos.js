@@ -515,472 +515,492 @@ document.head.appendChild(estiloEscola);
   const novos = [
   {
     "id": "is-presenca",
-    "name": "Olhar de quem serve",
-    "short": "Visão 360°, chegada do cliente, atenção e antecipação.",
+    "name": "Perceber antes de agir",
+    "short": "Perceber antes de agir",
     "category": "Inteligência de Servir",
     "time": 25,
     "tag": "NOVA TRILHA",
     "bg": "#e6ede0",
     "color": "#285341",
-    "summary": "A Inteligência de Servir · 5 microtreinamentos. Pratique atitudes observáveis no salão e no balcão da Delícias da Vovó. Material autoral, em revisão pela gestão.",
+    "summary": "Olhar, escutar e antecipar",
     "lessons": [
       {
         "code": "IS01",
-        "title": "Além da bandeja",
-        "text": "Servir é acompanhar a experiência, não apenas transportar o pedido.",
-        "scene": "Um cliente recebe o café, mas o pão na chapa ainda não chegou. O atendente percebe e verifica a pendência.",
-        "goal": "Observar a entrega completa e encaminhar o que falta.",
+        "title": "Entregou tudo?",
+        "text": "A comanda não termina quando a bandeja fica vazia.",
+        "scene": "Às 8h10, o café já está na mesa 4. O pão na chapa ficou aguardando na cozinha. O cliente não reclama, mas para de beber e olha para a chapa.",
+        "goal": "Leia os itens da comanda antes de sair.",
         "items": [
-          "Conferir se a comanda foi atendida.",
-          "Identificar pendências sem interromper desnecessariamente.",
-          "Confirmar com a área responsável o encaminhamento."
+          "Identificou o item pendente.",
+          "Confirmou com a chapa e retornou à mesa.",
+          "Encerrou somente após confirmar todos os itens."
         ],
-        "task": "Simule a entrega parcial de uma comanda e mostre como acompanhar a pendência.",
-        "pitfall": "Entregar o café e considerar encerrado o atendimento.",
+        "task": "O gestor prepara uma comanda com café e pão, mas entrega apenas o café. O aprendiz precisa identificar a pendência sem ser avisado.",
+        "pitfall": "Entregar o café e seguir para outra mesa como se tudo estivesse pronto.",
         "quiz": [
-          "Você entregou o café, mas ainda falta o pão na chapa. O que faz?",
-          "Confere a pendência e acompanha sua entrega.",
-          "Considera a comanda finalizada.",
-          "Espera o cliente reclamar.",
-          "A responsabilidade continua enquanto houver uma pendência."
+          "O café chegou e o pão está pendente. A chapa não informa um prazo exato. Como agir?",
+          null,
+          "Dizer que deve chegar em dois minutos.|Informar que vai verificar, acompanhar e retornar com uma atualização.|Esperar o pão ficar pronto para só então falar com o cliente.",
+          1,
+          "O cliente não precisa descobrir sozinho que há uma pendência; atualize sem inventar prazo.",
+          null
         ]
       },
       {
         "code": "IS03",
-        "title": "O salão fala",
-        "text": "O cliente costuma demonstrar necessidade antes de pedir ajuda em voz alta.",
-        "scene": "Uma pessoa levanta a cabeça e procura um atendente enquanto você caminha pelo salão.",
-        "goal": "Reconhecer sinais e abordar com discrição.",
+        "title": "Leia os sinais da mesa",
+        "text": "Nem todo cliente chama em voz alta.",
+        "scene": "Uma senhora fecha o cardápio, procura contato visual duas vezes e deixa as mãos sobre a mesa. Você está levando um suco para a mesa ao lado.",
+        "goal": "Observe olhar, cardápio fechado, gesto e mudança de postura.",
         "items": [
-          "Observar o olhar e a postura das pessoas sem presumir necessidades.",
-          "Fazer contato breve e oferecer ajuda.",
-          "Confirmar a necessidade antes de agir."
+          "Percebeu o sinal.",
+          "Finalizou o deslocamento seguro.",
+          "Abordou sem presumir o pedido."
         ],
-        "task": "Um colega interpreta um cliente que procura ajuda sem falar. Identifique o sinal e faça uma abordagem.",
-        "pitfall": "Só olhar para a mesa quando alguém chamar em voz alta.",
+        "task": "Uma pessoa no salão fará um sinal discreto e outra estará apenas conversando. O aprendiz deve distinguir e confirmar sem interromper.",
+        "pitfall": "Só atender quem levanta a mão ou chama “garçom”.",
         "quiz": [
-          "Um cliente procura contato visual. Qual atitude é adequada?",
-          "Reconhecer a pessoa e perguntar se precisa de ajuda.",
-          "Ignorar até que levante a mão.",
-          "Supor que quer a conta e trazê-la.",
-          "A observação deve levar à confirmação, não à adivinhação."
+          "Uma cliente olha para você uma vez enquanto conversa. Qual é o próximo passo?",
+          null,
+          "Fazer contato visual e observar se há sinal de solicitação; confirmar discretamente se necessário.|Levar a conta, pois provavelmente quer pagar.|Interromper a conversa para anotar algo.",
+          0,
+          "Observe e confirme; não transforme um sinal ambíguo em ordem.",
+          null
         ]
       },
       {
         "code": "IS04",
-        "title": "Visão 360°",
-        "text": "Ao concluir uma tarefa, examine o ambiente para perceber outras demandas.",
-        "scene": "Depois de entregar uma comanda, você vê uma mesa aguardando, a entrada com novos clientes e uma bandeja pronta no balcão.",
-        "goal": "Ler o ambiente e escolher prioridades com segurança.",
+        "title": "Escolha a próxima prioridade",
+        "text": "Olhar o salão inteiro antes de escolher o movimento.",
+        "scene": "No sábado, você vê uma bebida quente pronta, uma mesa pedindo conta e um casal chegando. Outro colega está perto da entrada.",
+        "goal": "Pare por um instante em local seguro e varra entrada, mesas e passagens.",
         "items": [
-          "Observar entrada, balcão, mesas e pedidos prontos.",
-          "Identificar o que exige atenção imediata e pedir ajuda se necessário.",
-          "Agir sem abandonar uma tarefa em andamento sem cobertura."
+          "Identificou os três pontos.",
+          "Justificou a prioridade com critério.",
+          "Delegou ou sinalizou retornos sem sumir."
         ],
-        "task": "Durante um minuto, identifique três demandas no salão; explique qual encaminharia primeiro e por quê.",
-        "pitfall": "Fixar o olhar apenas na própria comanda.",
+        "task": "Monte três solicitações simultâneas; peça ao aprendiz que explique a ordem escolhida e coordene uma delas com outra pessoa.",
+        "pitfall": "Atender tudo na ordem em que enxergou, sem avisar ninguém.",
         "quiz": [
-          "Você identifica várias demandas ao mesmo tempo. Como age?",
-          "Escolhe uma prioridade segura e comunica o que precisa de apoio.",
-          "Tenta fazer tudo sozinho ao mesmo tempo.",
-          "Ignora demandas que não sejam da própria mesa.",
-          "A visão global melhora a coordenação, não a improvisação."
+          "Duas mesas precisam de você e um colega está disponível. Como evitar que uma fique esquecida?",
+          null,
+          "Fazer tudo sozinho pela ordem de chegada.|Pedir ao colega que cuide das duas sem explicar nada.|Combinar uma demanda específica, reconhecer a outra e acompanhar o encaminhamento.",
+          2,
+          "Uma divisão clara preserva responsabilidades e evita duplicidade.",
+          null
         ]
       },
       {
         "code": "IS09",
-        "title": "Receber mesmo ocupado",
-        "text": "Reconhecer a chegada não exige interromper um atendimento em andamento.",
-        "scene": "Você está lançando um pedido quando outra cliente entra e olha para o balcão.",
-        "goal": "Acolher uma chegada preservando a atenção no pedido atual.",
+        "title": "Receba mesmo com as mãos ocupadas",
+        "text": "Reconhecer a chegada já é parte do atendimento.",
+        "scene": "Você está registrando um pedido com observação na comanda. Uma cliente entra na Vila Nova e procura orientação no balcão.",
+        "goal": "Reconheça a pessoa sem abandonar a tarefa atual.",
         "items": [
-          "Fazer contato visual e cumprimentar.",
-          "Informar que irá atender assim que possível ou acionar um colega.",
-          "Concluir ou repassar corretamente o atendimento atual."
+          "Reconheceu a chegada.",
+          "Não perdeu a informação da comanda.",
+          "Cumpriu o retorno ou passou a outro atendente."
         ],
-        "task": "Em dupla, simule um cliente chegando enquanto o atendente registra outro pedido.",
-        "pitfall": "Dizer 'espera aí' sem olhar ou sair do pedido no meio.",
+        "task": "Simule uma chegada durante o registro de uma comanda; avalie a frase e a retomada da tarefa.",
+        "pitfall": "Ignorar a cliente até terminar todo o lançamento ou abandonar a comanda no meio.",
         "quiz": [
-          "O que fazer quando uma cliente chega durante outro atendimento?",
-          "Cumprimentar e indicar o próximo passo sem perder o pedido atual.",
-          "Deixar a cliente sem qualquer sinal de atenção.",
-          "Abandonar a comanda atual para atender a nova chegada.",
-          "Reconhecimento breve reduz a sensação de abandono."
+          "A cliente chegou enquanto você confirma uma observação importante. O melhor é:",
+          null,
+          "Reconhecer a chegada brevemente e concluir a confirmação antes de atendê-la.|Parar de ouvir o primeiro cliente para atender a chegada.|Não estabelecer contato até estar livre.",
+          0,
+          "Acolhimento e concentração podem coexistir.",
+          null
         ]
       },
       {
         "code": "IS10",
-        "title": "Antecipar sem invadir",
-        "text": "Antecipar é identificar uma necessidade provável e oferecer ajuda respeitando a escolha do cliente.",
-        "scene": "Uma família recebeu salgados para compartilhar, mas ainda não tem pratos individuais.",
-        "goal": "Identificar uma oportunidade de ajuda e confirmar se faz sentido.",
+        "title": "Antecipe sem adivinhar",
+        "text": "Ofereça ajuda antes de haver um pedido, mas confirme a preferência.",
+        "scene": "Uma família pede uma torta para compartilhar. Chegam a torta e os talheres; não há pratos individuais na mesa.",
+        "goal": "Observe a situação e o que falta para o uso confortável.",
         "items": [
-          "Observar o que falta para o consumo.",
-          "Oferecer ajuda com naturalidade.",
-          "Providenciar o necessário conforme o padrão da casa."
+          "Reconheceu a oportunidade.",
+          "Confirmou necessidade e quantidade.",
+          "Não insistiu após a resposta."
         ],
-        "task": "Simule três situações: família dividindo um pedido, cliente com embalagens e mesa sem guardanapos.",
-        "pitfall": "Impor soluções sem saber se o cliente deseja.",
+        "task": "Monte uma mesa com itens compartilhados e outra com consumo individual. O aprendiz deve oferecer apenas o que faz sentido.",
+        "pitfall": "Trazer vários pratos e ocupar toda a mesa sem perguntar.",
         "quiz": [
-          "Uma família vai compartilhar uma torta e não tem pratos individuais. O que fazer?",
-          "Oferecer pratos adicionais e providenciar se desejados.",
-          "Aguardar que todos reclamem.",
-          "Distribuir utensílios sem verificar a necessidade, interrompendo a conversa.",
-          "Antecipar não é adivinhar: é observar e oferecer."
+          "Uma mesa recebeu salgados para compartilhar. O que é mais adequado?",
+          null,
+          "Trazer automaticamente um prato por cadeira.|Perguntar se desejam pratinhos e trazer a quantidade solicitada.|Esperar sempre que alguém peça.",
+          1,
+          "Oferecer com contexto e confirmar é o meio-termo entre passividade e invasão.",
+          null
         ]
       }
     ]
   },
   {
     "id": "is-organizacao",
-    "name": "A organização invisível",
-    "short": "Preparação, trajetos, bandejas, reposição e mesas.",
+    "name": "Organizar para servir",
+    "short": "Organizar para servir",
     "category": "Inteligência de Servir",
     "time": 25,
     "tag": "NOVA TRILHA",
     "bg": "#f1e9d9",
     "color": "#285341",
-    "summary": "A Inteligência de Servir · 5 microtreinamentos. Pratique atitudes observáveis no salão e no balcão da Delícias da Vovó. Material autoral, em revisão pela gestão.",
+    "summary": "Preparação, trajetos e estação",
     "lessons": [
       {
         "code": "IS02",
-        "title": "Antes de abrir",
-        "text": "A preparação da estação evita interrupções durante o movimento.",
-        "scene": "No primeiro café da manhã faltam xícaras limpas e guardanapos; a equipe precisa correr atrás dos materiais.",
-        "goal": "Conferir a estação antes de iniciar o atendimento.",
+        "title": "Prepare a estação antes do primeiro pedido",
+        "text": "Organização começa antes da fila.",
+        "scene": "À abertura, faltam xícaras limpas, as comandas estão prontas, mas os guardanapos ficaram no estoque. Cada pedido exige uma ida extra.",
+        "goal": "Confira os itens necessários para o serviço da unidade.",
         "items": [
-          "Conferir bandejas, louça, talheres, guardanapos e materiais de pedido.",
-          "Verificar condições e locais de reposição conforme o padrão.",
-          "Comunicar faltas ao responsável antes do pico."
+          "Usou a lista local.",
+          "Encontrou o item faltante.",
+          "Avisou o responsável antes do início da operação."
         ],
-        "task": "Faça a inspeção com o líder e marque o que está pronto, faltando ou precisa de correção.",
-        "pitfall": "Começar o turno sem conferir a estrutura.",
+        "task": "Na estação real, retire intencionalmente um item (sem comprometer o serviço). O aprendiz faz a conferência e encaminha a falta.",
+        "pitfall": "Esperar faltar um item para procurar, interrompendo o atendimento.",
         "quiz": [
-          "Antes do pico faltam xícaras limpas. O que faz?",
-          "Comunica e organiza reposição conforme o procedimento.",
-          "Espera um cliente pedir café.",
-          "Improvisa um recipiente sem consultar o padrão.",
-          "Preparação reduz interrupções e improvisos."
+          "Há copos suficientes, mas faltam guardanapos antes de abrir. O que fazer?",
+          null,
+          "Abrir e buscar só após o primeiro pedido.|Esconder a falta para não atrasar a abertura.|Sinalizar a falta e providenciar reposição conforme a organização da unidade.",
+          2,
+          "A preparação é uma tarefa operacional, não uma reação ao problema.",
+          null
         ]
       },
       {
         "code": "IS05",
-        "title": "Uma viagem bem aproveitada",
-        "text": "Planeje o deslocamento para evitar idas inúteis, sem sacrificar a segurança ou a ordem do atendimento.",
-        "scene": "Ao voltar de uma mesa, você nota que outra solicitação pode ser encaminhada no mesmo trajeto.",
-        "goal": "Combinar demandas compatíveis durante um deslocamento.",
+        "title": "Faça cada trajeto valer",
+        "text": "Planeje a ida e a volta sem misturar tarefas incompatíveis.",
+        "scene": "Você leva um café à mesa 6. No caminho de volta há uma mesa já desocupada e o balcão precisa receber uma informação da comanda.",
+        "goal": "Antes de caminhar, identifique destino e tarefas compatíveis.",
         "items": [
-          "Antes de sair, conferir o destino e as tarefas compatíveis.",
-          "Manter separados fluxos limpos e sujos conforme procedimento.",
-          "Não atrasar pedidos quentes nem carregar além da capacidade segura."
+          "Escolheu trajeto lógico.",
+          "Separou tarefas incompatíveis.",
+          "Manteve carga e percurso seguros."
         ],
-        "task": "Mapeie três trajetos da cafeteria; simule uma volta aproveitada e uma que exige separação de materiais.",
-        "pitfall": "Misturar louça suja e pedidos prontos só para poupar tempo.",
+        "task": "Desenhe o percurso balcão → salão → área de retorno. O aprendiz propõe uma sequência com duas tarefas compatíveis.",
+        "pitfall": "Dar três voltas separadas sem necessidade ou carregar louça usada junto de itens prontos para servir.",
         "quiz": [
-          "Você está levando louça suja. Pode levar um café pronto na mesma bandeja?",
-          "Não; mantenha os fluxos separados e siga a rotina definida.",
-          "Sim, se sobrar espaço.",
-          "Sim, desde que seja rápido.",
-          "Economia de movimento nunca substitui higiene e segurança."
+          "Ao voltar de uma mesa, você vê pratos usados e uma bebida pronta para entregar. Como agir?",
+          null,
+          "Combinar a ordem das tarefas mantendo louça usada separada dos itens de serviço.|Levar tudo na mesma bandeja para ganhar tempo.|Ignorar uma das demandas até o fim do turno.",
+          0,
+          "Economia de percurso nunca deve comprometer higiene e segurança.",
+          null
         ]
       },
       {
         "code": "IS06",
-        "title": "Bandeja organizada",
-        "text": "A organização começa antes de levantar a bandeja.",
-        "scene": "Há duas bebidas para mesas diferentes; uma xícara quente está perto da borda.",
-        "goal": "Conferir carga, destino e estabilidade antes de sair.",
+        "title": "Organize a bandeja antes de sair",
+        "text": "Uma entrega segura começa no balcão.",
+        "scene": "Dois cafés e um suco estão prontos. As comandas são diferentes e uma xícara está próxima da borda da bandeja.",
+        "goal": "Confira produto, mesa e observação.",
         "items": [
-          "Conferir os itens e destinos na comanda.",
-          "Usar material adequado e distribuir a carga com estabilidade.",
-          "Se houver risco de queda ou derramamento, reduzir a carga e pedir apoio."
+          "Conferiu destinos.",
+          "Organizou a carga sem risco aparente.",
+          "Escolheu dividir quando necessário."
         ],
-        "task": "Com supervisão, simule o transporte com recipientes vazios ou frios antes de trabalhar com bebidas quentes.",
-        "pitfall": "Sobrecarregar a bandeja ou sair sem conferir o destino.",
+        "task": "Com copos vazios e materiais de treino, faça o aprendiz montar a bandeja, identificar destinos e caminhar por um percurso livre.",
+        "pitfall": "Sair depressa e descobrir o destino de cada item no salão.",
         "quiz": [
-          "A bandeja parece instável com duas bebidas. O que faz?",
-          "Reorganiza, reduz a carga ou pede apoio antes de transportar.",
-          "Caminha mais rápido para terminar logo.",
-          "Segura os recipientes pela borda de contato com a boca.",
-          "O transporte deve proteger o cliente, a equipe e a apresentação."
+          "A bandeja está cheia e uma xícara quente instável. A melhor decisão é:",
+          null,
+          "Andar bem devagar com tudo.|Reorganizar ou dividir a entrega antes de sair.|Pedir ao cliente para retirar o item no balcão sem orientação.",
+          1,
+          "A estabilidade precisa ser resolvida antes do deslocamento.",
+          null
         ]
       },
       {
         "code": "IS07",
-        "title": "O lugar de cada coisa",
-        "text": "Uma estação organizada permite que qualquer colega encontre o que precisa.",
-        "scene": "No pico, a caixa de guardanapos desapareceu do local combinado e dois colegas procuram reposição.",
-        "goal": "Manter materiais no endereço definido e sinalizar reposição.",
+        "title": "Dê endereço a cada material",
+        "text": "Se todos procuram, ninguém está servindo.",
+        "scene": "No meio do pico, o último pacote de guardanapos foi colocado em outro armário. Três pessoas interrompem o atendimento para procurá-lo.",
+        "goal": "Defina com a liderança o endereço de cada classe de material.",
         "items": [
-          "Localizar os pontos de abastecimento definidos pela gestão.",
-          "Recolocar utensílios limpos no lugar indicado.",
-          "Comunicar itens abaixo do mínimo definido para reposição."
+          "Localizou os materiais.",
+          "Identificou uma mudança sem comunicação.",
+          "Propôs um ajuste sem mudar o padrão sozinho."
         ],
-        "task": "Identifique com o líder os locais de cinco materiais de salão e os responsáveis pela reposição.",
-        "pitfall": "Guardar utensílios em um local diferente sem comunicar a equipe.",
+        "task": "Peça a um aprendiz para localizar cinco materiais usando apenas o mapa aprovado da estação. Registre o que estiver sem endereço claro.",
+        "pitfall": "Guardar onde houver espaço e confiar que todos encontrem.",
         "quiz": [
-          "O último pacote de guardanapos foi aberto. Qual atitude é melhor?",
-          "Sinaliza a reposição no canal combinado e mantém o material no local correto.",
-          "Esconde um pacote para uso pessoal.",
-          "Espera acabar completamente.",
-          "Endereçamento e reposição diminuem procura e rupturas."
+          "O local habitual está lotado e chegou mais material. O que fazer?",
+          null,
+          "Guardar onde couber sem avisar.|Trocar todos os endereços por conta própria.|Combinar o excedente com a liderança e registrar onde ficará.",
+          2,
+          "Um endereço temporário também precisa ser conhecido.",
+          null
         ]
       },
       {
         "code": "IS08",
-        "title": "Mesa pronta",
-        "text": "Liberar uma mesa exige deixá-la preparada, não apenas retirar a louça.",
-        "scene": "Um cliente sai e outra família aguarda lugar. A mesa ainda tem migalhas e itens usados.",
-        "goal": "Restaurar a mesa segundo o procedimento vigente.",
+        "title": "Prepare a mesa para o próximo cliente",
+        "text": "A próxima experiência começa quando a anterior termina.",
+        "scene": "Uma família sai; a mesa aparenta estar livre, mas tem migalhas e xícaras usadas. Outra família espera próximo à entrada.",
+        "goal": "Reconheça quem espera e não prometa lugar ainda indisponível.",
         "items": [
-          "Retirar itens usados no fluxo previsto.",
-          "Limpar e organizar conforme o POP e padrão da casa.",
-          "Verificar a mesa antes de indicá-la ao próximo cliente."
+          "Reconheceu a espera.",
+          "Seguiu o procedimento local.",
+          "Liberou após conferência."
         ],
-        "task": "Com o responsável, pratique a liberação completa de uma mesa e identifique os pontos de conferência.",
-        "pitfall": "Indicar uma mesa sem verificar se está pronta.",
+        "task": "Simule a saída e a chegada de clientes. O aprendiz deve preparar a mesa e indicar a liberação sem usar atalhos.",
+        "pitfall": "Convidar a família a se sentar e limpar depois, entre os clientes.",
         "quiz": [
-          "Uma família aguarda e você retirou a louça de uma mesa ainda suja. O que faz?",
-          "Conclui a limpeza e conferência antes de liberar a mesa.",
-          "Pede que a família se sente e espere a limpeza.",
-          "Somente cobre a superfície com novos guardanapos.",
-          "A mesa deve estar pronta antes de receber outra pessoa."
+          "A mesa vazia está com migalhas e uma família chega. Você deve:",
+          null,
+          "Orientar a família a aguardar brevemente enquanto prepara a mesa.|Sentá-la e passar o pano entre os clientes.|Dizer que a mesa está ocupada sem explicar.",
+          0,
+          "O atendimento começa também na comunicação sobre a espera.",
+          null
         ]
       }
     ]
   },
   {
     "id": "is-jornada",
-    "name": "O pedido do começo ao fim",
-    "short": "Conferência, espera, ritmo das mesas e despedida.",
+    "name": "Cuidar de cada pedido",
+    "short": "Cuidar de cada pedido",
     "category": "Inteligência de Servir",
     "time": 25,
     "tag": "NOVA TRILHA",
     "bg": "#e8ece2",
     "color": "#285341",
-    "summary": "A Inteligência de Servir · 5 microtreinamentos. Pratique atitudes observáveis no salão e no balcão da Delícias da Vovó. Material autoral, em revisão pela gestão.",
+    "summary": "Da comanda à despedida",
     "lessons": [
       {
         "code": "IS11",
-        "title": "Pedido com destino",
-        "text": "Uma conferência breve antes da entrega evita trocas de mesa e produtos.",
-        "scene": "Duas mesas pediram cafés semelhantes, mas uma tem observação diferente na comanda.",
-        "goal": "Vincular produto, observação e destino antes de servir.",
+        "title": "Confirme o destino do pedido",
+        "text": "Produtos parecidos não são pedidos iguais.",
+        "scene": "Duas mesas pedem café com leite; uma fez uma observação. A chapa entrega os dois juntos e o atendente não sabe qual corresponde a qual.",
+        "goal": "Confira a comanda e as observações.",
         "items": [
-          "Ler a comanda e verificar destino, quantidade e variações.",
-          "Conferir a correspondência entre produto e pedido.",
-          "Resolver divergências com a área responsável antes de servir."
+          "Leu a observação.",
+          "Confirmou a identificação duvidosa.",
+          "Serviu aos destinos corretos."
         ],
-        "task": "Simule duas comandas parecidas com destinos e observações diferentes e confira os itens antes de sair.",
-        "pitfall": "Entregar pelo que lembra do pedido.",
+        "task": "Crie duas comandas visualmente parecidas com uma observação. O aprendiz precisa descobrir o destino sem deduzir pela aparência.",
+        "pitfall": "Deduzir pela aparência e servir para não atrasar.",
         "quiz": [
-          "Duas comandas parecidas têm observações diferentes. Qual cuidado tomar?",
-          "Conferir cada item e destino antes de encaminhar.",
-          "Entregar qualquer um e corrigir se reclamarem.",
-          "Ignorar a observação se o produto parece igual.",
-          "A conferência previne retrabalho e erros de atendimento."
+          "Há dois produtos iguais visualmente e apenas um tem observação importante. Você deve:",
+          null,
+          "Entregar ambos e perguntar se estão certos.|Conferir a identificação com o responsável pela preparação antes de servir.|Escolher pelo lado em que estão na bancada.",
+          1,
+          "Dúvidas de identificação devem ser resolvidas antes da entrega.",
+          null
         ]
       },
       {
         "code": "IS12",
-        "title": "Cliente em espera",
-        "text": "Informar uma espera exige consultar a situação real e retornar ao cliente.",
-        "scene": "A chapa está movimentada e um cliente pergunta quanto falta para o pedido.",
-        "goal": "Comunicar a espera sem inventar prazos.",
+        "title": "Dê notícias antes da cobrança",
+        "text": "Esperar com informação é diferente de esperar no escuro.",
+        "scene": "Um pedido de pão na chapa está demorando. O cliente já olha para o balcão e pergunta se foi esquecido.",
+        "goal": "Verifique a comanda e o ponto de preparo.",
         "items": [
-          "Reconhecer a espera com respeito.",
-          "Consultar o responsável pelo preparo.",
-          "Retornar com informação confirmada ou alternativa disponível."
+          "Conferiu o estado real.",
+          "Não inventou prazo.",
+          "Retornou à mesa espontaneamente."
         ],
-        "task": "Em dupla, simule uma demora de chapa e uma atualização ao cliente.",
-        "pitfall": "Prometer 'dois minutinhos' sem ter confirmado.",
+        "task": "Gestor simula dois estados do pedido: registrado e em preparo. O aprendiz precisa informar cada um com honestidade.",
+        "pitfall": "Responder “já está saindo” sem ter conferido.",
         "quiz": [
-          "Você não sabe quando o pedido ficará pronto. Como responde?",
-          "Verifica a situação e retorna com informação confirmada.",
-          "Inventa prazo para acalmar o cliente.",
-          "Diz para esperar e não retorna.",
-          "Informações verificadas preservam a confiança."
+          "A chapa diz que está em preparo, mas não consegue estimar o tempo. O que falar?",
+          null,
+          "“Dois minutinhos.”|“A chapa está atrasada, não sei de nada.”|“Está em preparo. Ainda não tenho um tempo confirmado, mas vou acompanhar e te atualizar.”",
+          2,
+          "Informação honesta e acompanhamento valem mais que promessa vazia.",
+          null
         ]
       },
       {
         "code": "IS13",
-        "title": "A mesa no ritmo certo",
-        "text": "Servir bem inclui perceber o espaço disponível e o momento de se aproximar.",
-        "scene": "Um casal conversa e a mesa está ocupada por itens de consumo. Você chega com bebidas.",
-        "goal": "Abordar com discrição e abrir espaço com segurança.",
+        "title": "Sirva no ritmo da mesa",
+        "text": "A mesa não é um espaço vazio: há pessoas, objetos e conversas.",
+        "scene": "Você chega com dois cafés quentes. Há um celular e uma bolsa no ponto onde poderia apoiar a xícara, e o casal está conversando.",
+        "goal": "Observe a superfície e o movimento das pessoas.",
         "items": [
-          "Aproximar-se de forma visível e cordial.",
-          "Perguntar ou sinalizar antes de movimentar objetos pessoais.",
-          "Conferir espaço e estabilidade antes de colocar os itens."
+          "Pediu licença.",
+          "Não mexeu em pertences.",
+          "Apoiou os itens com segurança."
         ],
-        "task": "Simule atender uma mesa em conversa, com objetos sobre a superfície, e faça uma entrega cuidadosa.",
-        "pitfall": "Colocar xícara em espaço instável ou mover pertences sem autorização.",
+        "task": "Monte a mesa com objetos simulados. O aprendiz deve pedir espaço, servir e sair sem interromper além do necessário.",
+        "pitfall": "Empurrar os objetos com a mão ou apoiar os cafés no espaço apertado.",
         "quiz": [
-          "Ao chegar com uma bebida, não há espaço seguro na mesa. O que faz?",
-          "Pede licença e combina um espaço adequado antes de servir.",
-          "Empurra os pertences sem avisar.",
-          "Apoia a bebida na beirada da mesa.",
-          "O ritmo do cliente não elimina o cuidado técnico."
+          "Não há espaço seguro para a bebida quente. O que fazer?",
+          null,
+          "Pedir licença para que o cliente libere um ponto seguro e aguardar.|Apoiar na beirada enquanto o cliente arruma as coisas.|Mover o celular sem perguntar.",
+          0,
+          "Segurança e respeito vêm antes da pressa.",
+          null
         ]
       },
       {
         "code": "IS19",
-        "title": "Encerramento",
-        "text": "A despedida também é uma etapa do cuidado.",
-        "scene": "Uma mesa pede orientação para pagar ou retirar um item para viagem.",
-        "goal": "Encerrar a interação confirmando pendências e orientando o próximo passo.",
+        "title": "Encerre sem deixar pontas soltas",
+        "text": "O último contato também faz parte do serviço.",
+        "scene": "Uma mesa pede a conta e um doce para levar. O atendente aponta para o caixa, mas não confirma se o doce já está encaminhado.",
+        "goal": "Confirme o que ainda falta.",
         "items": [
-          "Verificar se ficou alguma solicitação pendente.",
-          "Orientar pagamento, retirada ou embalagem conforme a unidade.",
-          "Agradecer com naturalidade."
+          "Identificou a pendência.",
+          "Explicou o fluxo correto da unidade.",
+          "Confirmou o encaminhamento e agradeceu."
         ],
-        "task": "Simule o fim de três atendimentos: consumo no salão, retirada e compra no balcão.",
-        "pitfall": "Virar as costas sem orientar o cliente.",
+        "task": "Simule uma conta com item para viagem ainda pendente. O aprendiz orienta a saída sem perder a embalagem.",
+        "pitfall": "Dar uma instrução incompleta e esquecer a embalagem.",
         "quiz": [
-          "A pessoa terminou o café e pergunta onde pagar. O que faz?",
-          "Orienta o pagamento, verifica pendências e agradece.",
-          "Aponta vagamente para o balcão sem explicar.",
-          "Diz para descobrir com outro cliente.",
-          "Um encerramento claro evita uma última experiência ruim."
+          "O cliente vai ao caixa, mas o doce para viagem não está pronto. O melhor é:",
+          null,
+          "Deixar o caixa descobrir depois.|Avisar a pendência e combinar quem acompanha a retirada.|Pedir que o cliente volte ao salão e espere sem explicação.",
+          1,
+          "A passagem de responsabilidade precisa ser explícita.",
+          null
         ]
       },
       {
         "code": "IS20",
-        "title": "Passagem de turno",
-        "text": "A continuidade do serviço depende de informação compartilhada.",
-        "scene": "Na troca de turno há uma comanda aberta, uma reposição solicitada e um cliente aguardando retorno.",
-        "goal": "Transmitir informações completas e confirmar a recepção.",
+        "title": "Passe o turno sem perder pedidos",
+        "text": "O cliente não troca de turno com a equipe.",
+        "scene": "Às 13h30, há uma mesa aguardando retorno, uma comanda aberta e um produto que precisa de reposição.",
+        "goal": "Liste pendências por comanda, mesa ou estação.",
         "items": [
-          "Listar pendências, pedidos e ocorrências.",
-          "Informar o que já foi feito e quem acompanha.",
-          "Confirmar com o sucessor o repasse."
+          "Identificou cada pendência.",
+          "Disse o que precisa acontecer.",
+          "Confirmou a pessoa responsável."
         ],
-        "task": "Faça o repasse de três pendências fictícias e peça ao colega que as repita.",
-        "pitfall": "Dizer apenas 'está tudo aí' e sair.",
+        "task": "Prepare três pendências simuladas. O aprendiz faz a passagem de turno em voz alta e o colega repete o que assumiu.",
+        "pitfall": "Dizer “está tudo tranquilo” e sair.",
         "quiz": [
-          "Há um pedido aguardando confirmação na troca de turno. Como age?",
-          "Informa o status, encaminhamento e responsável; confirma que foi entendido.",
-          "Deixa para o próximo descobrir.",
-          "Marca a comanda como concluída para facilitar o repasse.",
-          "A passagem de turno não pode depender apenas da memória."
+          "Qual repasse é mais útil?",
+          null,
+          "“Tem uma mesa esperando, acho.”|“Olha o sistema depois.”|“Mesa 4: pão pendente, chapa informada; precisa atualizar o cliente. Você assume?”",
+          2,
+          "Identificação, estado, próximo passo e confirmação permitem continuidade.",
+          null
         ]
       }
     ]
   },
   {
     "id": "is-relacao",
-    "name": "A inteligência nas relações",
-    "short": "Venda contextual, alternativas, solução de erros e apoio à equipe.",
+    "name": "Relacionar-se com inteligência",
+    "short": "Relacionar-se com inteligência",
     "category": "Inteligência de Servir",
     "time": 25,
     "tag": "NOVA TRILHA",
     "bg": "#f4e9dc",
     "color": "#285341",
-    "summary": "A Inteligência de Servir · 5 microtreinamentos. Pratique atitudes observáveis no salão e no balcão da Delícias da Vovó. Material autoral, em revisão pela gestão.",
+    "summary": "Escolhas, erros e colaboração",
     "lessons": [
       {
         "code": "IS14",
-        "title": "Sugestão que ajuda",
-        "text": "Uma recomendação profissional responde ao contexto da compra, não à pressão por vender.",
-        "scene": "Um cliente pede um café e parece interessado em algo para acompanhar.",
-        "goal": "Oferecer um complemento adequado e respeitar a escolha.",
+        "title": "Sugira com propósito",
+        "text": "Venda complementar deve melhorar a escolha do cliente.",
+        "scene": "Um cliente pede um café e comenta que quer algo pequeno, pois vai sair logo.",
+        "goal": "Ouça a ocasião e o perfil do pedido.",
         "items": [
-          "Confirmar o pedido principal.",
-          "Sugerir uma combinação relevante, com preço quando necessário.",
-          "Aceitar a recusa sem insistir."
+          "Ouviu a necessidade.",
+          "Ofereceu opção pertinente.",
+          "Aceitou recusa sem insistir."
         ],
-        "task": "Simule um café com mini sonho e um café com pão de queijo; pratique uma recomendação breve e verdadeira.",
-        "pitfall": "Oferecer muitos itens automaticamente, mesmo após recusa.",
+        "task": "Simule três clientes: com pressa, compartilhando e indeciso. O aprendiz sugere uma opção adequada para cada um.",
+        "pitfall": "Listar todos os doces ou insistir em um produto maior.",
         "quiz": [
-          "O cliente recusa o complemento sugerido. O que fazer?",
-          "Respeitar e concluir o pedido com cordialidade.",
-          "Oferecer até ele aceitar alguma coisa.",
-          "Fazer o cliente sentir culpa pela recusa.",
-          "Uma venda responsável protege a experiência."
+          "O cliente diz que está com pressa e quer só café. Você deve:",
+          null,
+          "Respeitar a escolha; se houver abertura, fazer uma oferta breve e adequada.|Insistir porque a meta é aumentar a venda.|Listar tudo que está disponível.",
+          0,
+          "A sugestão ajuda quando é útil e o cliente continua decidindo.",
+          null
         ]
       },
       {
         "code": "IS15",
-        "title": "Produto indisponível",
-        "text": "A falta de um produto não precisa encerrar a possibilidade de ajuda.",
-        "scene": "Uma cliente procura torta de frango e a vitrine está sem esse sabor.",
-        "goal": "Oferecer alternativas pertinentes, confirmando as informações.",
+        "title": "Transforme a falta em alternativa",
+        "text": "Não basta dizer que acabou: ajude o cliente a escolher.",
+        "scene": "Uma cliente procura torta de frango, mas a vitrine está sem esse sabor. Ela queria levar um salgado para dividir.",
+        "goal": "Reconheça o item procurado.",
         "items": [
-          "Verificar disponibilidade ou reposição confirmada.",
-          "Entender a necessidade e sugerir até duas opções adequadas.",
-          "Confirmar preço e respeitar a decisão."
+          "Fez pergunta pertinente.",
+          "Conferiu disponibilidade e características.",
+          "Não prometeu reposição incerta."
         ],
-        "task": "Simule uma torta esgotada e um pão na chapa com demora; ofereça alternativas honestas.",
-        "pitfall": "Prometer reposição sem confirmar ou assumir ingredientes.",
+        "task": "Simule três faltas: torta de frango, doce e bebida. O aprendiz precisa perguntar a finalidade e recomendar alternativas reais.",
+        "pitfall": "Dizer “acabou” e encerrar a conversa ou prometer reposição sem confirmação.",
         "quiz": [
-          "Uma torta de frango acabou. Como ajudar?",
-          "Explicar a falta e oferecer uma alternativa pertinente e disponível.",
-          "Afirmar que volta em cinco minutos sem verificar.",
-          "Trocar por outro sabor sem consentimento.",
-          "Orientar é diferente de substituir por conta própria."
+          "A cliente queria a torta para dividir entre pessoas. Qual alternativa priorizar?",
+          null,
+          "O produto mais caro, independentemente do tamanho.|Uma opção disponível adequada à ocasião, explicando as diferenças.|Afirmar que a torta voltará em breve.",
+          1,
+          "A necessidade do cliente é o critério para selecionar uma alternativa.",
+          null
         ]
       },
       {
         "code": "IS16",
-        "title": "Pedido errado",
-        "text": "Precisamos reconhecer o transtorno e encaminhar a correção, sem culpar colegas.",
-        "scene": "A mesa recebeu um produto diferente do que pediu.",
-        "goal": "Ouvir, conferir e encaminhar a solução segundo a autonomia da função.",
+        "title": "Corrija o erro, não discuta a culpa",
+        "text": "Quem percebe a falha ajuda a resolvê-la.",
+        "scene": "A mesa pediu um salgado e recebeu outro. O cliente chama o atendente, mostrando a comanda.",
+        "goal": "Ouça o relato sem discutir.",
         "items": [
-          "Escutar e reconhecer o transtorno.",
-          "Conferir comanda e produto sem discutir.",
-          "Corrigir ou acionar o responsável; acompanhar o resultado."
+          "Escutou sem culpar.",
+          "Conferiu e acionou responsável.",
+          "Atualizou o cliente e verificou a correção."
         ],
-        "task": "Dramatize um pedido trocado; o observador avalia escuta, conferência, comunicação e encerramento.",
-        "pitfall": "Culpar a cozinha ou prometer compensação sem autorização.",
+        "task": "Gestor representa cliente que recebeu um pedido diferente. Aprendiz deve ouvir, consultar a comanda e encaminhar conforme o padrão vigente.",
+        "pitfall": "Dizer “foi a cozinha” e mandar o cliente procurar o caixa.",
         "quiz": [
-          "O cliente recebeu o produto errado. O que faz?",
-          "Ouve, confere e coordena a correção conforme o procedimento.",
-          "Afirma que não foi culpa sua.",
-          "Ignora porque já entregou.",
-          "O cliente precisa de solução, não de uma discussão interna."
+          "O erro aconteceu na produção. O cliente fala com você. Como responder?",
+          null,
+          "Explicar que a produção é responsável e ir embora.|Prometer desconto sem autorização.|Reconhecer o transtorno, verificar a comanda e coordenar a correção.",
+          2,
+          "Responsabilidade pelo atendimento é diferente de atribuir culpa.",
+          null
         ]
       },
       {
         "code": "IS17",
-        "title": "Postura sob pressão",
-        "text": "Manter postura significa organizar a reação e pedir apoio, não tolerar desrespeito.",
-        "scene": "Durante o sábado, duas mesas chamam e outro pedido está em andamento; um cliente se mostra impaciente.",
-        "goal": "Comunicar prioridade e buscar suporte quando necessário.",
+        "title": "Mantenha a presença no pico",
+        "text": "Pressa não precisa virar rispidez.",
+        "scene": "Sábado, salão cheio. Um cliente chama pela segunda vez enquanto você confirma a comanda de outra mesa.",
+        "goal": "Mantenha voz e movimento controlados.",
         "items": [
-          "Fazer uma pausa breve para organizar o próximo passo.",
-          "Comunicar de forma respeitosa o que será feito.",
-          "Acionar a liderança diante de conflito, abuso ou impossibilidade de resolver."
+          "Manteve tom respeitoso.",
+          "Não abandonou a conferência.",
+          "Solicitou ajuda quando necessário."
         ],
-        "task": "Em dupla e sem agressões, simule demandas simultâneas e peça apoio específico a um colega.",
-        "pitfall": "Responder de forma ríspida ou tentar fazer tudo simultaneamente.",
+        "task": "Simulação com três chamadas e uma comanda que exige atenção. O aprendiz deve responder e definir sequência de atendimento.",
+        "pitfall": "Responder de longe “já falei que vou aí” ou trocar de tarefa a cada chamado.",
         "quiz": [
-          "Um cliente se irrita enquanto você finaliza outro pedido. Como agir?",
-          "Mantém a postura, comunica o próximo passo e aciona apoio se necessário.",
-          "Discute para demonstrar que está ocupado.",
-          "Promete qualquer prazo para encerrar a conversa.",
-          "Postura profissional exige comunicação e apoio da equipe."
+          "Um cliente insiste enquanto você confere pedido importante. O que fazer?",
+          null,
+          "Reconhecer, finalizar a conferência e retornar ou coordenar ajuda.|Responder com impaciência para impor ordem.|Largar a conferência e correr para a mesa.",
+          0,
+          "Calma não é lentidão: é manter controle e continuidade.",
+          null
         ]
       },
       {
         "code": "IS18",
-        "title": "Ajuda entre setores",
-        "text": "Trabalhar em equipe é oferecer apoio compatível com a função e combinar a cobertura.",
-        "scene": "A chapa está sobrecarregada e o balcão começa a formar fila enquanto você atende no salão.",
-        "goal": "Perceber sobrecarga e acionar ajuda sem abandonar a própria responsabilidade.",
+        "title": "Ajude sem criar outro gargalo",
+        "text": "Trabalho em equipe tem tarefa, cobertura e responsável.",
+        "scene": "A chapa acumula pedidos enquanto o balcão forma fila. Você cuida do salão e percebe que pode auxiliar na comunicação.",
+        "goal": "Identifique o gargalo sem culpar.",
         "items": [
-          "Observar o gargalo e comunicar ao responsável pelo turno.",
-          "Oferecer ajuda compatível com sua capacitação e a necessidade.",
-          "Combinar quem cobre sua tarefa e confirmar o encaminhamento."
+          "Identificou a sobrecarga.",
+          "Negociou tarefa e cobertura.",
+          "Retomou sua responsabilidade após a ajuda."
         ],
-        "task": "Mapeie uma situação de pico da Matriz ou Vila Nova e simule um pedido de ajuda com tarefa, prioridade e responsável.",
-        "pitfall": "Trocar de função sozinho e deixar a mesa sem atendimento.",
+        "task": "Simule falta de apoio entre dois setores. Cada aprendiz deve propor uma tarefa específica e combinar quem fica responsável pelo seu trabalho original.",
+        "pitfall": "Entrar na chapa sem combinar e deixar as mesas sem responsável.",
         "quiz": [
-          "Você nota a chapa sobrecarregada. O que faz?",
-          "Comunica o líder e oferece apoio compatível, mantendo a cobertura.",
-          "Abandona o salão imediatamente.",
-          "Ignora porque é outro setor.",
-          "A ajuda coordenada melhora o fluxo sem criar novos problemas."
+          "A chapa está sobrecarregada; você está responsável pelo salão. Qual ação é melhor?",
+          null,
+          "Ir direto para a chapa e deixar a mesa aguardando.|Comunicar o gargalo, propor apoio autorizado e combinar cobertura.|Ignorar porque não pertence ao seu setor.",
+          1,
+          "Ajuda coordenada mantém o fluxo inteiro funcionando.",
+          null
         ]
       }
     ]
@@ -1000,19 +1020,22 @@ document.head.appendChild(estiloEscola);
     trilha.setAttribute('aria-label','Nova coleção A Inteligência de Servir');
     trilha.id='inteligencia-de-servir';
     trilha.className='is-collection';
-    trilha.innerHTML='<div><span class="small-tag">NOVA COLEÇÃO · 20 MICROTREINAMENTOS</span><h3>A Inteligência de Servir</h3><p>Atitudes que transformam um atendimento comum em um serviço profissional. Quatro módulos para praticar no salão, balcão e cafeteria.</p></div><button class="action" type="button" id="isOpenTrack">Ver coleção →</button>';
+    trilha.innerHTML='<div><span class="small-tag">FORMAÇÃO PRÁTICA · 20 ATITUDES</span><h3>A Inteligência de Servir</h3><p>Aprenda com cenas do nosso salão, balcão e chapa. Compare atitudes, pratique com a liderança e teste suas decisões em 20 aulas.</p></div><button class="action" type="button" id="isOpenTrack">Ver coleção →</button>';
     alvo.before(trilha);
     const estilo = document.createElement('style');
     estilo.textContent='.is-collection{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 25px;margin:15px 0 24px;border:1px solid #d5e2d4;border-radius:14px;background:#edf3e9}.is-collection .small-tag{color:#ad6343}.is-collection h3{font-size:clamp(22px,3vw,29px);letter-spacing:-.045em;color:#25513e;margin:8px 0}.is-collection p{font-size:14px;line-height:1.6;color:#516a59;margin:0;max-width:600px}.is-collection button{min-height:44px;white-space:nowrap;flex-shrink:0}@media(max-width:600px){.is-collection{flex-direction:column;align-items:stretch;padding:20px;gap:15px}.is-collection button{width:100%}}';
     document.head.appendChild(estilo);
     document.getElementById('isOpenTrack').addEventListener('click', () => {
-      currentCategory=area;
-      document.getElementById('search').value='';
-      document.getElementById('pendingOnly').checked=false;
-      renderFilters(); renderCards();
-      document.getElementById('cards').scrollIntoView({behavior:'smooth',block:'start'});
+      location.href='inteligencia-de-servir.html';
     });
   }
-  if(new URLSearchParams(location.search).get('trilha')==='inteligencia-de-servir')currentCategory=area;
+  const originalOpenCourse=openCourse;
+  openCourse=function(id){
+    const curso=novos.find(c=>c.id===id);
+    if(!curso)return originalOpenCourse.apply(this,arguments);
+    const i=curso.lessons.findIndex((l,i)=>!checked[id+'-'+i]);
+    location.href='inteligencia-de-servir.html#'+curso.lessons[Math.max(i,0)].code;
+  };
+  if(new URLSearchParams(location.search).get('trilha')==='inteligencia-de-servir')location.replace('inteligencia-de-servir.html');
   renderFilters(); renderCards(); updateProgress();
 })();
