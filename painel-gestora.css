@@ -52,3 +52,17 @@ body { font-family: system-ui, sans-serif; }
   .school-sidebar nav { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .nav-group { grid-column:1/-1; margin:.35rem .65rem 0; }
 }
+
+.dashboard-hero { position:relative; isolation:isolate; overflow:hidden; min-height:270px; }
+.dashboard-hero > :not(.hero-portrait) { position:relative; }
+.dashboard-hero h1,.dashboard-hero p { max-width:62%; }
+.hero-portrait { position:absolute; inset:0 0 0 auto; width:clamp(170px,32%,285px); overflow:hidden; z-index:-1; }
+.hero-portrait img { position:absolute; top:0; left:0; width:369%; max-width:none; height:auto; transform:translateX(-9%); }
+.hero-portrait::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#254b3b,transparent 33%),linear-gradient(0deg,rgba(37,75,59,.38),transparent 34%); }
+@media(max-width:550px) {
+  .dashboard-hero { min-height:245px; }
+  .dashboard-hero h1,.dashboard-hero p { max-width:70%; }
+  .hero-portrait { width:45%; }
+  .hero-portrait img { width:460%; transform:translateX(-14%); }
+  .hero-portrait::after { background:linear-gradient(90deg,#254b3b,transparent 42%),linear-gradient(0deg,#254b3b,transparent 48%); }
+}

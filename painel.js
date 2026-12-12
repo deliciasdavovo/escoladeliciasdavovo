@@ -281,6 +281,7 @@ function navigate(next, key) {
 function renderHome() {
   const first = encontrosDaCasa[0];
   editor.innerHTML = `<div class="dashboard-hero">
+    <div class="hero-portrait" aria-hidden="true"><img src="materiais/vovozinha-guia.webp" alt=""></div>
     <h1>Painel da gestora</h1>
     <p>Prepare um encontro e conduza o treinamento com a equipe pelo notebook.</p>
     <div class="actions"><button data-action="encounter" data-id="${first.id}">Abrir encontro da varanda</button></div>
