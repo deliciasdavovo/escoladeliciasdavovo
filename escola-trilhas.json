@@ -1,0 +1,529 @@
+[
+  {
+    "id": "01",
+    "title": "Boas-vindas e nossa história",
+    "goal": "Conhecer a origem da padaria e se orientar no primeiro dia.",
+    "audience": "Toda a equipe",
+    "micros": [
+      {
+        "id": "01.1",
+        "title": "História, marca e unidades",
+        "lessons": [
+          "welcome-0"
+        ],
+        "studies": [],
+        "observe": "A pessoa explica a história em suas palavras e localiza a unidade e a liderança.",
+        "development": "Vídeo ou página com marcos confirmados e apresentação da Matriz e Vila Nova."
+      },
+      {
+        "id": "01.2",
+        "title": "Primeiro dia e mapa de funções",
+        "lessons": [
+          "welcome-0"
+        ],
+        "studies": [],
+        "observe": "A pessoa encontra o responsável do turno e descreve a quem pedir ajuda.",
+        "development": "Mapa de postos, responsáveis e canais de orientação por unidade."
+      }
+    ]
+  },
+  {
+    "id": "02",
+    "title": "Cultura da casa",
+    "goal": "Traduzir Paixão em servir! em comportamentos e combinados.",
+    "audience": "Toda a equipe",
+    "micros": [
+      {
+        "id": "02.1",
+        "title": "Paixão em servir e padrões da casa",
+        "lessons": [],
+        "studies": [
+          "bc-010"
+        ],
+        "observe": "A equipe reconhece o comportamento esperado em um caso real.",
+        "development": "Converter valores em exemplos observáveis por função."
+      },
+      {
+        "id": "02.2",
+        "title": "Respeito, cooperação e comunicação",
+        "lessons": [
+          "IS18"
+        ],
+        "studies": [
+          "bc-010"
+        ],
+        "observe": "O apoio tem tarefa definida e cobertura mantida.",
+        "development": "Combinar como oferecer ajuda e avisar quem assume a tarefa."
+      }
+    ]
+  },
+  {
+    "id": "03",
+    "title": "Limpeza e organização",
+    "goal": "Manter salão, estações e utensílios organizados e prontos para uso.",
+    "audience": "Limpeza e todos os postos",
+    "micros": [
+      {
+        "id": "03.1",
+        "title": "Rotina de limpeza por área e turno",
+        "lessons": [
+          "hygiene-2",
+          "closing-2"
+        ],
+        "studies": [],
+        "observe": "A pessoa localiza o POP e demonstra a rotina validada.",
+        "development": "Mapa por área, responsável, frequência e POP aplicável, com demonstração no posto."
+      },
+      {
+        "id": "03.2",
+        "title": "Louça usada e ponto de apoio da varanda",
+        "lessons": [
+          "IS05",
+          "IS08"
+        ],
+        "studies": [],
+        "observe": "O grupo demonstra onde deixar a louça, quando recolher e quem cobre as mesas.",
+        "development": "Usar o guia e a planta da unidade para testar trajeto, recolhimento e cobertura."
+      },
+      {
+        "id": "03.3",
+        "title": "Endereço de utensílios e organização das estações",
+        "lessons": [
+          "IS07",
+          "IS02"
+        ],
+        "studies": [],
+        "observe": "A pessoa encontra e devolve o utensílio ao endereço combinado.",
+        "development": "Montar mapa visual com endereços e responsáveis pela reposição."
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Segurança dos alimentos",
+    "goal": "Aplicar e demonstrar os padrões validados de boas práticas.",
+    "audience": "Manipulação e liderança",
+    "micros": [
+      {
+        "id": "04.1",
+        "title": "Higiene pessoal, uniforme e mãos",
+        "lessons": [
+          "hygiene-0"
+        ],
+        "studies": [],
+        "observe": "A pessoa demonstra o padrão que consta do POP vigente.",
+        "development": "Vincular Manual de Boas Práticas e POPs aprovados."
+      },
+      {
+        "id": "04.2",
+        "title": "Identificação, conservação e armazenamento",
+        "lessons": [
+          "hygiene-1",
+          "display-1"
+        ],
+        "studies": [],
+        "observe": "A pessoa identifica uma ocorrência fora do padrão e comunica ao responsável.",
+        "development": "Mostrar etiquetas e locais reais por unidade. Validar exemplos com a responsável pelas boas práticas."
+      },
+      {
+        "id": "04.3",
+        "title": "Prevenção de contaminação e informação sobre alergênicos",
+        "lessons": [],
+        "studies": [],
+        "observe": "A equipe sabe onde consultar e a quem encaminhar uma dúvida antes de responder.",
+        "development": "Desenvolver com responsáveis locais e fichas atualizadas dos produtos."
+      }
+    ]
+  },
+  {
+    "id": "05",
+    "title": "Atendimento e acolhimento",
+    "goal": "Reconhecer, orientar e acompanhar o cliente do início ao fim.",
+    "audience": "Balcão, caixa e salão",
+    "micros": [
+      {
+        "id": "05.1",
+        "title": "Chegada, primeira abordagem e escuta",
+        "lessons": [
+          "receive-0",
+          "service-0",
+          "IS09"
+        ],
+        "studies": [
+          "bc-001"
+        ],
+        "observe": "Reconhece a chegada, escuta e confirma o pedido conforme a situação.",
+        "development": "Fundir conteúdo repetido. Usar A arte de receber como base e extrair situações da coleção."
+      },
+      {
+        "id": "05.2",
+        "title": "Leitura do cliente e antecipação",
+        "lessons": [
+          "IS03",
+          "IS10"
+        ],
+        "studies": [
+          "bc-002"
+        ],
+        "observe": "Oferece ajuda no momento certo e confirma o que a pessoa precisa.",
+        "development": "Simular sinais da mesa e perguntas adequadas ao contexto."
+      },
+      {
+        "id": "05.3",
+        "title": "Espera, erro e recuperação",
+        "lessons": [
+          "service-2",
+          "IS12",
+          "IS16"
+        ],
+        "studies": [
+          "bc-009"
+        ],
+        "observe": "Reconhece o problema, combina a próxima ação e retorna ao cliente.",
+        "development": "Treinar respostas a atraso, troca de item e reclamação em cenários reais."
+      }
+    ]
+  },
+  {
+    "id": "06",
+    "title": "Vendas e conhecimento de produtos",
+    "goal": "Orientar escolhas e sugerir produtos com pertinência.",
+    "audience": "Balcão, caixa e salão",
+    "micros": [
+      {
+        "id": "06.1",
+        "title": "Domínio do cardápio e da vitrine",
+        "lessons": [],
+        "studies": [
+          "bc-005"
+        ],
+        "observe": "Explica o produto e consulta a informação quando necessário.",
+        "development": "Criar fichas de produtos com descrição, variações e fontes oficiais de consulta."
+      },
+      {
+        "id": "06.2",
+        "title": "Alternativas em falta de produto",
+        "lessons": [
+          "IS15"
+        ],
+        "studies": [
+          "bc-003"
+        ],
+        "observe": "Oferece alternativa com uma justificativa ligada ao pedido.",
+        "development": "Montar lista de substituições por ocasião e preferência."
+      },
+      {
+        "id": "06.3",
+        "title": "Venda complementar com intenção",
+        "lessons": [
+          "IS14"
+        ],
+        "studies": [
+          "bc-004"
+        ],
+        "observe": "Faz uma sugestão pertinente e respeita a escolha do cliente.",
+        "development": "Treinar sugestões por situação com exemplos da cafeteria e do balcão."
+      },
+      {
+        "id": "06.4",
+        "title": "Engenharia de cardápio para gestores",
+        "lessons": [],
+        "studies": [
+          "bc-006"
+        ],
+        "observe": "A gestora justifica uma decisão com popularidade e margem.",
+        "development": "Usar vendas e custos reais com período definido para decidir o que divulgar ou testar."
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Serviço de salão e varanda",
+    "goal": "Organizar o serviço às mesas e cuidar do pedido durante a visita.",
+    "audience": "Salão e apoio",
+    "micros": [
+      {
+        "id": "07.1",
+        "title": "Bandeja, destino e entrega à mesa",
+        "lessons": [
+          "IS06",
+          "IS11",
+          "IS01"
+        ],
+        "studies": [],
+        "observe": "Entrega no destino correto e informa o que falta.",
+        "development": "Demonstrar conferência de mesa, comanda e itens pendentes."
+      },
+      {
+        "id": "07.2",
+        "title": "Ritmo, acompanhamento e despedida",
+        "lessons": [
+          "IS13",
+          "IS19"
+        ],
+        "studies": [],
+        "observe": "Acompanha o pedido sem deixar pendência e encerra com cordialidade.",
+        "development": "Aplicar no salão e varanda com situações de bebidas e pratos em momentos diferentes."
+      },
+      {
+        "id": "07.3",
+        "title": "Preparação e giro da mesa",
+        "lessons": [
+          "IS08"
+        ],
+        "studies": [],
+        "observe": "Entrega a mesa pronta conforme o padrão combinado.",
+        "development": "Definir padrão local para preparar, liberar e sinalizar mesa disponível."
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Caixa, PDV e comandas",
+    "goal": "Registrar, alterar, conferir e fechar pedidos corretamente.",
+    "audience": "Caixa, balcão e liderança",
+    "micros": [
+      {
+        "id": "08.1",
+        "title": "Abertura da comanda e lançamento",
+        "lessons": [
+          "register-0",
+          "rush-1",
+          "service-1"
+        ],
+        "studies": [],
+        "observe": "Lança corretamente item, quantidade, variação e observação.",
+        "development": "Gravar fluxo no PDV com dados fictícios e variações do pedido."
+      },
+      {
+        "id": "08.2",
+        "title": "Alterações, cancelamentos e divergências",
+        "lessons": [
+          "register-1",
+          "rush-2"
+        ],
+        "studies": [],
+        "observe": "Segue o procedimento e comunica a alteração ao posto envolvido.",
+        "development": "Registrar alçadas e caminhos reais no PDV da unidade."
+      },
+      {
+        "id": "08.3",
+        "title": "Conferência final e fechamento de caixa",
+        "lessons": [
+          "register-2"
+        ],
+        "studies": [],
+        "observe": "Confere pedido e valores e encaminha divergências.",
+        "development": "Detalhar fechamento e tratamento de diferença com a responsável."
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Produção e estações",
+    "goal": "Executar o padrão local com fichas, utensílios e envios claros.",
+    "audience": "Chapa, cafeteria, cozinha e produção",
+    "micros": [
+      {
+        "id": "09.1",
+        "title": "Chapa: abertura, montagem e passagem",
+        "lessons": [
+          "griddle-0",
+          "griddle-1",
+          "griddle-2"
+        ],
+        "studies": [],
+        "observe": "Prepara a estação e libera um pedido fiel à ficha e à comanda.",
+        "development": "Adicionar fotos da estação e fichas dos itens prioritários."
+      },
+      {
+        "id": "09.2",
+        "title": "Cafeteria: fichas, estação e entrega",
+        "lessons": [
+          "coffee-0",
+          "coffee-1",
+          "coffee-2"
+        ],
+        "studies": [],
+        "observe": "Repete uma bebida no padrão e confere variação e apresentação.",
+        "development": "Anexar fichas e fotos de apresentação validadas."
+      },
+      {
+        "id": "09.3",
+        "title": "Produção de padaria e confeitaria",
+        "lessons": [],
+        "studies": [],
+        "observe": "Executa a rotina orientada e identifica o ponto de conferência do lote.",
+        "development": "Criar trilhas por posto com fichas, lotes, equipamentos e critérios de qualidade validados."
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "Vitrine, estoque e desperdício",
+    "goal": "Expor, repor e registrar perdas com previsibilidade.",
+    "audience": "Vitrine, produção e liderança",
+    "micros": [
+      {
+        "id": "10.1",
+        "title": "Vitrine por unidade, etiquetas e reposição",
+        "lessons": [
+          "display-0",
+          "display-1",
+          "display-2"
+        ],
+        "studies": [],
+        "observe": "Identifica produto e etiqueta e comunica faltas à produção.",
+        "development": "Combinar com o padrão de vitrine vigente e mapear diferenças por unidade."
+      },
+      {
+        "id": "10.2",
+        "title": "Perdas, sobras e ajuste de produção",
+        "lessons": [],
+        "studies": [],
+        "observe": "Registra perdas e diferencia causas para a revisão de produção.",
+        "development": "Definir registro por motivo e rotina de revisão com produção e vitrine."
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "Embalagem, encomendas e expedição",
+    "goal": "Confirmar, embalar, conferir e entregar no destino combinado.",
+    "audience": "Encomendas, produção e expedição",
+    "micros": [
+      {
+        "id": "11.1",
+        "title": "Registro e confirmação de encomendas",
+        "lessons": [
+          "orders-0",
+          "orders-1"
+        ],
+        "studies": [],
+        "observe": "Registra o combinado e só confirma prazo após checar capacidade.",
+        "development": "Simular um pedido de WhatsApp, prazo, mudança e confirmação da retirada."
+      },
+      {
+        "id": "11.2",
+        "title": "Estação de embalagem e conferência",
+        "lessons": [
+          "orders-2",
+          "coffee-2"
+        ],
+        "studies": [],
+        "observe": "Seleciona a embalagem correta, identifica e confere antes de liberar.",
+        "development": "Montar matriz produto–embalagem–etiqueta–utensílio com fotos de endereços reais."
+      },
+      {
+        "id": "11.3",
+        "title": "Retirada, entrega e passagem de responsabilidade",
+        "lessons": [
+          "orders-2"
+        ],
+        "studies": [],
+        "observe": "Entrega o pedido certo e registra a passagem conforme o combinado.",
+        "development": "Mapear destinos, responsáveis e registro de retirada e entrega."
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "Operação do turno",
+    "goal": "Distribuir funções, coordenar o pico e transmitir pendências.",
+    "audience": "Toda a equipe e liderança",
+    "micros": [
+      {
+        "id": "12.1",
+        "title": "Abertura e fechamento por posto",
+        "lessons": [
+          "closing-0",
+          "closing-2",
+          "IS02"
+        ],
+        "studies": [],
+        "observe": "Abre e fecha o posto e comunica as pendências.",
+        "development": "Vincular checklists reais por setor e unidade."
+      },
+      {
+        "id": "12.2",
+        "title": "Pico, prioridades e cobertura",
+        "lessons": [
+          "rush-0",
+          "rush-2",
+          "IS04",
+          "IS17",
+          "IS18"
+        ],
+        "studies": [],
+        "observe": "Define a próxima prioridade e pede apoio sem deixar o posto descoberto.",
+        "development": "Simular sábado e combinar cobertura entre varanda, balcão e chapa."
+      },
+      {
+        "id": "12.3",
+        "title": "Passagem de turno e pedidos pendentes",
+        "lessons": [
+          "closing-1",
+          "griddle-2",
+          "IS20"
+        ],
+        "studies": [],
+        "observe": "O turno seguinte recebe e confirma as pendências.",
+        "development": "Criar registro único de item, situação e responsável pela próxima ação."
+      }
+    ]
+  },
+  {
+    "id": "13",
+    "title": "Liderança e formação de equipe",
+    "goal": "Conduzir encontros, dar feedback e acompanhar o padrão no posto.",
+    "audience": "Gestora e líderes de turno",
+    "micros": [
+      {
+        "id": "13.1",
+        "title": "Briefing com foco no turno",
+        "lessons": [],
+        "studies": [
+          "bc-008"
+        ],
+        "observe": "A gestora verifica se a equipe entendeu o combinado e retoma no turno seguinte.",
+        "development": "Usar a referência da New Holland e testar um foco observável por turno."
+      },
+      {
+        "id": "13.2",
+        "title": "Demonstração, simulação e feedback",
+        "lessons": [],
+        "studies": [
+          "bc-007"
+        ],
+        "observe": "A gestora observa uma execução e dá devolutiva sobre um comportamento específico.",
+        "development": "Preparar roteiro livre para notebook com caso real, pergunta e demonstração."
+      },
+      {
+        "id": "13.3",
+        "title": "Multiplicação de padrões e acompanhamento",
+        "lessons": [],
+        "studies": [
+          "bc-010"
+        ],
+        "observe": "A gestora registra o que foi demonstrado e o que precisa ser retomado.",
+        "development": "Criar registro de aplicação, revisão e acompanhamento por posto."
+      }
+    ]
+  },
+  {
+    "id": "14",
+    "title": "Segurança no trabalho",
+    "goal": "Orientar o uso seguro do posto e o encaminhamento de incidentes conforme os procedimentos locais.",
+    "audience": "Toda a equipe",
+    "micros": [
+      {
+        "id": "14.1",
+        "title": "Segurança por posto e comunicação de incidentes",
+        "lessons": [],
+        "studies": [],
+        "observe": "A pessoa localiza o procedimento e sabe a quem acionar.",
+        "development": "Mapear procedimentos vigentes com responsáveis e materiais aprovados por função."
+      }
+    ]
+  }
+]

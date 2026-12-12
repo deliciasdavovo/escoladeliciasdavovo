@@ -15,7 +15,9 @@ const areaEstudos = 'estudos';
 const endpoint = 'https://api.github.com/repos/deliciasdavovo/escoladeliciasdavovo/contents/escola-publicado.json';
 const catalog = {};
 const selection = {};
-let area = areaAulas;
+let area = 'inicio';
+let trails = [];
+let selectedTrail;
 let published;
 let drafts = {aulas:{}, estudos:{}, producao:{}, personagens:{}};
 try { Object.assign(drafts, JSON.parse(localStorage.getItem(storageKey) || '{}')); } catch {}
@@ -56,6 +58,9 @@ function lessonFields(data) {
 }
 
 function render() {
+  editor.classList.toggle('overview', area === 'inicio');
+  if (area === 'inicio') { renderHome(); return; }
+  if (area === 'trilhas') { renderTrails(); return; }
   const source = catalog[area];
   if (area === 'personagens') { renderCharacters(); return; }
   const record = source.find(entry => entry.key === selection[area]) || source[0];
@@ -138,9 +143,13 @@ function validate(data) {
 function preview(data) {
   const key = selection[area];
   window.escolaPrevia = {...published,[area]:{...published[area],[key]:data}};
+  showPage(area,key,true);
+}
+
+function showPage(pageArea,key,isDraft=false) {
   const frame = $('preview-frame');
   const integrated = key.startsWith('IS');
-  const activeArea = area;
+  const activeArea = pageArea;
   frame.onload = async () => {
     const page = frame.contentWindow;
     if (activeArea === areaEstudos) {
@@ -156,7 +165,9 @@ function preview(data) {
     }
   };
   $('preview-dialog').showModal();
-  frame.src = area === areaEstudos ? 'biblioteca.html?previa' : 'index.html?previa' + (integrated ? '#' + key : '');
+  frame.title = isDraft ? 'Prévia no site da equipe' : 'Aula no site da equipe';
+  $('preview-dialog').querySelector('button').textContent = isDraft ? 'Fechar prévia' : 'Fechar aula';
+  frame.src = (pageArea === areaEstudos ? 'biblioteca.html' : 'index.html') + (isDraft ? '?previa' : '') + (integrated ? '#' + key : '');
 }
 
 async function copy(value) {
@@ -168,6 +179,11 @@ async function copy(value) {
 editor.addEventListener('click', event => {
   const action = event.target.dataset.action;
   if (!action) return;
+  if (action === 'encounter') { openEncounter(event.target.dataset.id); return; }
+  if (action === 'trails') { selectedTrail = undefined; navigate('trilhas'); return; }
+  if (action === 'trail') { selectedTrail = event.target.dataset.id; renderTrails(); return; }
+  if (action === 'record') { navigate(event.target.dataset.area,event.target.dataset.id); return; }
+  if (action === 'open-lesson') { showPage(areaAulas,event.target.dataset.id); return; }
   const data = capture();
   if (action === 'save') save();
   if (action === 'preview' || action === 'publish') {
@@ -254,6 +270,76 @@ $('publication').onsubmit = async event => {
   finally { action.disabled = false; $('cancel-publication').disabled = false; }
 };
 
+function navigate(next, key) {
+  area = next;
+  if (key) selection[next] = key;
+  document.querySelectorAll('[data-panel]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.panel===next)));
+  status('');
+  render();
+}
+
+function renderHome() {
+  const first = encontrosDaCasa[0];
+  editor.innerHTML = `<div class="dashboard-hero">
+    <h1>Painel da gestora</h1>
+    <p>Prepare um encontro e conduza o treinamento com a equipe pelo notebook.</p>
+    <div class="actions"><button data-action="encounter" data-id="${first.id}">Abrir encontro da varanda</button></div>
+  </div>
+  <div class="dashboard-list"><h2>Encontros para aplicar</h2><div class="encounter-grid">
+  ${encontrosDaCasa.map(item => `<article class="encounter-card">
+    <small>${esc(item.area)}</small><h3>${esc(item.title)}</h3>
+    <button data-action="encounter" data-id="${item.id}">Abrir encontro</button>
+  </article>`).join('')}
+  </div></div>
+  <div class="dashboard-list"><button data-action="trails">Ver todas as trilhas →</button></div>`;
+}
+
+function renderTrails() {
+  const trail = trails.find(item => item.id === selectedTrail);
+  if (!trail) {
+    editor.innerHTML = '<h2>Trilhas de treinamento</h2><div class="trail-grid">' + trails.map(item =>
+      `<article class="trail-card"><h3>${esc(item.title)}</h3><p>${esc(item.goal)}</p>
+      <button data-action="trail" data-id="${item.id}">Abrir ${esc(item.title)}</button></article>`
+    ).join('') + '</div>';
+    return;
+  }
+  editor.innerHTML = `<p><button data-action="trails">← Todas as trilhas</button></p><h2>${esc(trail.title)}</h2>
+    <p>${esc(trail.goal)}</p><p class="muted">${esc(trail.audience)}</p>
+    ${trail.micros.map(micro => {
+      const lessons = micro.lessons.map(key => catalog.aulas.find(item => item.key === key)).filter(Boolean);
+      const studies = micro.studies.map(key => catalog.estudos.find(item => item.key === key)).filter(Boolean);
+      return `<details class="micro"><summary>${esc(micro.title)}</summary>
+        <p>${esc(micro.observe)}</p>
+        ${!lessons.length ? `<p class="muted">${esc(micro.development)}</p>` : ''}
+        ${lessons.map(lesson => `<div class="actions">
+          <button data-action="open-lesson" data-id="${esc(lesson.key)}">Abrir aula: ${esc(lesson.title)}</button>
+          <button data-action="record" data-area="aulas" data-id="${esc(lesson.key)}" aria-label="Editar ${esc(lesson.title)}">Editar</button>
+        </div>`).join('')}
+        ${studies.map(study => `<p><a target="_blank" rel="noopener" href="biblioteca.html#${esc(study.key)}">${esc(study.title)} ↗</a></p>`).join('')}
+      </details>`;
+    }).join('')}`;
+}
+
+function openEncounter(id) {
+  const encounter = encontrosDaCasa.find(item => item.id === id);
+  if (!encounter) return;
+  const material = published.aulas[encounter.lesson];
+  $('encounter-content').innerHTML = `<h2>${esc(encounter.title)}</h2>
+    <h3>Situação para a equipe</h3><p>${esc(encounter.situation)}</p>
+    <p><strong>${esc(encounter.question)}</strong></p>
+    ${escolaEditorial.url(material?.video)
+      ? '<h3>Vídeo do encontro</h3>' + escolaEditorial.materials({video:material.video})
+      : '<p class="muted">O vídeo deste encontro ainda pode ser vinculado em Editar aulas.</p>'}
+    <h3>Treinamento conduzido pela gestora</h3><p>${esc(encounter.apply)}</p>
+    <h3>O que observar no turno</h3><p>${esc(encounter.observe)}</p>
+    <div class="actions"><button id="encounter-lesson">Abrir aula de apoio</button>
+    <button id="encounter-edit">Editar material da aula</button></div>`;
+  const dialog = $('encounter-dialog');
+  $('encounter-lesson').onclick = () => { dialog.close(); showPage(areaAulas,encounter.lesson); };
+  $('encounter-edit').onclick = () => { dialog.close(); navigate(areaAulas,encounter.lesson); };
+  dialog.showModal();
+}
+
 function loadCatalog(id, property) {
   const frame = $(id);
   if (frame.contentWindow[property]) return frame.contentWindow[property];
@@ -267,18 +353,14 @@ function loadCatalog(id, property) {
 }
 Promise.all([
   loadCatalog('catalog-aulas','escolaAulas'), loadCatalog('catalog-estudos','escolaEstudos'),
-  escolaEditorial.read, fetch('escola-elenco.json').then(response => response.json())
-]).then(([lessons,studies,data,characters]) => {
+  escolaEditorial.read, fetch('escola-elenco.json').then(response => response.json()),
+  fetch('escola-trilhas.json').then(response => response.json())
+]).then(([lessons,studies,data,characters,trackCatalog]) => {
   catalog.aulas = catalog.producao = lessons;
   catalog.estudos = studies;
   catalog.personagens = Object.fromEntries(characters.map((item,i) => ['ec-' + i,item]));
   published = data;
-  document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => {
-    area = button.dataset.panel;
-    document.querySelectorAll('[data-panel]').forEach(tab => tab.setAttribute('aria-pressed',String(tab===button)));
-    status('');
-    render();
-  }));
-  status('');
-  render();
+  trails = trackCatalog;
+  document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => navigate(button.dataset.panel)));
+  navigate(area);
 }).catch(error => status('Não foi possível abrir o painel. ' + error.message));
