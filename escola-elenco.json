@@ -5,13 +5,17 @@
     "traits": "Sábia, acolhedora, firme, espirituosa; pode ter dificuldade de delegar",
     "direction": "Concilia pessoas, processos e resultados; corrige com respeito",
     "appearance": "Laço xadrez laranja e creme, vestido verde-musgo, avental creme bordado em laranja e verde, gola e punhos creme, coque grisalho volumoso, óculos redondos baixos e brincos de pérola.",
-    "prompt": "Vovozinha da Escola da Casa, gestora adulta idosa, em estética artesanal 3D de livro ilustrado e stop motion. Laço xadrez laranja e creme, vestido verde-musgo, avental creme bordado em laranja e verde, coque grisalho volumoso, óculos redondos baixos e brincos de pérola. Postura acolhedora e firme. Luz suave de padaria artesanal."
+    "prompt": "Vovozinha da Escola da Casa, gestora adulta idosa, em estética artesanal 3D de livro ilustrado e stop motion. Laço xadrez laranja e creme, vestido verde-musgo, avental creme bordado em laranja e verde, coque grisalho volumoso, óculos redondos baixos e brincos de pérola. Postura acolhedora e firme. Luz suave de padaria artesanal.",
+    "reference": "materiais/vovozinha-guia.webp"
   },
   {
     "name": "Augusto",
     "role": "Gestão técnica, protocolos, higiene, padronização e segurança alimentar",
     "traits": "Metódico, racional, detalhista, excêntrico; às vezes complica o simples",
-    "direction": "Explica o porquê dos procedimentos e revisa processos"
+    "direction": "Explica o porquê dos procedimentos e revisa processos",
+    "reference": "materiais/augusto-guia.webp",
+    "appearance": "Cabelo grisalho ondulado, bigode grosso, sobrancelhas marcadas, camisa creme, colete verde-musgo, avental creme bordado, calça marrom e relógio de pulso.",
+    "prompt": "Use a prancha anexada como referência de rosto, proporções e figurino. Augusto, gestor de operações e padrões da Escola da Casa, em animação 3D estilizada com texturas artesanais. Cabelo grisalho ondulado, bigode grosso, sobrancelhas marcadas, camisa creme, colete verde-musgo, avental creme bordado, calça marrom e relógio de pulso. Expressão atenta e bem-humorada. Movimentos precisos e postura didática. Luz quente de padaria artesanal."
   },
   {
     "name": "Helena",

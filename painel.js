@@ -84,9 +84,11 @@ function render() {
 }
 
 function productionFields(data) {
-  const cast = Object.entries({...catalog.personagens, ...drafts.personagens});
+  const cast = Object.entries({...catalog.personagens, ...drafts.personagens}).map(([key,item]) => [key,{...item,reference:item.reference || catalog.personagens[key]?.reference}]);
   return '<p class="muted">Escolha uma aula e baixe o roteiro com os prompts e as referências do elenco para usar na geração dos vídeos.</p>' +
-    '<p><a href="materiais/vovozinha-guia.webp" download="Vovozinha-referencia.webp">Baixar prancha de referência da Vovozinha</a></p>' +
+    '<div class="actions">' + cast.filter(([,item]) => escolaEditorial.url(item.reference)).map(([,item]) =>
+      '<a href="' + esc(escolaEditorial.url(item.reference)) + '" download>Baixar prancha — ' + esc(item.name) + '</a>'
+    ).join('') + '</div>' +
     field('Roteiro', 'script', data.script) + field('Prompt de construção do vídeo', 'prompt', data.prompt) +
     field('Prompts por cena', 'scenes', data.scenes) + field('Links das referências', 'references', data.references) +
     '<fieldset><legend>Personagens da aula</legend>' + cast.map(([key, item]) =>
@@ -100,7 +102,7 @@ function renderCharacters() {
   const entries = Object.entries(characters).map(([key, value]) => ({key,title:value.name || 'Novo personagem'}));
   const key = selection.personagens = selection.personagens || entries[0].key;
   const item = {...catalog.personagens[key], ...characters[key]};
-  if (key === 'ec-0' && !item.reference) item.reference = 'materiais/vovozinha-guia.webp';
+  item.reference ||= catalog.personagens[key]?.reference;
   const picture = escolaEditorial.url(item.reference);
   editor.innerHTML = '<h2>Biblioteca de personagens</h2><label>Personagem' + select(entries,key,'record') + '</label>' +
     (picture ? '<img class="reference" src="' + esc(picture) + '" referrerpolicy="no-referrer" alt="Referência de ' + esc(item.name) + '"><p><a href="' + esc(picture) + '" target="_blank" rel="noopener">Abrir prancha de referência ↗</a></p>' : '') +
@@ -190,7 +192,7 @@ function productionText(lesson,data) {
   const cast = {...catalog.personagens,...drafts.personagens};
   const characters = data.cast.map(key => {
     const character = {...catalog.personagens[key],...cast[key]};
-    if (key==='ec-0' && !character.reference) character.reference='materiais/vovozinha-guia.webp';
+    character.reference ||= catalog.personagens[key]?.reference;
     return characterText(character);
   }).filter(Boolean);
   return ['ESCOLA DA CASA — PRODUÇÃO DE VÍDEO',lesson.group + ' — ' + lesson.title,
@@ -400,13 +402,12 @@ function loadCatalog(id, property) {
 }
 Promise.all([
   loadCatalog('catalog-aulas','escolaAulas'), loadCatalog('catalog-estudos','escolaEstudos'),
-  escolaEditorial.read, fetch('escola-elenco.json').then(response => response.json()),
+  escolaEditorial.read, fetch('escola-elenco.json?v=augusto').then(response => response.json()),
   fetch('escola-trilhas.json').then(response => response.json())
 ]).then(([lessons,studies,data,characters,trackCatalog]) => {
   catalog.aulas = catalog.producao = lessons;
   catalog.estudos = studies;
   catalog.personagens = Object.fromEntries(characters.map((item,i) => ['ec-' + i,item]));
-  catalog.personagens['ec-0'].reference = 'materiais/vovozinha-guia.webp';
   published = data;
   trails = trackCatalog;
   document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => navigate(button.dataset.panel)));
