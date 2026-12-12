@@ -1,0 +1,284 @@
+'use strict';
+const $ = id => document.getElementById(id);
+const editor = $('editor');
+const status = message => { $('status').textContent = message; };
+const esc = escolaEditorial.esc;
+const storageKey = 'escola-da-casa-painel-v1';
+const areaAulas = 'aulas';
+const example = {
+  script:'Uma cliente para diante da vitrine e ainda não escolheu. Ana reconhece sua chegada. A Vovozinha mostra como fazer uma pergunta que ajuda a cliente a decidir.',
+  prompt:'Animação artesanal 3D de livro ilustrado e stop motion, no balcão da Delícias da Vovó. Use as fichas de Ana e Vovozinha para manter o elenco consistente. Interpretação natural, gestos pequenos, luz quente de padaria e falas em português do Brasil.',
+  scenes:'Cena 1 · Plano de conjunto da vitrine. Ana percebe a cliente e faz contato visual.\nCena 2 · A cliente diz que procura algo para levar para o café. Ana pergunta quantas pessoas vão comer.\nCena 3 · A Vovozinha observa a escolha e conclui: “Acolher é ajudar a pessoa a escolher com calma.”',
+  cast:['ec-0','ec-4']
+};
+const areaEstudos = 'estudos';
+const endpoint = 'https://api.github.com/repos/deliciasdavovo/escoladeliciasdavovo/contents/escola-publicado.json';
+const catalog = {};
+const selection = {};
+let area = areaAulas;
+let published;
+let drafts = {aulas:{}, estudos:{}, producao:{}, personagens:{}};
+try { Object.assign(drafts, JSON.parse(localStorage.getItem(storageKey) || '{}')); } catch {}
+
+function save(message = 'Rascunho salvo neste navegador.') {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(drafts));
+    status(message);
+    return true;
+  } catch {
+    status('Não foi possível guardar o rascunho neste navegador.');
+    return false;
+  }
+}
+
+function field(label, name, value, multiline = true) {
+  return '<label>' + esc(label) + (multiline
+    ? '<textarea name="' + name + '">' + esc(value) + '</textarea>'
+    : '<input name="' + name + '" value="' + esc(value) + '">') + '</label>';
+}
+
+function select(entries, selected, id) {
+  return '<select id="' + id + '">' + entries.map(entry =>
+    '<option value="' + esc(entry.key) + '"' + (entry.key === selected ? ' selected' : '') + '>' +
+    esc(entry.group ? entry.group + ' · ' + entry.title : entry.title) + '</option>').join('') + '</select>';
+}
+
+function lessonFields(data) {
+  const labels = ['Pergunta', 'Resposta correta', 'Alternativa incorreta 1', 'Alternativa incorreta 2', 'Explicação'];
+  return '<fieldset><legend>Entender</legend>' +
+    field('Texto da aula', 'text', data.text) +
+    field('Link do vídeo', 'video', data.video, false) +
+    field('Link do PDF', 'pdf', data.pdf, false) +
+    '</fieldset><fieldset><legend>Praticar</legend>' +
+    field('Atividade para a equipe', 'task', data.task) +
+    '</fieldset><fieldset><legend>Conferir</legend>' +
+    labels.map((label, i) => field(label, 'quiz' + i, data.quiz?.[i])).join('') + '</fieldset>';
+}
+
+function render() {
+  const source = catalog[area];
+  if (area === 'personagens') { renderCharacters(); return; }
+  const record = source.find(entry => entry.key === selection[area]) || source[0];
+  const key = selection[area] = record.key;
+  const initial = area === 'producao' && key === 'service-0' ? example : {};
+  const data = {...record, ...initial, ...published[area]?.[key], ...drafts[area][key]};
+  const study = area === areaEstudos;
+  const production = area === 'producao';
+  editor.innerHTML = '<h2>' + (study ? 'Biblioteca do Conhecimento' : production ? 'Produção de vídeos' : 'Treinamentos') + '</h2>' +
+    '<label>' + (study ? 'Estudo' : 'Aula') + select(source, key, 'record') + '</label><form id="entry">' +
+    (study ? field('Título', 'title', data.title, false) + data.sections.map((section,i) =>
+      field(section.title, 'section' + i, section.text)).join('') : production ? productionFields(data) : lessonFields(data)) +
+    '</form>';
+  if (production) {
+    editor.insertAdjacentHTML('beforeend','<div class="actions"><button data-action="save">Salvar rascunho</button><button data-action="copy-production">Copiar roteiro e prompts</button></div>');
+  } else editor.append($('publication-actions').content.cloneNode(true));
+  $('record').onchange = event => { selection[area] = event.target.value; render(); };
+  $('entry').onsubmit = event => event.preventDefault();
+  $('entry').oninput = () => { capture(); save(); };
+}
+
+function productionFields(data) {
+  const cast = Object.entries({...catalog.personagens, ...drafts.personagens});
+  return '<p class="muted">Roteiros, prompts e referências ficam neste navegador.</p>' +
+    field('Roteiro', 'script', data.script) + field('Prompt de construção do vídeo', 'prompt', data.prompt) +
+    field('Prompts por cena', 'scenes', data.scenes) + field('Links das referências', 'references', data.references) +
+    '<fieldset><legend>Personagens da aula</legend>' + cast.map(([key, item]) =>
+      '<label style="display:flex;align-items:center"><input style="width:auto" type="checkbox" name="cast" value="' +
+      esc(key) + '"' + (data.cast?.includes(key) ? ' checked' : '') + '> ' + esc(item.name) + '</label>').join('') + '</fieldset>';
+}
+
+const characterFields = {name:'Nome', role:'Função', appearance:'Aparência e figurino', traits:'Personalidade', direction:'Atuação e expressões', voice:'Voz', reference:'Link da imagem oficial', prompt:'Prompt-base'};
+function renderCharacters() {
+  const characters = {...catalog.personagens, ...drafts.personagens};
+  const entries = Object.entries(characters).map(([key, value]) => ({key,title:value.name || 'Novo personagem'}));
+  const key = selection.personagens = selection.personagens || entries[0].key;
+  const item = characters[key];
+  const picture = escolaEditorial.url(item.reference);
+  editor.innerHTML = '<h2>Biblioteca de personagens</h2><label>Personagem' + select(entries,key,'record') + '</label>' +
+    (picture ? '<img class="reference" src="' + esc(picture) + '" referrerpolicy="no-referrer" alt="Referência de ' + esc(item.name) + '">' : '') +
+    '<form id="entry">' + Object.entries(characterFields).map(([name,label]) => field(label,name,item[name],name!=='name'&&name!=='reference')).join('') +
+    '</form><div class="actions"><button data-action="save">Salvar ficha</button><button data-action="copy-character">Copiar prompt-base</button><button data-action="add-character">Adicionar personagem</button></div>';
+  $('record').onchange = event => { selection.personagens = event.target.value; render(); };
+  $('entry').onsubmit = event => event.preventDefault();
+  $('entry').oninput = () => { capture(); save(); };
+}
+
+function capture() {
+  const form = new FormData($('entry'));
+  const value = name => String(form.get(name) || '').trim();
+  const key = selection[area];
+  let data;
+  if (area === areaAulas) {
+    data = Object.fromEntries(['text','task','video','pdf'].map(name => [name,value(name)]));
+    const quiz = Array.from({length:5}, (_,i) => value('quiz' + i));
+    if (quiz.some(Boolean)) data.quiz = quiz;
+  } else if (area === areaEstudos) {
+    data = {title:value('title'), sections:catalog.estudos.find(study => study.key===key).sections.map(
+      (section,i) => ({title:section.title,text:value('section' + i)}))};
+  } else if (area === 'producao') {
+    data = {script:value('script'),prompt:value('prompt'),scenes:value('scenes'),references:value('references'),cast:form.getAll('cast')};
+  } else data = Object.fromEntries(Object.keys(characterFields).map(name => [name,value(name)]));
+  drafts[area][key] = data;
+  return data;
+}
+
+function validate(data) {
+  if (area === areaEstudos && !data.title) throw new Error('Preencha o título do estudo.');
+  if (data.quiz && (data.quiz.slice(0,4).some(value => !value) || new Set(data.quiz.slice(1,4)).size !== 3)) {
+    throw new Error('Preencha a pergunta e três alternativas diferentes.');
+  }
+  for (const name of ['video','pdf']) {
+    const value = data[name];
+    if (value && (!escolaEditorial.url(value) || (!/^https:\/\//i.test(value) && !value.startsWith('materiais/')))) {
+      throw new Error('Use um link HTTPS ou um arquivo da pasta materiais/.');
+    }
+  }
+}
+
+function preview(data) {
+  const key = selection[area];
+  window.escolaPrevia = {...published,[area]:{...published[area],[key]:data}};
+  const frame = $('preview-frame');
+  const integrated = key.startsWith('IS');
+  const activeArea = area;
+  frame.onload = async () => {
+    const page = frame.contentWindow;
+    if (activeArea === areaEstudos) {
+      await page.escolaEstudos;
+      const detail = page.document.getElementById(key);
+      detail.querySelector('details').open = true;
+      detail.scrollIntoView();
+    } else if (!integrated) {
+      await page.escolaAulas;
+      const split = key.lastIndexOf('-');
+      page.openCourse(key.slice(0,split));
+      page.chooseLesson(Number(key.slice(split+1)));
+    }
+  };
+  $('preview-dialog').showModal();
+  frame.src = area === areaEstudos ? 'biblioteca.html?previa' : 'index.html?previa' + (integrated ? '#' + key : '');
+}
+
+async function copy(value) {
+  if (!value.trim()) { status('Preencha o prompt antes de copiar.'); return; }
+  try { await navigator.clipboard.writeText(value); status('Copiado.'); }
+  catch { status('Selecione o texto no campo para copiar.'); }
+}
+
+editor.addEventListener('click', event => {
+  const action = event.target.dataset.action;
+  if (!action) return;
+  const data = capture();
+  if (action === 'save') save();
+  if (action === 'preview' || action === 'publish') {
+    try {
+      validate(data);
+      if (action === 'preview') preview(data);
+      else { $('publication-status').textContent = ''; $('publish-dialog').showModal(); }
+    } catch (error) { status(error.message); }
+  }
+  if (action === 'copy-character') copy(data.prompt);
+  if (action === 'copy-production') {
+    const cast = {...catalog.personagens,...drafts.personagens};
+    copy([data.script,data.prompt,data.scenes,data.references,
+      ...data.cast.map(key => cast[key]).filter(Boolean).map(character => [character.name,character.prompt].filter(Boolean).join('\n'))
+    ].filter(Boolean).join('\n\n'));
+  }
+  if (action === 'add-character') {
+    const key = crypto.randomUUID();
+    drafts.personagens[key] = {name:'Novo personagem'};
+    selection.personagens = key;
+    save();
+    renderCharacters();
+    $('entry').elements.name.select();
+  }
+});
+
+$('preview-dialog').addEventListener('close', () => {
+  $('preview-frame').onload = null;
+  $('preview-frame').src = 'about:blank';
+  delete window.escolaPrevia;
+});
+$('cancel-publication').onclick = () => $('publish-dialog').close();
+$('publish-dialog').addEventListener('close', () => { $('token').value=''; });
+
+function encode(value) {
+  return btoa(Array.from(new TextEncoder().encode(value), byte => String.fromCharCode(byte)).join(''));
+}
+function decode(value) {
+  return new TextDecoder().decode(Uint8Array.from(atob(value), char => char.charCodeAt(0)));
+}
+
+$('publication').onsubmit = async event => {
+  event.preventDefault();
+  const action = $('confirm-publication');
+  const report = message => { $('publication-status').textContent = message; };
+  const activeArea = area;
+  const key = selection[area];
+  const token = $('token').value.trim();
+  $('token').value = '';
+  action.disabled = true;
+  $('cancel-publication').disabled = true;
+  report('Enviando a atualização ao GitHub…');
+  try {
+    const data = capture();
+    validate(data);
+    const headers = {Authorization:'Bearer ' + token, Accept:'application/vnd.github+json'};
+    const current = await fetch(endpoint + '?ref=main', {headers, cache:'no-store'});
+    if (!current.ok) throw new Error('Não foi possível ler o conteúdo no GitHub (HTTP ' + current.status + '). Confira a permissão do token.');
+    const file = await current.json();
+    const next = JSON.parse(decode(file.content));
+    if (JSON.stringify(next[activeArea][key]) !== JSON.stringify(published[activeArea][key])) {
+      published = next;
+      throw new Error('Esta página mudou desde que o painel abriu. Confira a versão publicada antes de confirmar de novo.');
+    }
+    if (activeArea === areaAulas) {
+      const original = catalog.aulas.find(lesson => lesson.key === key);
+      for (const field of ['text','task','quiz']) {
+        if (JSON.stringify(data[field]) === JSON.stringify(original[field])) delete data[field];
+      }
+    }
+    next[activeArea][key] = data;
+    const response = await fetch(endpoint, {method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({
+      branch:'main', message:'Atualiza conteúdo da Escola da Casa', sha:file.sha,
+      content:encode(JSON.stringify(next,null,2) + '\n')
+    })});
+    if (!response.ok) throw new Error(response.status === 409
+      ? 'O conteúdo foi atualizado por outra publicação. Tente novamente.'
+      : 'O GitHub recusou a publicação (HTTP ' + response.status + '). Confira a permissão de escrita.');
+    published = next;
+    delete drafts[activeArea][key];
+    save('Alteração enviada. O GitHub Pages pode levar alguns minutos para atualizar o site.');
+    $('publish-dialog').close();
+  } catch (error) { report(error.message); }
+  finally { action.disabled = false; $('cancel-publication').disabled = false; }
+};
+
+function loadCatalog(id, property) {
+  const frame = $(id);
+  if (frame.contentWindow[property]) return frame.contentWindow[property];
+  return new Promise((resolve,reject) => {
+    frame.addEventListener('load', () => {
+      const result = frame.contentWindow[property];
+      if (result) resolve(result);
+      else reject(new Error('Catálogo indisponível.'));
+    }, {once:true});
+  });
+}
+Promise.all([
+  loadCatalog('catalog-aulas','escolaAulas'), loadCatalog('catalog-estudos','escolaEstudos'),
+  escolaEditorial.read, fetch('escola-elenco.json').then(response => response.json())
+]).then(([lessons,studies,data,characters]) => {
+  catalog.aulas = catalog.producao = lessons;
+  catalog.estudos = studies;
+  catalog.personagens = Object.fromEntries(characters.map((item,i) => ['ec-' + i,item]));
+  published = data;
+  document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => {
+    area = button.dataset.panel;
+    document.querySelectorAll('[data-panel]').forEach(tab => tab.setAttribute('aria-pressed',String(tab===button)));
+    status('');
+    render();
+  }));
+  status('');
+  render();
+}).catch(error => status('Não foi possível abrir o painel. ' + error.message));

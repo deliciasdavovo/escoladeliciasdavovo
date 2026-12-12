@@ -574,7 +574,7 @@ button, a, input, select {touch-action: manipulation;}
  <div class="header-right"><button class="user-pill" id="resetBtn" title="Limpar progresso salvo neste navegador">↻ Reiniciar demo</button></div>
 </header>
 <nav class="nav" aria-label="Navegação principal">
- <a class="current" href="#treinamentos">Treinamentos</a><a href="#padroes">Padrões da casa</a><a href="#minha-trilha">Minha trilha</a><a href="biblioteca.html">Biblioteca do Conhecimento</a>
+ <a class="current" href="#treinamentos">Treinamentos</a><a href="#padroes">Padrões da casa</a><a href="#minha-trilha">Minha trilha</a><a href="biblioteca.html">Biblioteca do Conhecimento</a><a href="painel.html">Painel da Escola</a>
 </nav>
 <section class="hero" id="minha-trilha">
  <div class="hero-inner">
@@ -836,7 +836,7 @@ function renderModal(){
  }else if(currentStage===2){
  const q=getQuiz(c,l);
  content=`<div class="learning-stage"><span class="lesson-kicker">AULA ${currentLesson+1} DE ${c.lessons.length} · ETAPA 03</span><h3>Vamos conferir?</h3><p>Uma pergunta rápida para fixar o principal cuidado desta aula.</p>
- <div class="quiz-card"><span class="stage-badge">SITUAÇÃO ${c.id==='receive'?(receiveQuizStep+1)+' DE 3':'DO DIA A DIA'}</span><h4>${q.title}</h4>${q.answers.map((a,i)=>`<label class="quiz-option ${selectedQuiz===i?'selected':''}"><input type="radio" name="quizChoice" value="${i}" ${selectedQuiz===i?'checked':''}/><span>${a}</span></label>`).join('')}</div>
+ <div class="quiz-card"><span class="stage-badge">SITUAÇÃO ${c.id==='receive'&&!l.editorial?.quiz?.length?(receiveQuizStep+1)+' DE 3':'DO DIA A DIA'}</span><h4>${q.title}</h4>${q.answers.map((a,i)=>`<label class="quiz-option ${selectedQuiz===i?'selected':''}"><input type="radio" name="quizChoice" value="${i}" ${selectedQuiz===i?'checked':''}/><span>${a}</span></label>`).join('')}</div>
  ${quizFeedback?`<div role="status" class="quiz-feedback ${quizFeedback==='good'?'good':'bad'}">${quizFeedback==='good'?'Muito bem! Essa atitude segue o padrão apresentado na aula.':'Ainda não. Releia os pontos da aula e tente novamente.'}</div>`:''}
  <div class="step-bottom"><button class="action secondary" id="backToPractice">← Voltar à prática</button><button class="action" id="checkQuiz" ${selectedQuiz===null?'disabled':''}>Verificar resposta →</button></div></div>`;
  }else{
@@ -870,7 +870,7 @@ function renderModal(){
   if(selectedQuiz===null)return;
   quizFeedback=q.answers[selectedQuiz]===q.correct?'good':'bad';
   if(quizFeedback==='good'){
-   if(c.id==='receive'&&receiveQuizStep<2){
+   if(c.id==='receive'&&!l.editorial?.quiz?.length&&receiveQuizStep<2){
     receiveQuizStep++;selectedQuiz=null;quizFeedback=null;renderModal();toast('Boa! Vamos à próxima situação.');return;
    }
    checked[key]=true;save();updateProgress();renderCards();currentStage=3;selectedQuiz=null;toast('Aula revisada com sucesso!')}
@@ -899,6 +899,8 @@ renderFilters();renderCards();updateProgress();
 </script>
 <script src="conteudos-treinamentos.js"></script>
 <script src="modos-atendimento.js"></script>
+<script src="escola-editorial.js"></script>
+<script src="escola-aulas-editoriais.js"></script>
 <script src="inteligencia-de-servir-integrada.js"></script>
 </body>
 </html>

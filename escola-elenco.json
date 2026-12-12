@@ -1,0 +1,76 @@
+[
+  {
+    "name": "EC01 — Vovozinha",
+    "role": "Gestora geral e mentora; cultura e valores",
+    "traits": "Sábia, acolhedora, firme, espirituosa; pode ter dificuldade de delegar",
+    "direction": "Concilia pessoas, processos e resultados; corrige com respeito",
+    "appearance": "Laço xadrez laranja e creme, vestido verde-musgo, avental creme bordado em laranja e verde, gola e punhos creme, coque grisalho volumoso, óculos redondos baixos e brincos de pérola.",
+    "prompt": "Vovozinha da Escola da Casa, gestora adulta idosa, em estética artesanal 3D de livro ilustrado e stop motion. Laço xadrez laranja e creme, vestido verde-musgo, avental creme bordado em laranja e verde, coque grisalho volumoso, óculos redondos baixos e brincos de pérola. Postura acolhedora e firme. Luz suave de padaria artesanal."
+  },
+  {
+    "name": "Augusto",
+    "role": "Gestão técnica, protocolos, higiene, padronização e segurança alimentar",
+    "traits": "Metódico, racional, detalhista, excêntrico; às vezes complica o simples",
+    "direction": "Explica o porquê dos procedimentos e revisa processos"
+  },
+  {
+    "name": "Helena",
+    "role": "Gestão da produção, planejamento, qualidade e desperdício",
+    "traits": "Prática, objetiva, determinada; impaciente com imprevistos",
+    "direction": "Organiza prioridades, recursos e ritmo da operação"
+  },
+  {
+    "name": "Aurora",
+    "role": "Gestão de pessoas, motivação, desenvolvimento e comunicação",
+    "traits": "Alegre, carismática, espontânea, emocionalmente inteligente; positividade não deve invalidar dificuldades",
+    "direction": "Desenvolve confiança, conduz conversas difíceis, ajuda a equipe a crescer"
+  },
+  {
+    "name": "Ana",
+    "role": "Atendente",
+    "traits": "Ágil, competente, decidida; impaciente e resistente a orientações",
+    "direction": "Acolhimento, velocidade com qualidade, protocolos"
+  },
+  {
+    "name": "Bia",
+    "role": "Aprendiz",
+    "traits": "Curiosa, espontânea, esforçada, um pouco atrapalhada",
+    "direction": "Aprendizagem, dúvidas, confiança, organização"
+  },
+  {
+    "name": "Rafael",
+    "role": "Garçom",
+    "traits": "Carismático, brincalhão, persuasivo; improvisa e pode prometer demais",
+    "direction": "Atendimento às mesas, vendas, expectativas"
+  },
+  {
+    "name": "Taís",
+    "role": "Confeiteira",
+    "traits": "Criativa, cuidadosa, perfeccionista, sensível a críticas",
+    "direction": "Qualidade, tempo, feedback, padronização"
+  },
+  {
+    "name": "Clara",
+    "role": "Operadora de caixa",
+    "traits": "Responsável, observadora, reservada; dificuldade em se posicionar",
+    "direction": "Conferência, comunicação, pedidos e pagamentos"
+  },
+  {
+    "name": "Marcos",
+    "role": "Padeiro/confeiteiro",
+    "traits": "Habilidoso, experiente, bem-humorado, teimoso",
+    "direction": "Produção, adaptação a mudanças, cooperação"
+  },
+  {
+    "name": "Rosa",
+    "role": "Cozinheira",
+    "traits": "Enérgica, prática, franca e protetora",
+    "direction": "Organização da cozinha, prioridades, cooperação"
+  },
+  {
+    "name": "Cida",
+    "role": "Auxiliar de limpeza",
+    "traits": "Observadora, criteriosa, inteligente e espirituosa",
+    "direction": "Higiene, prevenção, respeito ao trabalho de todos"
+  }
+]
