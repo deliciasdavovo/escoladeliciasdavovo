@@ -63,7 +63,8 @@ function render() {
   if (area === 'trilhas') { renderTrails(); return; }
   const source = catalog[area];
   if (area === 'personagens') { renderCharacters(); return; }
-  const record = source.find(entry => entry.key === selection[area]) || source[0];
+  const defaultKey = area === 'producao' ? 'service-0' : undefined;
+  const record = source.find(entry => entry.key === (selection[area] || defaultKey)) || source[0];
   const key = selection[area] = record.key;
   const initial = area === 'producao' && key === 'service-0' ? example : {};
   const data = {...record, ...initial, ...published[area]?.[key], ...drafts[area][key]};
@@ -75,7 +76,7 @@ function render() {
       field(section.title, 'section' + i, section.text)).join('') : production ? productionFields(data) : lessonFields(data)) +
     '</form>';
   if (production) {
-    editor.insertAdjacentHTML('beforeend','<div class="actions"><button data-action="save">Salvar rascunho</button><button data-action="copy-production">Copiar roteiro e prompts</button></div>');
+    editor.insertAdjacentHTML('beforeend','<div class="actions"><button data-action="save">Salvar rascunho</button><button data-action="copy-production">Copiar roteiro e prompts</button><button class="primary" data-action="download-production">Baixar roteiro e prompts (.txt)</button></div>');
   } else editor.append($('publication-actions').content.cloneNode(true));
   $('record').onchange = event => { selection[area] = event.target.value; render(); };
   $('entry').onsubmit = event => event.preventDefault();
@@ -84,7 +85,8 @@ function render() {
 
 function productionFields(data) {
   const cast = Object.entries({...catalog.personagens, ...drafts.personagens});
-  return '<p class="muted">Roteiros, prompts e referências ficam neste navegador.</p>' +
+  return '<p class="muted">Escolha uma aula e baixe o roteiro com os prompts e as referências do elenco para usar na geração dos vídeos.</p>' +
+    '<p><a href="materiais/vovozinha-guia.webp" download="Vovozinha-referencia.webp">Baixar prancha de referência da Vovozinha</a></p>' +
     field('Roteiro', 'script', data.script) + field('Prompt de construção do vídeo', 'prompt', data.prompt) +
     field('Prompts por cena', 'scenes', data.scenes) + field('Links das referências', 'references', data.references) +
     '<fieldset><legend>Personagens da aula</legend>' + cast.map(([key, item]) =>
@@ -97,12 +99,13 @@ function renderCharacters() {
   const characters = {...catalog.personagens, ...drafts.personagens};
   const entries = Object.entries(characters).map(([key, value]) => ({key,title:value.name || 'Novo personagem'}));
   const key = selection.personagens = selection.personagens || entries[0].key;
-  const item = characters[key];
+  const item = {...catalog.personagens[key], ...characters[key]};
+  if (key === 'ec-0' && !item.reference) item.reference = 'materiais/vovozinha-guia.webp';
   const picture = escolaEditorial.url(item.reference);
   editor.innerHTML = '<h2>Biblioteca de personagens</h2><label>Personagem' + select(entries,key,'record') + '</label>' +
-    (picture ? '<img class="reference" src="' + esc(picture) + '" referrerpolicy="no-referrer" alt="Referência de ' + esc(item.name) + '">' : '') +
+    (picture ? '<img class="reference" src="' + esc(picture) + '" referrerpolicy="no-referrer" alt="Referência de ' + esc(item.name) + '"><p><a href="' + esc(picture) + '" target="_blank" rel="noopener">Abrir prancha de referência ↗</a></p>' : '') +
     '<form id="entry">' + Object.entries(characterFields).map(([name,label]) => field(label,name,item[name],name!=='name'&&name!=='reference')).join('') +
-    '</form><div class="actions"><button data-action="save">Salvar ficha</button><button data-action="copy-character">Copiar prompt-base</button><button data-action="add-character">Adicionar personagem</button></div>';
+    '</form><div class="actions"><button data-action="save">Salvar ficha</button><button data-action="copy-character">Copiar prompt-base</button><button data-action="download-character">Baixar ficha e prompt (.txt)</button><button data-action="add-character">Adicionar personagem</button></div>';
   $('record').onchange = event => { selection.personagens = event.target.value; render(); };
   $('entry').onsubmit = event => event.preventDefault();
   $('entry').oninput = () => { capture(); save(); };
@@ -176,6 +179,42 @@ async function copy(value) {
   catch { status('Selecione o texto no campo para copiar.'); }
 }
 
+function characterText(character) {
+  return Object.entries(characterFields).map(([key,label]) => {
+    const value = key==='reference' ? escolaEditorial.url(character[key]) : character[key];
+    return value ? label + '\n' + value : '';
+  }).filter(Boolean).join('\n\n');
+}
+
+function productionText(lesson,data) {
+  const cast = {...catalog.personagens,...drafts.personagens};
+  const characters = data.cast.map(key => {
+    const character = {...catalog.personagens[key],...cast[key]};
+    if (key==='ec-0' && !character.reference) character.reference='materiais/vovozinha-guia.webp';
+    return characterText(character);
+  }).filter(Boolean);
+  return ['ESCOLA DA CASA — PRODUÇÃO DE VÍDEO',lesson.group + ' — ' + lesson.title,
+    data.script && 'ROTEIRO\n' + data.script,
+    data.prompt && 'PROMPT GERAL\n' + data.prompt,
+    data.scenes && 'PROMPTS POR CENA\n' + data.scenes,
+    data.references && 'REFERÊNCIAS DA AULA\n' + data.references,
+    characters.length && 'ELENCO\n\n' + characters.join('\n\n')
+  ].filter(Boolean).join('\n\n');
+}
+
+function downloadText(name,content) {
+  if (!content.trim()) { status('Preencha o material antes de baixar.'); return; }
+  const url=URL.createObjectURL(new Blob([content+'\n'],{type:'text/plain;charset=utf-8'}));
+  const anchor=document.createElement('a');
+  anchor.href=url;
+  anchor.download=name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]+/g,'-')+'.txt';
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  status('Arquivo de produção preparado para baixar.');
+}
+
 editor.addEventListener('click', event => {
   const action = event.target.dataset.action;
   if (!action) return;
@@ -194,11 +233,19 @@ editor.addEventListener('click', event => {
     } catch (error) { status(error.message); }
   }
   if (action === 'copy-character') copy(data.prompt);
-  if (action === 'copy-production') {
-    const cast = {...catalog.personagens,...drafts.personagens};
-    copy([data.script,data.prompt,data.scenes,data.references,
-      ...data.cast.map(key => cast[key]).filter(Boolean).map(character => [character.name,character.prompt].filter(Boolean).join('\n'))
-    ].filter(Boolean).join('\n\n'));
+  if (action === 'download-character') {
+    downloadText('Ficha-' + (data.name || 'personagem'),characterText(data));
+  }
+  if (action === 'copy-production' || action === 'download-production') {
+    if (![data.script,data.prompt,data.scenes,data.references].some(Boolean) && !data.cast.length) {
+      status('Preencha o material da aula ou selecione um personagem.');
+      return;
+    }
+    const key = selection.producao;
+    const lesson = catalog.producao.find(item => item.key === key);
+    const text = productionText(lesson,data);
+    if (action === 'copy-production') copy(text);
+    else downloadText('Producao-' + key,text);
   }
   if (action === 'add-character') {
     const key = crypto.randomUUID();
@@ -281,7 +328,6 @@ function navigate(next, key) {
 function renderHome() {
   const first = encontrosDaCasa[0];
   editor.innerHTML = `<div class="dashboard-hero">
-    <div class="hero-portrait" aria-hidden="true"><img src="materiais/vovozinha-guia.webp" alt=""></div>
     <h1>Painel da gestora</h1>
     <p>Prepare um encontro e conduza o treinamento com a equipe pelo notebook.</p>
     <div class="actions"><button data-action="encounter" data-id="${first.id}">Abrir encontro da varanda</button></div>
@@ -360,6 +406,7 @@ Promise.all([
   catalog.aulas = catalog.producao = lessons;
   catalog.estudos = studies;
   catalog.personagens = Object.fromEntries(characters.map((item,i) => ['ec-' + i,item]));
+  catalog.personagens['ec-0'].reference = 'materiais/vovozinha-guia.webp';
   published = data;
   trails = trackCatalog;
   document.querySelectorAll('[data-panel]').forEach(button => button.addEventListener('click', () => navigate(button.dataset.panel)));
