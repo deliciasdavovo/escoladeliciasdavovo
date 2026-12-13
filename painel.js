@@ -402,7 +402,7 @@ function loadCatalog(id, property) {
 }
 Promise.all([
   loadCatalog('catalog-aulas','escolaAulas'), loadCatalog('catalog-estudos','escolaEstudos'),
-  escolaEditorial.read, fetch('escola-elenco.json?v=augusto').then(response => response.json()),
+  escolaEditorial.read, fetch('escola-elenco.json?v=aurora').then(response => response.json()),
   fetch('escola-trilhas.json').then(response => response.json())
 ]).then(([lessons,studies,data,characters,trackCatalog]) => {
   catalog.aulas = catalog.producao = lessons;

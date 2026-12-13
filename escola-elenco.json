@@ -27,7 +27,10 @@
     "name": "Aurora",
     "role": "Gestão de pessoas, motivação, desenvolvimento e comunicação",
     "traits": "Alegre, carismática, espontânea, emocionalmente inteligente; positividade não deve invalidar dificuldades",
-    "direction": "Desenvolve confiança, conduz conversas difíceis, ajuda a equipe a crescer"
+    "direction": "Desenvolve confiança, conduz conversas difíceis, ajuda a equipe a crescer",
+    "reference": "materiais/aurora-guia.webp",
+    "appearance": "Mulher adulta alta e muito magra, braços e pescoço alongados, rosto triangular, queixo estreito, nariz proeminente, sorriso largo e olhos expressivos. Cabelo castanho-escuro em coque baixo despojado com franja lateral assimétrica, óculos criativos de armação fina e brincos coral. Blazer marrom acinturado, blusa coral, calça verde-oliva e sapatos mostarda.",
+    "prompt": "Use a prancha anexada como referência rigorosa de rosto, proporções e figurino. Aurora, gestora de pessoas e desenvolvimento da Escola da Casa, em animação 3D cinematográfica estilizada com texturas artesanais. Alta e esguia, rosto triangular alongado, nariz proeminente, sorriso espontâneo, cabelo castanho-escuro em coque baixo despojado, óculos finos criativos, brincos coral, blazer marrom acinturado, blusa coral, calça verde-oliva e sapatos mostarda. Gestos expansivos, mãos expressivas, postura dinâmica, olhar empático. Luz quente de padaria artesanal."
   },
   {
     "name": "Ana",
