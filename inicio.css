@@ -1,0 +1,46 @@
+/* Entrada editorial da Escola da Casa — independente da plataforma de treinamentos. */
+:root { --home-paper:#f4f1e7; --home-ink:#202d20; --home-olive:#627516; }
+.school-entry {
+ position:relative; isolation:isolate; overflow:hidden;
+ display:grid; place-items:center; min-height:100vh; min-height:100svh;
+ padding:clamp(80px,12vh,140px) 24px; background:var(--home-paper); color:var(--home-ink);
+ font-family:"Proxima Nova","proxima-nova","DM Sans",Arial,sans-serif;
+}
+.school-entry__content {position:relative;z-index:2;text-align:center;width:min(100%,760px);padding-bottom:12px}
+.school-entry__kicker {margin:0 0 14px;font-size:clamp(10px,1.1vw,14px);font-weight:600;letter-spacing:.105em;line-height:1.5;text-transform:uppercase;color:var(--home-olive)}
+.school-entry h1 {font-family:inherit;font-size:clamp(42px,6.2vw,94px);font-weight:800;letter-spacing:-.048em;line-height:1.02;margin:0 0 30px;color:var(--home-ink)}
+.school-entry__button {display:inline-flex;align-items:center;justify-content:center;padding:14px 34px;min-height:52px;border-radius:100px;background:var(--home-olive);color:#fff;font-size:16px;font-weight:700;letter-spacing:.01em;text-decoration:none;transition:background .18s ease,transform .2s ease}
+.school-entry__button:hover {background:#485911;transform:translateY(-2px)}
+.school-entry__button:active {transform:translateY(1px)}
+.school-entry__button:focus-visible {outline:3px solid #b09252;outline-offset:5px}
+.school-entry__foot {position:absolute;bottom:clamp(25px,4.7vh,45px);left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;font-size:12px;text-align:center;letter-spacing:.015em;color:#6d6b60;margin:0}
+.school-entry__art {position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.school-entry__art img {position:absolute;display:block;height:auto;object-fit:contain;user-select:none}
+.school-entry__leaf {width:clamp(220px,29vw,460px);top:-12%;left:-6%;transform:rotate(32deg)}
+.school-entry__duck {width:clamp(150px,19vw,310px);right:2.2%;top:-5%;transform:scaleX(-1) rotate(-9deg)}
+.school-entry__baker {width:clamp(250px,28vw,460px);bottom:-7%;left:-3%;transform:rotate(7deg)}
+.school-entry__coffee {width:clamp(240px,29vw,468px);right:-2.5%;bottom:-4%;transform:rotate(-12deg)}
+#portal:target {scroll-margin-top:0}
+@media(min-width:850px) and (max-height:650px){
+ .school-entry__leaf{width:25vw;top:-24%}.school-entry__duck{width:16vw;top:-17%}.school-entry__baker{width:23vw;bottom:-12%}.school-entry__coffee{width:24vw;bottom:-10%}
+ .school-entry h1{font-size:clamp(55px,5.5vw,86px);margin-bottom:22px}
+}
+@media(max-width:849px){
+ .school-entry{padding:140px 20px 150px}
+ .school-entry h1{font-size:clamp(44px,8.4vw,73px);margin-bottom:25px}
+ .school-entry__leaf{width:clamp(150px,32vw,270px);top:-4%;left:-9%;transform:rotate(27deg)}
+ .school-entry__duck{width:clamp(120px,26vw,225px);right:-4%;top:-2%}
+ .school-entry__baker{width:clamp(170px,34vw,280px);left:-7%;bottom:-2%}
+ .school-entry__coffee{width:clamp(165px,35vw,280px);right:-7%;bottom:0}
+ .school-entry__foot{bottom:18px;font-size:11px;background:var(--home-paper);padding:3px 8px;border-radius:5px}
+}
+@media(max-width:400px){
+ .school-entry h1{font-size:44px;letter-spacing:-.047em}
+ .school-entry__kicker{letter-spacing:.06em;font-size:10px}
+ .school-entry__baker{width:155px;left:-7%;bottom:-2%}
+ .school-entry__coffee{width:156px;right:-9%;bottom:1%}
+}
+@media(max-width:849px) and (max-height:520px){
+ .school-entry{padding:58px 18px 80px;min-height:520px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.school-entry__button{transition:none}}
