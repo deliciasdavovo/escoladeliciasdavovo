@@ -6,7 +6,7 @@ const baseEditorialReady = escolaEditorial.read.then(data => {
     course.lessons.forEach((lesson, index) => {
       const key = course.id + '-' + index;
       registry.push({key, group:course.name, title:lesson.title, text:lesson.text,
-        task:lesson.task || '', quiz:lesson.quiz || []});
+        task:lesson.task || '', items:lesson.items || [], quiz:lesson.quiz || []});
       const edit = data.aulas[key];
       if (!edit) return;
       lesson.editorial = edit;
@@ -22,6 +22,14 @@ const baseEditorialReady = escolaEditorial.read.then(data => {
     const lesson = currentCourse?.lessons[currentLesson];
     const edit = lesson?.editorial;
     if (!edit) return;
+    if (edit.slides?.length || edit.simulations?.length) {
+      const key=trainingKey();
+      const content=document.querySelector('#modalBody .lesson-content');
+      if(content) content.innerHTML='<div class="learning-stage"><h3>'+esc(lesson.title)+'</h3><p>Material em slides, com simulações e vídeo quando disponível.</p><a class="action" style="display:inline-flex;text-decoration:none" href="treinamento.html?lesson='+encodeURIComponent(key)+'">Abrir apresentação</a></div>';
+      const stats=document.querySelector('#modalHead .modal-head-stats');
+      if(stats)stats.innerHTML='<span>Apresentação em slides</span><span>Simulações</span>';
+      return;
+    }
     if (currentStage === 1 && edit.task && !document.querySelector('#modalBody .escola-atividade')) {
       document.querySelector('#modalBody .task-list')?.insertAdjacentHTML('beforebegin',
         '<p style="white-space:pre-line">' + esc(edit.task) + '</p>');

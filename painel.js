@@ -45,16 +45,6 @@ function select(entries, selected, id) {
     esc(entry.group ? entry.group + ' · ' + entry.title : entry.title) + '</option>').join('') + '</select>';
 }
 
-function lessonFields(data) {
-  const labels = ['Pergunta', 'Resposta correta', 'Alternativa incorreta 1', 'Alternativa incorreta 2', 'Explicação'];
-  return sectionCard('Entender',
-    field('Texto da aula', 'text', data.text) +
-    field('Link do vídeo', 'video', data.video, false) +
-    field('Link do PDF', 'pdf', data.pdf, false)) +
-    sectionCard('Praticar', field('Atividade para a equipe', 'task', data.task)) +
-    sectionCard('Conferir', labels.map((label,i) => field(label,'quiz' + i,data.quiz?.[i])).join(''));
-}
-
 const areaLabels = {inicio:'Início', trilhas:'Trilhas', aulas:'Treinamentos', estudos:'Biblioteca', producao:'Produção de vídeos', personagens:'Personagens'};
 const areaIcons = {trilhas:'▤', aulas:'▧', estudos:'▦', producao:'▷', personagens:'♙'};
 const searchByArea = {};
@@ -139,7 +129,8 @@ function sectionCard(name, contents) { return '<fieldset class="document-block" 
 function render() {
   editor.classList.toggle('overview', area === 'inicio' || area === 'trilhas');
   if (area === 'inicio') { renderHome(); return; }
-  if (area === 'trilhas') { renderTrails(); return; }
+  if (area === 'trilhas') { renderTrainingCatalog(); return; }
+  if (area === areaAulas) { openTraining(selection.aulas || catalog.aulas[0]?.key); return; }
   const source = catalog[area];
   if (area === 'personagens') { renderCharacters(); return; }
   const defaultKey = area === 'producao' ? 'service-0' : undefined;
@@ -152,8 +143,8 @@ function render() {
   const production = area === 'producao';
   const entries = study ? source.map(item => ({...item,title:drafts.estudos[item.key]?.title || published.estudos?.[item.key]?.title || item.title})) : source;
   const fields = study ? '<div class="document-block">' + field('Título', 'title', data.title, false) + '</div>' + data.sections.map((section,i) =>
-    '<div class="document-block">' + field(section.title, 'section' + i, section.text) + '</div>').join('') : production ? productionFields(data) : lessonFields(data);
-  documentShell(entries,key,data.title,record.group || areaLabels[area],fields,{tabs:study ? [] : production ? ['Roteiro','Prompts','Elenco'] : ['Entender','Praticar','Conferir']});
+    '<div class="document-block">' + field(section.title, 'section' + i, section.text) + '</div>').join('') : productionFields(data);
+  documentShell(entries,key,data.title,record.group || areaLabels[area],fields,{tabs:study ? [] : ['Roteiro','Prompts','Elenco']});
 }
 
 function productionFields(data) {
@@ -185,15 +176,12 @@ function renderCharacters() {
 }
 
 function capture() {
+  if (area === areaAulas) return captureTraining();
   const form = new FormData($('entry'));
   const value = name => String(form.get(name) || '').trim();
   const key = selection[area];
   let data;
-  if (area === areaAulas) {
-    data = Object.fromEntries(['text','task','video','pdf'].map(name => [name,value(name)]));
-    const quiz = Array.from({length:5}, (_,i) => value('quiz' + i));
-    if (quiz.some(Boolean)) data.quiz = quiz;
-  } else if (area === areaEstudos) {
+  if (area === areaEstudos) {
     data = {title:value('title'), sections:catalog.estudos.find(study => study.key===key).sections.map(
       (section,i) => ({title:section.title,text:value('section' + i)}))};
   } else if (area === 'producao') {
@@ -205,9 +193,6 @@ function capture() {
 
 function validate(data) {
   if (area === areaEstudos && !data.title) throw new Error('Preencha o título do estudo.');
-  if (data.quiz && (data.quiz.slice(0,4).some(value => !value) || new Set(data.quiz.slice(1,4)).size !== 3)) {
-    throw new Error('Preencha a pergunta e três alternativas diferentes.');
-  }
   for (const name of ['video','pdf']) {
     const value = data[name];
     if (value && (!escolaEditorial.url(value) || (!/^https:\/\//i.test(value) && !value.startsWith('materiais/')))) {
@@ -224,6 +209,13 @@ function preview(data) {
 
 function showPage(pageArea,key,isDraft=false) {
   const frame = $('preview-frame');
+  if(pageArea===areaAulas){
+    frame.onload=null; frame.title='Apresentação do treinamento';
+    $('preview-dialog').querySelector('button').textContent='Fechar apresentação';
+    $('preview-dialog').showModal();
+    frame.src='treinamento.html?lesson='+encodeURIComponent(key);
+    return;
+  }
   const integrated = key.startsWith('IS');
   const activeArea = pageArea;
   frame.onload = async () => {
@@ -338,6 +330,7 @@ $('preview-dialog').addEventListener('close', () => {
   $('preview-frame').onload = null;
   $('preview-frame').src = 'about:blank';
   delete window.escolaPrevia;
+  delete window.escolaTreinoPrevia;
 });
 $('cancel-publication').onclick = () => $('publish-dialog').close();
 $('publish-dialog').addEventListener('close', () => { $('token').value=''; });
@@ -361,6 +354,7 @@ $('publication').onsubmit = async event => {
   $('cancel-publication').disabled = true;
   report('Enviando a atualização ao GitHub…');
   try {
+    if (activeArea === areaAulas) { await publishTraining(token,key,report); return; }
     const data = capture();
     validate(data);
     const headers = {Authorization:'Bearer ' + token, Accept:'application/vnd.github+json'};
@@ -371,12 +365,6 @@ $('publication').onsubmit = async event => {
     if (JSON.stringify(next[activeArea][key]) !== JSON.stringify(published[activeArea][key])) {
       published = next;
       throw new Error('Esta página mudou desde que o painel abriu. Confira a versão publicada antes de confirmar de novo.');
-    }
-    if (activeArea === areaAulas) {
-      const original = catalog.aulas.find(lesson => lesson.key === key);
-      for (const field of ['text','task','quiz']) {
-        if (JSON.stringify(data[field]) === JSON.stringify(original[field])) delete data[field];
-      }
     }
     next[activeArea][key] = data;
     const response = await fetch(endpoint, {method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({
@@ -397,7 +385,7 @@ $('publication').onsubmit = async event => {
 function navigate(next, key) {
   area = next;
   if (key) selection[next] = key;
-  document.querySelectorAll('[data-panel]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.panel===next)));
+  document.querySelectorAll('[data-panel]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.panel===(next===areaAulas?'trilhas':next))));
   status('');
   render();
   window.scrollTo({top:0,behavior:'auto'});
@@ -405,15 +393,14 @@ function navigate(next, key) {
 
 function renderHome() {
   const areas = [
-    ['trilhas','Trilhas de treinamento',trails.length,'Organize a formação por macro e microcategorias.'],
-    ['aulas','Treinamentos',catalog.aulas.length,'Edite aulas, atividades, vídeos e avaliações.'],
+    ['trilhas','Trilhas de treinamento',catalog.aulas.length,'Edite todos os treinamentos em slides, simulações e vídeos.'],
     ['estudos','Biblioteca do Conhecimento',catalog.estudos.length,'Abra e edite os documentos de referência.'],
     ['producao','Produção de vídeos',catalog.producao.length,'Crie roteiros, prompts e referências por aula.'],
     ['personagens','Personagens',Object.keys({...catalog.personagens,...drafts.personagens}).length,'Consulte as fichas e as pranchas do elenco.']
   ];
   editor.innerHTML = '<div class="overview-heading"><div><p class="document-category">ESPAÇO DE TRABALHO</p><h1>Painel da gestora</h1><p class="muted">Encontre os documentos da Escola da Casa.</p></div></div>' +
     '<div class="workspace-grid">' + areas.map(([id,title,count,description]) =>
-      '<button class="workspace-card" type="button" data-action="area" data-id="' + id + '"><span class="workspace-symbol" aria-hidden="true">' + areaIcons[id] + '</span><span class="workspace-count">' + count + (id === 'trilhas' ? ' trilhas' : id === 'personagens' ? ' personagens' : ' documentos') + '</span><strong>' + title + '</strong><span class="muted">' + description + '</span></button>').join('') + '</div>' +
+      '<button class="workspace-card" type="button" data-action="area" data-id="' + id + '"><span class="workspace-symbol" aria-hidden="true">' + areaIcons[id] + '</span><span class="workspace-count">' + count + (id === 'trilhas' ? ' aulas e temas' : id === 'personagens' ? ' personagens' : ' documentos') + '</span><strong>' + title + '</strong><span class="muted">' + description + '</span></button>').join('') + '</div>' +
     '<div class="dashboard-list"><h2>Encontros para aplicar</h2><div class="encounter-grid">' +
       encontrosDaCasa.map(item => '<article class="encounter-card"><small>' + esc(item.area) + '</small><h3>' + esc(item.title) + '</h3><button data-action="encounter" data-id="' + esc(item.id) + '">Abrir encontro</button></article>').join('') +
     '</div></div>';
@@ -454,7 +441,7 @@ function openEncounter(id) {
     <p><strong>${esc(encounter.question)}</strong></p>
     ${escolaEditorial.url(material?.video)
       ? '<h3>Vídeo do encontro</h3>' + escolaEditorial.materials({video:material.video})
-      : '<p class="muted">O vídeo deste encontro ainda pode ser vinculado em Editar aulas.</p>'}
+      : '<p class="muted">O vídeo deste encontro ainda pode ser enviado na trilha de treinamento.</p>'}
     <h3>Treinamento conduzido pela gestora</h3><p>${esc(encounter.apply)}</p>
     <h3>O que observar no turno</h3><p>${esc(encounter.observe)}</p>
     <div class="actions"><button id="encounter-lesson">Abrir aula de apoio</button>
@@ -481,7 +468,7 @@ Promise.all([
   escolaEditorial.read, fetch('escola-elenco.json?v=aurora').then(response => response.json()),
   fetch('escola-trilhas.json').then(response => response.json())
 ]).then(([lessons,studies,data,characters,trackCatalog]) => {
-  catalog.aulas = catalog.producao = lessons;
+  catalog.aulas = catalog.producao = EscolaTreinamentos.registry(lessons,trackCatalog);
   catalog.estudos = studies;
   catalog.personagens = Object.fromEntries(characters.map((item,i) => ['ec-' + i,item]));
   published = data;

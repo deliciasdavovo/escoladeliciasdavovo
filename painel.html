@@ -8,10 +8,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="painel-gestora.css?v=workspace-docs-20261214">
+<link rel="stylesheet" href="painel-gestora.css?v=slides-20261214">
 <script src="escola-editorial.js" defer></script>
 <script src="painel-encontros.js" defer></script>
-<script src="painel.js?v=workspace-docs-20261214" defer></script>
+<script src="escola-treinamentos.js?v=slides" defer></script>
+<script src="painel.js?v=slides-20261214" defer></script>
+<script src="painel-treinamentos.js?v=slides-20261214" defer></script>
 </head>
 <body>
 <header class="school-bar">
@@ -23,7 +25,6 @@
     <nav aria-label="Áreas do painel">
       <button data-panel="inicio" aria-pressed="true">Início</button>
       <button data-panel="trilhas" aria-pressed="false">Trilhas</button>
-      <button data-panel="aulas" aria-pressed="false">Treinamentos</button>
       <button data-panel="estudos" aria-pressed="false">Biblioteca</button>
       <button data-panel="producao" aria-pressed="false">Produção de vídeos</button>
       <button data-panel="personagens" aria-pressed="false">Personagens</button>
@@ -37,7 +38,7 @@
 </main>
 <iframe id="catalog-aulas" src="index.html" title="Catálogo de treinamentos" hidden></iframe>
 <iframe id="catalog-estudos" src="biblioteca.html" title="Catálogo de estudos" hidden></iframe>
-<dialog id="preview-dialog"><form method="dialog"><button>Fechar prévia</button></form><iframe id="preview-frame" title="Prévia no site da equipe"></iframe></dialog>
+<dialog id="preview-dialog"><form method="dialog"><button>Fechar prévia</button></form><iframe id="preview-frame" title="Prévia no site da equipe" allowfullscreen></iframe></dialog>
 <dialog id="encounter-dialog">
 <form method="dialog" class="encounter-close"><button>Fechar encontro</button></form>
 <div id="encounter-content"></div>
@@ -45,7 +46,7 @@
 <dialog id="publish-dialog">
 <form id="publication">
 <h2>Publicar no site</h2>
-<p>A publicação atualiza o conteúdo selecionado. O GitHub Pages pode levar alguns minutos para exibir a versão nova.</p>
+<p>A publicação atualiza o conteúdo selecionado e envia os arquivos anexados ao repositório público da Escola da Casa. O GitHub Pages pode levar alguns minutos para exibir a versão nova.</p>
 <label>Token do GitHub<input type="password" id="token" required autocomplete="off"></label>
 <p class="muted">Use um token restrito ao repositório escoladeliciasdavovo, com permissão Contents de leitura e escrita. O painel usa o token apenas nesta publicação.</p>
 <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Criar token no GitHub ↗</a></p>
