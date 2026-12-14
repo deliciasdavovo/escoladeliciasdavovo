@@ -393,7 +393,7 @@ function navigate(next, key) {
 
 function renderHome() {
   const areas = [
-    ['trilhas','Trilhas de treinamento',catalog.aulas.length,'Edite todos os treinamentos em slides, simulações e vídeos.'],
+    ['trilhas','Trilhas de treinamento',catalog.aulas.length,'Escreva o conteúdo e organize slides, simulações e vídeos.'],
     ['estudos','Biblioteca do Conhecimento',catalog.estudos.length,'Abra e edite os documentos de referência.'],
     ['producao','Produção de vídeos',catalog.producao.length,'Crie roteiros, prompts e referências por aula.'],
     ['personagens','Personagens',Object.keys({...catalog.personagens,...drafts.personagens}).length,'Consulte as fichas e as pranchas do elenco.']

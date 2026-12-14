@@ -1,8 +1,9 @@
 'use strict';
 const TS=EscolaTreinamentos;
-const trainingUI={trail:null,tab:'Slides',slide:0,query:'',key:null,data:null};
+const trainingUI={trail:null,tab:'Conteúdo',slide:0,query:'',key:null,data:null};
 const trainingAssets=new Map();
 let assetDatabase;
+let documentRange=null;
 function assetDB(){
   if(!assetDatabase)assetDatabase=new Promise((resolve,reject)=>{
     const req=indexedDB.open('escola-treinamentos-assets',1);
@@ -60,7 +61,7 @@ function actualTraining(key){
   if(!record)return null;
   const edit=published.aulas?.[key]||{},draft=drafts.aulas[key]||{};
   const complete=TS.dataFor(record,edit,draft,encontrosDaCasa);
-  return {record,data:{...edit,...draft,slides:complete.slides.map(s=>({...s})),simulations:complete.simulations.map(s=>({...s})),video:complete.video,pdf:complete.pdf}};
+  return {record,data:{...edit,...draft,documentHtml:complete.documentHtml,slides:complete.slides.map(s=>({...s})),simulations:complete.simulations.map(s=>({...s})),video:complete.video,pdf:complete.pdf}};
 }
 function renderTrainingCatalog(){
   trainingUI.key=null;
@@ -84,7 +85,7 @@ function trainingCatalogCards(groups,q){
     n+=lessons.length;
     return '<section class="training-group"><div class="training-group-head"><h3>'+esc(g.title)+'</h3><span class="muted">'+lessons.length+(lessons.length===1?' item':' itens')+'</span></div><div class="training-card-grid">'+lessons.map(l=>{
       const edited=drafts.aulas[l.key]||published.aulas?.[l.key];
-      return '<button class="training-card" data-tr-action="open-training" data-id="'+esc(l.key)+'" data-trail="'+esc(g.id)+'"><span class="training-card-icon" aria-hidden="true">▧</span><span class="training-card-body"><strong>'+esc(l.title)+'</strong><small>'+esc(l.planned?'Tema a desenvolver':l.group)+'</small><span class="training-card-state">'+(drafts.aulas[l.key]?'Rascunho local':edited?.slides?'Slides publicados':l.planned?'Em planejamento':'Material disponível')+'</span></span></button>';
+      return '<button class="training-card" data-tr-action="open-training" data-id="'+esc(l.key)+'" data-trail="'+esc(g.id)+'"><span class="training-card-icon" aria-hidden="true">▧</span><span class="training-card-body"><strong>'+esc(l.title)+'</strong><small>'+esc(l.planned?'Tema a desenvolver':l.group)+'</small><span class="training-card-state">'+(drafts.aulas[l.key]?'Rascunho local':edited?.documentHtml!==undefined||edited?.slides?'Treinamento publicado':l.planned?'Em planejamento':'Material disponível')+'</span></span></button>';
     }).join('')+'</div></section>';
   }).join('');
   return n?html:'<p class="muted training-empty">Nenhum treinamento encontrado.</p>';
@@ -94,7 +95,7 @@ function openTraining(key,trail){
   if(!current){status('Treinamento não encontrado.');return;}
   area=areaAulas;selection.aulas=key;
   trainingUI.key=key;trainingUI.data=current.data;trainingUI.trail=trail||trainingTrailFor(key);
-  trainingUI.tab='Slides';trainingUI.slide=0;
+  trainingUI.tab='Conteúdo';trainingUI.slide=0;
   document.querySelectorAll('[data-panel]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.panel==='trilhas')));
   status('');renderTrainingEditor(current.record);window.scrollTo(0,0);
 }
@@ -113,12 +114,72 @@ function renderTrainingEditor(record=recordForTraining()){
   const d=trainingUI.data;
   const track=trainingGroups().find(t=>t.id===trainingUI.trail);
   editor.classList.remove('overview');
-  const tabs=['Slides','Simulações','Vídeo'];
+  documentRange=null;
+  const tabs=['Conteúdo','Slides','Simulações','Vídeo'];
   editor.innerHTML='<div class="training-editor"><div class="training-editor-top"><button data-tr-action="back-training" class="back-to-trails">‹ Trilhas</button><div class="training-editor-name"><small>'+esc(track?.title||record.group)+'</small><h1>'+esc(record.title)+'</h1></div><div class="actions"><button data-tr-action="save-training">Salvar</button><button data-tr-action="present-preview">Apresentar</button><button class="primary" data-tr-action="publish-training">Publicar</button></div></div>'+
   '<nav class="training-tabs" aria-label="Seções do treinamento">'+tabs.map(tab=>'<button type="button" data-tr-action="training-tab" data-id="'+tab+'" aria-pressed="'+(trainingUI.tab===tab)+'">'+tab+(tab==='Slides'?' <span>'+d.slides.length+'</span>':'')+'</button>').join('')+'</nav>'+
-  '<div class="training-stage">'+(trainingUI.tab==='Slides'?slideArea(d,record):trainingUI.tab==='Simulações'?simulationArea(d,record):videoArea(d))+'</div></div>';
+  '<div class="training-stage">'+(trainingUI.tab==='Conteúdo'?documentArea(d,record):trainingUI.tab==='Slides'?slideArea(d,record):trainingUI.tab==='Simulações'?simulationArea(d,record):videoArea(d))+'</div></div>';
   hydrateAssets();
 }
+function documentArea(d,record){
+  const tools=[
+    ['undo','','↶','Desfazer'],['redo','','↷','Refazer'],
+    ['formatBlock','p','Texto normal','Parágrafo'],['formatBlock','h2','Título','Título de seção'],['formatBlock','h3','Subtítulo','Subtítulo'],
+    ['bold','','<strong>B</strong>','Negrito'],['italic','','<em>I</em>','Itálico'],['underline','','<u>U</u>','Sublinhado'],
+    ['insertUnorderedList','','• Lista','Lista com marcadores'],['insertOrderedList','','1. Lista','Lista numerada'],
+    ['formatBlock','blockquote','Citação','Citação'],['removeFormat','','Limpar','Limpar formatação']
+  ];
+  const toolbar=tools.map(([command,value,label,title])=>'<button type="button" data-tr-action="doc-format" data-command="'+command+'" data-value="'+value+'" aria-label="'+esc(title)+'" title="'+esc(title)+'">'+label+'</button>').join('');
+  const pdf=d.pdf?'<div class="doc-attachment"><span>Material complementar: </span>'+mediaTag(d.pdf,'pdf')+'</div>':'';
+  return '<div class="training-document"><div class="rich-doc-toolbar" role="toolbar" aria-label="Formatação do documento">'+toolbar+'</div>'+
+    '<div class="rich-doc-desk"><article class="rich-doc-paper"><div class="rich-doc-heading"><p class="document-category">'+esc(record.group||'Escola da Casa')+'</p><h1>'+esc(record.title)+'</h1></div>'+
+      '<div id="training-doc-body" class="rich-doc-content" data-edit="training-document" contenteditable="true" spellcheck="true" role="textbox" aria-label="Conteúdo do treinamento" aria-multiline="true" data-placeholder="Escreva o conteúdo do treinamento aqui…">'+TS.sanitizeDocument(d.documentHtml)+'</div>'+pdf+
+    '</article></div></div>';
+}
+function rememberDocRange(){
+  const doc=$('training-doc-body'),sel=window.getSelection();
+  if(doc&&sel?.rangeCount&&doc.contains(sel.anchorNode)&&doc.contains(sel.focusNode))documentRange=sel.getRangeAt(0).cloneRange();
+}
+document.addEventListener('selectionchange',rememberDocRange);
+editor.addEventListener('mousedown',event=>{
+  if(event.target.closest('[data-tr-action="doc-format"]'))event.preventDefault();
+});
+function syncTrainingDocument(){
+  const doc=$('training-doc-body');
+  if(!doc||!trainingUI.data)return;
+  trainingUI.data.documentHtml=TS.sanitizeDocument(doc.innerHTML);
+  setTrainingData();
+}
+function formatTrainingDocument(control){
+  const doc=$('training-doc-body');if(!doc)return;
+  const sel=window.getSelection();
+  const existing=sel?.rangeCount&&doc.contains(sel.anchorNode)&&doc.contains(sel.focusNode);
+  if(!existing){
+    doc.focus();
+    if(documentRange&&doc.contains(documentRange.commonAncestorContainer)){
+      sel.removeAllRanges();sel.addRange(documentRange);
+    }else{
+      const range=document.createRange();range.selectNodeContents(doc);range.collapse(false);sel.removeAllRanges();sel.addRange(range);
+    }
+  }
+  // Commands operate only on this editable document, never on the rest of the page.
+  const cmd=control.dataset.command;
+  if(!['undo','redo','formatBlock','bold','italic','underline','insertUnorderedList','insertOrderedList','removeFormat'].includes(cmd))return;
+  if(cmd!=='undo'&&cmd!=='redo')document.execCommand('styleWithCSS',false,false);
+  document.execCommand(cmd,false,control.dataset.value||null);
+  syncTrainingDocument();rememberDocRange();
+}
+editor.addEventListener('paste',event=>{
+  if(!event.target.closest('#training-doc-body'))return;
+  event.preventDefault();
+  const data=event.clipboardData;
+  if(!data)return;
+  const html=data.getData('text/html');
+  if(html)document.execCommand('insertHTML',false,TS.sanitizeDocument(html));
+  else document.execCommand('insertText',false,data.getData('text/plain'));
+  syncTrainingDocument();
+});
+editor.addEventListener('drop',event=>{if(event.target.closest('#training-doc-body'))event.preventDefault();});
 function slideArea(d,record){
   if(!d.slides.length)d.slides.push({id:TS.uid(),title:record.title,body:''});
   trainingUI.slide=Math.min(Math.max(trainingUI.slide,0),d.slides.length-1);
@@ -148,16 +209,17 @@ async function trainingPreview(){
   data.slides=await Promise.all(data.slides.map(async slide=>({...slide,image:slide.image?await assetUrl(slide.image):''})));
   data.video=data.video?await assetUrl(data.video):'';
   data.pdf=data.pdf?await assetUrl(data.pdf):'';
-  window.escolaTreinoPrevia={record:recordForTraining(),data};
+  window.escolaTreinoPrevia={record:recordForTraining(),data,tab:trainingUI.tab};
   const frame=$('preview-frame');frame.onload=null;frame.title='Apresentação do treinamento';
   $('preview-dialog').querySelector('button').textContent='Fechar apresentação';
   $('preview-dialog').showModal();
-  frame.src='treinamento.html?previa=1';
+  frame.src='treinamento.html?previa=1&v=conteudo';
 }
 editor.addEventListener('input',event=>{
   if(!trainingUI.key||area!==areaAulas)return;
   const el=event.target.closest('[data-edit]');if(!el)return;
   const f=el.dataset.edit,value=el.innerText||'';
+  if(f==='training-document'){syncTrainingDocument();return;}
   if(f.startsWith('slide-')){
     const s=trainingUI.data.slides[trainingUI.slide];s[f.slice(6)]=value;
     const thumb=editor.querySelector('.slide-thumb[aria-pressed="true"] .mini-'+(f==='slide-title'?'title':'body'));
@@ -194,6 +256,7 @@ editor.addEventListener('click',async event=>{
   if(action==='back-training'){navigate('trilhas');return;}
   if(!trainingUI.key||!trainingUI.data)return;
   const d=trainingUI.data,i=trainingUI.slide,s=d.slides[i];
+  if(action==='doc-format'){formatTrainingDocument(control);return;}
   if(action==='training-tab'){trainingUI.tab=id;renderTrainingEditor();return;}
   if(action==='select-slide'){trainingUI.slide=Number(id);renderTrainingEditor();return;}
   if(action==='pick-images')return $('slide-images').click();
@@ -223,7 +286,8 @@ editor.addEventListener('click',async event=>{
 function dataURLBase64(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob);});}
 async function publishTraining(token,key,report){
   const data=captureTraining();
-  if(!data.slides.some(s=>s.title?.trim()||s.body?.trim()||s.image)&&!data.pdf)throw Error('Adicione conteúdo a pelo menos um slide.');
+  data.documentHtml=TS.sanitizeDocument(data.documentHtml);
+  if(!TS.plain(data.documentHtml)&&!data.slides.some(s=>s.title?.trim()||s.body?.trim()||s.image)&&!data.pdf)throw Error('Escreva o conteúdo ou adicione um material ao treinamento.');
   const root='https://api.github.com/repos/deliciasdavovo/escoladeliciasdavovo';
   const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'};
   async function api(path,method='GET',body){
@@ -254,7 +318,7 @@ async function publishTraining(token,key,report){
   const jsonBlob=await api('/git/blobs','POST',{content:encode(JSON.stringify(next,null,2)+'\n'),encoding:'base64'});
   tree.push({path:'escola-publicado.json',mode:'100644',type:'blob',sha:jsonBlob.sha});
   const newTree=await api('/git/trees','POST',{base_tree:commit.tree.sha,tree});
-  const newCommit=await api('/git/commits','POST',{message:'Publica treinamento em slides: '+recordForTraining().title,tree:newTree.sha,parents:[head]});
+  const newCommit=await api('/git/commits','POST',{message:'Publica treinamento: '+recordForTraining().title,tree:newTree.sha,parents:[head]});
   report('Publicando treinamento e materiais…');
   await api('/git/refs/heads/main','PATCH',{sha:newCommit.sha,force:false});
   published=next;delete drafts.aulas[key];save('Treinamento enviado. O GitHub Pages pode levar alguns minutos para atualizar.');

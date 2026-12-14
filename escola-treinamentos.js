@@ -7,6 +7,54 @@ window.EscolaTreinamentos = (() => {
     el.innerHTML=String(value||'').replace(/<br\s*\/?\s*>/gi,'\n').replace(/<\/(p|li|div|h[1-6])>/gi,'\n$&');
     return (el.content.textContent||'').trim();
   }
+  // Keep training documents portable, and never execute markup pasted into the editor.
+  function sanitizeDocument(value) {
+    const source=document.createElement('template');
+    source.innerHTML=String(value||'');
+    const output=document.createElement('div');
+    const allowed=new Set(['P','DIV','H1','H2','H3','H4','B','STRONG','I','EM','U','S','UL','OL','LI','BLOCKQUOTE','BR','HR','A','TABLE','THEAD','TBODY','TR','TH','TD','PRE','CODE']);
+    const blocked=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','LINK','META','SVG','MATH','FORM','INPUT','BUTTON','TEXTAREA','SELECT','NOSCRIPT']);
+    function copy(node,target) {
+      if(node.nodeType===3){target.appendChild(document.createTextNode(node.textContent));return;}
+      if(node.nodeType!==1)return;
+      const tag=node.tagName.toUpperCase();
+      if(blocked.has(tag))return;
+      if(!allowed.has(tag)){
+        for(const child of node.childNodes)copy(child,target);
+        return;
+      }
+      const clean=document.createElement(tag.toLowerCase());
+      if(tag==='A'){
+        const href=node.getAttribute('href')||'';
+        try{const u=new URL(href,location.href);if(href&&['https:','http:'].includes(u.protocol)){clean.setAttribute('href',u.href);clean.setAttribute('target','_blank');clean.setAttribute('rel','noopener noreferrer');}}catch{}
+      }
+      for(const child of node.childNodes)copy(child,clean);
+      target.appendChild(clean);
+    }
+    for(const child of source.content.childNodes)copy(child,output);
+    return output.innerHTML;
+  }
+  function documentFromTraining(record,data) {
+    const out=[];
+    const para=value=>String(value||'').trim()?'<p>'+esc(plain(value)).replace(/\n/g,'<br>')+'</p>':'';
+    const section=(title,body)=>{if(body)out.push('<h2>'+esc(title)+'</h2>'+body);};
+    const list=(items,ordered=false)=>Array.isArray(items)&&items.length?'<'+(ordered?'ol':'ul')+'>'+items.filter(Boolean).map(item=>'<li>'+esc(plain(item))+'</li>').join('')+'</'+(ordered?'ol':'ul')+'>':'';
+    if(data.principle) {
+      section('Ideia central',para(data.principle));
+      section('Situação do dia a dia',para(data.text));
+      section('Como agir',para(data.right)+list(data.steps,true));
+      section('O que evitar',para(data.wrong));
+      section('Por que isso importa',para(data.why));
+    } else {
+      const intro=para(data.text);
+      if(intro)out.push(intro);
+      section('Ações na prática',list(data.items,true));
+    }
+    if(record.planned) section('Referência para desenvolver',para(record.planning));
+    section('Aplicação no trabalho',para(data.task));
+    section('O que observar durante a prática',list(data.criteria));
+    return out.join('')||'<p></p>';
+  }
   function registry(lessons,trails) {
     const list=lessons.slice();
     trails.forEach(trail=>trail.micros.forEach(micro=>{
@@ -53,12 +101,12 @@ window.EscolaTreinamentos = (() => {
   }
   function dataFor(record,edit={},draft={},encounters=[]) {
     const data={...record,...edit,...draft};
-    return {...data,slides:Array.isArray(data.slides)?data.slides:defaultSlides(record,data),
+    return {...data,documentHtml:typeof data.documentHtml==='string'?sanitizeDocument(data.documentHtml):documentFromTraining(record,data),slides:Array.isArray(data.slides)?data.slides:defaultSlides(record,data),
       simulations:Array.isArray(data.simulations)?data.simulations:defaultSimulations(record,data,encounters),
       video:data.video||'',pdf:data.pdf|| (record.key==='welcome-0'?'materiais/boas-vindas-entender.pdf':record.key==='receive-0'?'materiais/arte-de-receber.pdf':'')};
   }
   function safeUrl(value,preview=false) {
     if(!value)return ''; try { const url=new URL(value,location.href); return ['https:','http:'].includes(url.protocol)||(preview&&url.protocol==='blob:')?url.href:''; } catch{return '';}
   }
-  return {esc,uid,plain,registry,entries,groups,dataFor,safeUrl};
+  return {esc,uid,plain,registry,entries,groups,dataFor,safeUrl,sanitizeDocument,documentFromTraining};
 })();
