@@ -242,3 +242,5 @@ dialog::backdrop { background:#20372cb3; }
 .slide-canvas:not(.has-image){aspect-ratio:auto;min-height:clamp(320px,42vw,540px);overflow:visible}
 .present-slide:not(.with-image){aspect-ratio:auto;min-height:clamp(330px,53vw,660px);overflow:visible}
 @media(max-width:700px){.slide-canvas:not(.has-image){min-height:270px}.present-slide:not(.with-image){min-height:330px}}
+
+.presentation-page .present-slide:not(.with-image){min-height:clamp(300px,calc(100dvh - 220px),650px)}

@@ -52,7 +52,7 @@ else {
   const key=new URLSearchParams(location.search).get('lesson');
   const iframe=document.createElement('iframe');iframe.hidden=true;iframe.title='Catálogo de aulas';
   const catalogPromise=new Promise((resolve,reject)=>{iframe.onload=()=>{const value=iframe.contentWindow.escolaAulas;value?resolve(value):reject(Error('Catálogo indisponível.'));};iframe.onerror=()=>reject(Error('Catálogo indisponível.'));});
-  iframe.src='index.html';document.body.append(iframe);
+  iframe.src='index.html?v=slides-20261214-2';document.body.append(iframe);
   Promise.all([catalogPromise,escolaEditorial.read,fetch('escola-trilhas.json').then(r=>r.json())]).then(([lessons,published,trails])=>{
     const r=T.registry(lessons,trails).find(l=>l.key===key);
     if(!key){showTrainingCatalog(T.registry(lessons,trails),trails,published);iframe.remove();return;}

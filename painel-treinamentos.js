@@ -69,7 +69,7 @@ function renderTrainingCatalog(){
   editor.classList.add('overview');
   editor.innerHTML='<div class="training-index-head"><div><p class="document-category">FORMAÇÃO DA EQUIPE</p><h1>Trilhas de treinamento</h1><p class="muted">'+catalog.aulas.length+' aulas e temas para desenvolver · '+groups.length+' grupos</p></div>'+
     '<input type="search" id="training-search" aria-label="Buscar treinamento" placeholder="Buscar por aula, tema ou trilha…" value="'+esc(q)+'"></div>'+
-    '<div class="training-track-grid">'+groups.map(g=>'<button type="button" class="training-track" data-tr-action="choose-trail" data-id="'+esc(g.id)+'" aria-pressed="'+(trainingUI.trail===g.id)+'"><span class="training-track-icon" aria-hidden="true">▤</span><span><strong>'+esc(g.title)+'</strong><small>'+g.lessons.length+' aulas e temas</small></span></button>').join('')+'</div>'+
+    '<div class="training-track-grid">'+groups.map(g=>'<button type="button" class="training-track" data-tr-action="choose-trail" data-id="'+esc(g.id)+'" aria-pressed="'+(trainingUI.trail===g.id)+'"><span class="training-track-icon" aria-hidden="true">▤</span><span><strong>'+esc(g.title)+'</strong><small>'+g.lessons.length+(g.lessons.length===1?' aula ou tema':' aulas e temas')+'</small></span></button>').join('')+'</div>'+
     '<div class="training-catalog-bar"><h2>'+(trainingUI.trail?esc(groups.find(g=>g.id===trainingUI.trail)?.title||'Todas as trilhas'):'Todas as trilhas')+'</h2>'+(trainingUI.trail?'<button data-tr-action="clear-trail">Ver todas</button>':'')+'</div>'+
     '<div id="training-catalog">'+trainingCatalogCards(groups,q)+'</div>';
   $('training-search').oninput=e=>{trainingUI.query=e.target.value;$('training-catalog').innerHTML=trainingCatalogCards(groups,trainingUI.query);};
@@ -82,7 +82,7 @@ function trainingCatalogCards(groups,q){
     const lessons=g.lessons.filter(l=>normal(g.title+' '+l.title+' '+l.group).includes(query));
     if(!lessons.length)return '';
     n+=lessons.length;
-    return '<section class="training-group"><div class="training-group-head"><h3>'+esc(g.title)+'</h3><span class="muted">'+lessons.length+' itens</span></div><div class="training-card-grid">'+lessons.map(l=>{
+    return '<section class="training-group"><div class="training-group-head"><h3>'+esc(g.title)+'</h3><span class="muted">'+lessons.length+(lessons.length===1?' item':' itens')+'</span></div><div class="training-card-grid">'+lessons.map(l=>{
       const edited=drafts.aulas[l.key]||published.aulas?.[l.key];
       return '<button class="training-card" data-tr-action="open-training" data-id="'+esc(l.key)+'" data-trail="'+esc(g.id)+'"><span class="training-card-icon" aria-hidden="true">▧</span><span class="training-card-body"><strong>'+esc(l.title)+'</strong><small>'+esc(l.planned?'Tema a desenvolver':l.group)+'</small><span class="training-card-state">'+(drafts.aulas[l.key]?'Rascunho local':edited?.slides?'Slides publicados':l.planned?'Em planejamento':'Material disponível')+'</span></span></button>';
     }).join('')+'</div></section>';
