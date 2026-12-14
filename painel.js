@@ -47,70 +47,141 @@ function select(entries, selected, id) {
 
 function lessonFields(data) {
   const labels = ['Pergunta', 'Resposta correta', 'Alternativa incorreta 1', 'Alternativa incorreta 2', 'Explicação'];
-  return '<fieldset><legend>Entender</legend>' +
+  return sectionCard('Entender',
     field('Texto da aula', 'text', data.text) +
     field('Link do vídeo', 'video', data.video, false) +
-    field('Link do PDF', 'pdf', data.pdf, false) +
-    '</fieldset><fieldset><legend>Praticar</legend>' +
-    field('Atividade para a equipe', 'task', data.task) +
-    '</fieldset><fieldset><legend>Conferir</legend>' +
-    labels.map((label, i) => field(label, 'quiz' + i, data.quiz?.[i])).join('') + '</fieldset>';
+    field('Link do PDF', 'pdf', data.pdf, false)) +
+    sectionCard('Praticar', field('Atividade para a equipe', 'task', data.task)) +
+    sectionCard('Conferir', labels.map((label,i) => field(label,'quiz' + i,data.quiz?.[i])).join(''));
 }
 
+const areaLabels = {inicio:'Início', trilhas:'Trilhas', aulas:'Treinamentos', estudos:'Biblioteca', producao:'Produção de vídeos', personagens:'Personagens'};
+const areaIcons = {trilhas:'▤', aulas:'▧', estudos:'▦', producao:'▷', personagens:'♙'};
+const searchByArea = {};
+const sectionByRecord = {};
+function normal(value) { return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(); }
+
+function recordPicker(entries, key, extra = '') {
+  const query = searchByArea[area] || '';
+  const cards = entries.map(entry => {
+    const isDraft = Boolean(drafts[area]?.[entry.key]);
+    return '<button type="button" class="record-card" data-action="record" data-area="' + esc(area) + '" data-id="' + esc(entry.key) + '" data-search="' +
+      esc(normal((entry.group || '') + ' ' + entry.title)) + '" aria-pressed="' + String(entry.key === key) + '">' +
+      '<span class="record-symbol" aria-hidden="true">' + areaIcons[area] + '</span><span class="record-info">' +
+      (entry.group ? '<small>' + esc(entry.group) + '</small>' : '') +
+      '<strong>' + esc(entry.title) + '</strong><small class="draft-label"' + (isDraft ? '' : ' hidden') + '>Rascunho local</small></span></button>';
+  }).join('');
+  return '<aside class="record-sidebar"><div class="record-sidebar-head"><div><h2>' + areaLabels[area] + '</h2><span class="muted">' +
+    entries.length + (entries.length === 1 ? ' documento' : ' documentos') + '</span></div>' + extra + '</div>' +
+    '<label class="search-label"><span class="sr-only">Buscar documentos</span><input type="search" id="record-search" placeholder="Buscar documentos…" value="' + esc(query) + '"></label>' +
+    '<div class="record-list">' + cards + '<p id="no-records" class="muted" hidden>Nenhum documento encontrado.</p></div></aside>';
+}
+function actionsFor(kind) {
+  if (kind === 'producao') return '<div class="actions"><button data-action="save">Salvar rascunho</button><button data-action="copy-production">Copiar roteiro e prompts</button><button class="primary" data-action="download-production">Baixar roteiro e prompts</button></div>';
+  if (kind === 'personagens') return '<div class="actions"><button data-action="save">Salvar ficha</button><button data-action="copy-character">Copiar prompt-base</button><button class="primary" data-action="download-character">Baixar ficha e prompt</button></div>';
+  return $('publication-actions').innerHTML;
+}
+function documentShell(entries, key, title, subtitle, fields, options = {}) {
+  const tabs = options.tabs || [];
+  const sectionKey = area + ':' + key;
+  const active = tabs.includes(sectionByRecord[sectionKey]) ? sectionByRecord[sectionKey] : tabs[0];
+  editor.innerHTML = '<div class="document-layout">' + recordPicker(entries,key,options.extra) +
+    '<article class="document-workspace"><header class="document-toolbar"><div class="document-location">' +
+      '<span>' + areaLabels[area] + '</span><span aria-hidden="true">/</span><strong>' + esc(title) + '</strong></div>' + actionsFor(area) +
+    '</header><div class="document-paper"><div class="document-head">' +
+      (subtitle ? '<p class="document-category">' + esc(subtitle) + '</p>' : '') + '<h1>' + esc(title) + '</h1>' +
+      '<p class="muted doc-note">' + (drafts[area]?.[key] ? 'Rascunho local · alterações guardadas neste navegador' : 'Documento editável · alterações guardadas neste navegador') + '</p></div>' +
+      (tabs.length ? '<nav class="document-tabs" aria-label="Seções do documento">' + tabs.map(tab =>
+        '<button type="button" data-action="doc-tab" data-id="' + esc(tab) + '" aria-pressed="' + String(tab === active) + '">' + esc(tab) + '</button>').join('') + '</nav>' : '') +
+      '<form id="entry">' + fields + '</form></div></article></div>';
+  function filterRecords() {
+    const value = normal($('record-search').value).trim();
+    searchByArea[area] = $('record-search').value;
+    let count = 0;
+    editor.querySelectorAll('.record-card').forEach(card => { card.hidden = !card.dataset.search.includes(value); if (!card.hidden) count++; });
+    $('no-records').hidden = count > 0;
+  }
+  $('record-search').oninput = filterRecords;
+  filterRecords();
+  const activeCard = editor.querySelector('.record-card[aria-pressed="true"]');
+  const list = editor.querySelector('.record-list');
+  if (activeCard && !activeCard.hidden) {
+    const box = list.getBoundingClientRect(), cardBox = activeCard.getBoundingClientRect();
+    if (cardBox.bottom > box.bottom) list.scrollTop += cardBox.top - box.top;
+    if (cardBox.right > box.right) list.scrollLeft += cardBox.left - box.left;
+  }
+  $('entry').onsubmit = event => event.preventDefault();
+  $('entry').oninput = event => {
+    capture(); const saved = save();
+    if (saved) {
+      editor.querySelector('.record-card[aria-pressed="true"] .draft-label')?.removeAttribute('hidden');
+      editor.querySelector('.doc-note').textContent = 'Rascunho local · alterações guardadas neste navegador';
+    } else editor.querySelector('.doc-note').textContent = 'Alterações não guardadas neste navegador';
+    if (event.target.tagName === 'TEXTAREA') resizeText(event.target);
+  };
+  if (active) activateDocTab(active);
+  else resizeDocument();
+}
+function resizeText(el) {
+  if (!el.offsetWidth) return;
+  el.style.height = 'auto';
+  el.style.height = Math.max(112,el.scrollHeight + 4) + 'px';
+}
+function resizeDocument() { editor.querySelectorAll('textarea').forEach(resizeText); }
+window.addEventListener('resize', resizeDocument);
+function activateDocTab(tab) {
+  sectionByRecord[area + ':' + selection[area]] = tab;
+  editor.querySelectorAll('[data-action="doc-tab"]').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.id === tab)));
+  editor.querySelectorAll('[data-doc-panel]').forEach(panel => { panel.hidden = panel.dataset.docPanel !== tab; });
+  resizeDocument();
+}
+function sectionCard(name, contents) { return '<fieldset class="document-block" data-doc-panel="' + esc(name) + '"><legend>' + esc(name) + '</legend>' + contents + '</fieldset>'; }
 function render() {
-  editor.classList.toggle('overview', area === 'inicio');
+  editor.classList.toggle('overview', area === 'inicio' || area === 'trilhas');
   if (area === 'inicio') { renderHome(); return; }
   if (area === 'trilhas') { renderTrails(); return; }
   const source = catalog[area];
   if (area === 'personagens') { renderCharacters(); return; }
   const defaultKey = area === 'producao' ? 'service-0' : undefined;
   const record = source.find(entry => entry.key === (selection[area] || defaultKey)) || source[0];
+  if (!record) { editor.innerHTML = '<p class="muted">Nenhum documento disponível.</p>'; return; }
   const key = selection[area] = record.key;
   const initial = area === 'producao' && key === 'service-0' ? example : {};
   const data = {...record, ...initial, ...published[area]?.[key], ...drafts[area][key]};
   const study = area === areaEstudos;
   const production = area === 'producao';
-  editor.innerHTML = '<h2>' + (study ? 'Biblioteca do Conhecimento' : production ? 'Produção de vídeos' : 'Treinamentos') + '</h2>' +
-    '<label>' + (study ? 'Estudo' : 'Aula') + select(source, key, 'record') + '</label><form id="entry">' +
-    (study ? field('Título', 'title', data.title, false) + data.sections.map((section,i) =>
-      field(section.title, 'section' + i, section.text)).join('') : production ? productionFields(data) : lessonFields(data)) +
-    '</form>';
-  if (production) {
-    editor.insertAdjacentHTML('beforeend','<div class="actions"><button data-action="save">Salvar rascunho</button><button data-action="copy-production">Copiar roteiro e prompts</button><button class="primary" data-action="download-production">Baixar roteiro e prompts (.txt)</button></div>');
-  } else editor.append($('publication-actions').content.cloneNode(true));
-  $('record').onchange = event => { selection[area] = event.target.value; render(); };
-  $('entry').onsubmit = event => event.preventDefault();
-  $('entry').oninput = () => { capture(); save(); };
+  const entries = study ? source.map(item => ({...item,title:drafts.estudos[item.key]?.title || published.estudos?.[item.key]?.title || item.title})) : source;
+  const fields = study ? '<div class="document-block">' + field('Título', 'title', data.title, false) + '</div>' + data.sections.map((section,i) =>
+    '<div class="document-block">' + field(section.title, 'section' + i, section.text) + '</div>').join('') : production ? productionFields(data) : lessonFields(data);
+  documentShell(entries,key,data.title,record.group || areaLabels[area],fields,{tabs:study ? [] : production ? ['Roteiro','Prompts','Elenco'] : ['Entender','Praticar','Conferir']});
 }
 
 function productionFields(data) {
   const cast = Object.entries({...catalog.personagens, ...drafts.personagens}).map(([key,item]) => [key,{...item,reference:item.reference || catalog.personagens[key]?.reference}]);
-  return '<p class="muted">Escolha uma aula e baixe o roteiro com os prompts e as referências do elenco para usar na geração dos vídeos.</p>' +
-    '<div class="actions">' + cast.filter(([,item]) => escolaEditorial.url(item.reference)).map(([,item]) =>
-      '<a href="' + esc(escolaEditorial.url(item.reference)) + '" download>Baixar prancha — ' + esc(item.name) + '</a>'
-    ).join('') + '</div>' +
-    field('Roteiro', 'script', data.script) + field('Prompt de construção do vídeo', 'prompt', data.prompt) +
-    field('Prompts por cena', 'scenes', data.scenes) + field('Links das referências', 'references', data.references) +
-    '<fieldset><legend>Personagens da aula</legend>' + cast.map(([key, item]) =>
-      '<label style="display:flex;align-items:center"><input style="width:auto" type="checkbox" name="cast" value="' +
-      esc(key) + '"' + (data.cast?.includes(key) ? ' checked' : '') + '> ' + esc(item.name) + '</label>').join('') + '</fieldset>';
+  return sectionCard('Roteiro', field('Roteiro','script',data.script)) +
+    sectionCard('Prompts', field('Prompt de construção do vídeo','prompt',data.prompt) +
+      field('Prompts por cena','scenes',data.scenes) + field('Links das referências','references',data.references)) +
+    sectionCard('Elenco','<p class="muted">Selecione os personagens que participam da aula.</p><div class="cast-grid">' + cast.map(([key,item]) =>
+      '<label class="cast-card"><input type="checkbox" name="cast" value="' + esc(key) + '"' +
+      (data.cast?.includes(key) ? ' checked' : '') + '><span>' + esc(item.name) + '</span></label>').join('') + '</div>' +
+      '<h3>Pranchas de referência</h3><div class="actions reference-links">' + cast.filter(([,item]) => escolaEditorial.url(item.reference)).map(([,item]) =>
+      '<a href="' + esc(escolaEditorial.url(item.reference)) + '" download>Baixar ' + esc(item.name) + '</a>').join('') + '</div>');
 }
 
 const characterFields = {name:'Nome', role:'Função', appearance:'Aparência e figurino', traits:'Personalidade', direction:'Atuação e expressões', voice:'Voz', reference:'Link da imagem oficial', prompt:'Prompt-base'};
 function renderCharacters() {
   const characters = {...catalog.personagens, ...drafts.personagens};
-  const entries = Object.entries(characters).map(([key, value]) => ({key,title:value.name || 'Novo personagem'}));
+  const entries = Object.entries(characters).map(([key, value]) => ({key,title:value.name || 'Novo personagem',group:value.role || ''}));
   const key = selection.personagens = selection.personagens || entries[0].key;
   const item = {...catalog.personagens[key], ...characters[key]};
   item.reference ||= catalog.personagens[key]?.reference;
   const picture = escolaEditorial.url(item.reference);
-  editor.innerHTML = '<h2>Biblioteca de personagens</h2><label>Personagem' + select(entries,key,'record') + '</label>' +
-    (picture ? '<img class="reference" src="' + esc(picture) + '" referrerpolicy="no-referrer" alt="Referência de ' + esc(item.name) + '"><p><a href="' + esc(picture) + '" target="_blank" rel="noopener">Abrir prancha de referência ↗</a></p>' : '') +
-    '<form id="entry">' + Object.entries(characterFields).map(([name,label]) => field(label,name,item[name],name!=='name'&&name!=='reference')).join('') +
-    '</form><div class="actions"><button data-action="save">Salvar ficha</button><button data-action="copy-character">Copiar prompt-base</button><button data-action="download-character">Baixar ficha e prompt (.txt)</button><button data-action="add-character">Adicionar personagem</button></div>';
-  $('record').onchange = event => { selection.personagens = event.target.value; render(); };
-  $('entry').onsubmit = event => event.preventDefault();
-  $('entry').oninput = () => { capture(); save(); };
+  const fields = (picture ? '<div class="reference-card"><img class="reference" src="' + esc(picture) + '" referrerpolicy="no-referrer" alt="Referência de ' + esc(item.name) +
+    '"><div><h3>Prancha de referência</h3><a href="' + esc(picture) + '" target="_blank" rel="noopener">Abrir imagem oficial</a></div></div>' : '') +
+    '<div class="document-block">' + Object.entries(characterFields).map(([name,label]) =>
+      field(label,name,item[name],name!=='name'&&name!=='reference')).join('') + '</div>';
+  documentShell(entries,key,item.name || 'Novo personagem',item.role || 'Biblioteca de personagens',fields,
+    {extra:'<button class="add-record" data-action="add-character" aria-label="Adicionar personagem" title="Adicionar personagem">+</button>'});
 }
 
 function capture() {
@@ -218,13 +289,17 @@ function downloadText(name,content) {
 }
 
 editor.addEventListener('click', event => {
-  const action = event.target.dataset.action;
-  if (!action) return;
-  if (action === 'encounter') { openEncounter(event.target.dataset.id); return; }
+  const control = event.target.closest('[data-action]');
+  if (!control) return;
+  const action = control.dataset.action;
+  if (action === 'doc-tab') { activateDocTab(control.dataset.id); return; }
+  if (action === 'area') { navigate(control.dataset.id); return; }
+  if (action === 'encounter') { openEncounter(control.dataset.id); return; }
   if (action === 'trails') { selectedTrail = undefined; navigate('trilhas'); return; }
-  if (action === 'trail') { selectedTrail = event.target.dataset.id; renderTrails(); return; }
-  if (action === 'record') { navigate(event.target.dataset.area,event.target.dataset.id); return; }
-  if (action === 'open-lesson') { showPage(areaAulas,event.target.dataset.id); return; }
+  if (action === 'trail') { selectedTrail = control.dataset.id; renderTrails(); return; }
+  if (action === 'record') { navigate(control.dataset.area,control.dataset.id); return; }
+  if (action === 'open-lesson') { showPage(areaAulas,control.dataset.id); return; }
+  if (!$('entry')) return;
   const data = capture();
   if (action === 'save') save();
   if (action === 'preview' || action === 'publish') {
@@ -325,28 +400,29 @@ function navigate(next, key) {
   document.querySelectorAll('[data-panel]').forEach(tab => tab.setAttribute('aria-pressed',String(tab.dataset.panel===next)));
   status('');
   render();
+  window.scrollTo({top:0,behavior:'auto'});
 }
 
 function renderHome() {
-  const first = encontrosDaCasa[0];
-  editor.innerHTML = `<div class="dashboard-hero">
-    <h1>Painel da gestora</h1>
-    <p>Prepare um encontro e conduza o treinamento com a equipe pelo notebook.</p>
-    <div class="actions"><button data-action="encounter" data-id="${first.id}">Abrir encontro da varanda</button></div>
-  </div>
-  <div class="dashboard-list"><h2>Encontros para aplicar</h2><div class="encounter-grid">
-  ${encontrosDaCasa.map(item => `<article class="encounter-card">
-    <small>${esc(item.area)}</small><h3>${esc(item.title)}</h3>
-    <button data-action="encounter" data-id="${item.id}">Abrir encontro</button>
-  </article>`).join('')}
-  </div></div>
-  <div class="dashboard-list"><button data-action="trails">Ver todas as trilhas →</button></div>`;
+  const areas = [
+    ['trilhas','Trilhas de treinamento',trails.length,'Organize a formação por macro e microcategorias.'],
+    ['aulas','Treinamentos',catalog.aulas.length,'Edite aulas, atividades, vídeos e avaliações.'],
+    ['estudos','Biblioteca do Conhecimento',catalog.estudos.length,'Abra e edite os documentos de referência.'],
+    ['producao','Produção de vídeos',catalog.producao.length,'Crie roteiros, prompts e referências por aula.'],
+    ['personagens','Personagens',Object.keys({...catalog.personagens,...drafts.personagens}).length,'Consulte as fichas e as pranchas do elenco.']
+  ];
+  editor.innerHTML = '<div class="overview-heading"><div><p class="document-category">ESPAÇO DE TRABALHO</p><h1>Painel da gestora</h1><p class="muted">Encontre os documentos da Escola da Casa.</p></div></div>' +
+    '<div class="workspace-grid">' + areas.map(([id,title,count,description]) =>
+      '<button class="workspace-card" type="button" data-action="area" data-id="' + id + '"><span class="workspace-symbol" aria-hidden="true">' + areaIcons[id] + '</span><span class="workspace-count">' + count + (id === 'trilhas' ? ' trilhas' : id === 'personagens' ? ' personagens' : ' documentos') + '</span><strong>' + title + '</strong><span class="muted">' + description + '</span></button>').join('') + '</div>' +
+    '<div class="dashboard-list"><h2>Encontros para aplicar</h2><div class="encounter-grid">' +
+      encontrosDaCasa.map(item => '<article class="encounter-card"><small>' + esc(item.area) + '</small><h3>' + esc(item.title) + '</h3><button data-action="encounter" data-id="' + esc(item.id) + '">Abrir encontro</button></article>').join('') +
+    '</div></div>';
 }
 
 function renderTrails() {
   const trail = trails.find(item => item.id === selectedTrail);
   if (!trail) {
-    editor.innerHTML = '<h2>Trilhas de treinamento</h2><div class="trail-grid">' + trails.map(item =>
+    editor.innerHTML = '<div class="overview-heading"><h1>Trilhas de treinamento</h1><p class="muted">Selecione uma trilha para consultar seus módulos e aulas.</p></div><div class="trail-grid">' + trails.map(item =>
       `<article class="trail-card"><h3>${esc(item.title)}</h3><p>${esc(item.goal)}</p>
       <button data-action="trail" data-id="${item.id}">Abrir ${esc(item.title)}</button></article>`
     ).join('') + '</div>';
