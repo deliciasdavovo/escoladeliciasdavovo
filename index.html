@@ -567,13 +567,15 @@ button, a, input, select {touch-action: manipulation;}
 
 </style>
 <link rel="stylesheet" href="inicio.css?v=20261214b">
+<link rel="stylesheet" href="escola-identidade.css?v=trilhas-20261214">
 </head>
-<body>
+<body class="school-home">
+<script>if(new URLSearchParams(location.search).has("legado")||["#portal","#treinamentos","#padroes","#minha-trilha"].includes(location.hash))document.body.classList.add("legacy-view");</script>
 <section class="school-entry" id="inicio" aria-labelledby="school-entry-title">
  <div class="school-entry__content">
   <p class="school-entry__kicker">Treinamentos · Padaria Delícias da Vovó</p>
   <h1 id="school-entry-title">Escola da Casa</h1>
-  <a class="school-entry__button" href="#portal">Vamos lá</a>
+  <a class="school-entry__button" href="treinamento.html">Vamos lá</a>
  </div>
  <p class="school-entry__foot">Desenvolvido com muito carinho.</p>
 </section>

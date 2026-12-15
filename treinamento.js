@@ -1,12 +1,21 @@
 'use strict';
 const T=EscolaTreinamentos, $=id=>document.getElementById(id);
-const preview=new URLSearchParams(location.search).has('previa');
+const params=new URLSearchParams(location.search);
+const preview=params.has('previa');
+let originTrail=params.get('trilha')||'';
+const trainingLink=(key,trail)=>'treinamento.html?'+(trail?'trilha='+encodeURIComponent(trail)+'&':'')+'lesson='+encodeURIComponent(key);
+const trailLink=id=>'treinamento.html?trilha='+encodeURIComponent(id);
 let record,data,tab='Conteúdo',current=0;
 function safe(value){return T.safeUrl(value,preview);}
 function display(){
   $('present-title').textContent=record.title;
   document.title=record.title+' · Escola da Casa';
-  if(!preview){$('back-school').href='treinamento.html';$('back-school').textContent='Trilhas';}
+  document.body.classList.remove('catalog-view','trail-view');
+  document.body.classList.add('lesson-view');
+  $('present-tabs').hidden=false;
+  if(!preview){$('back-school').href=originTrail?trailLink(originTrail):'treinamento.html';$('back-school').textContent=originTrail?'‹ Voltar à trilha':'‹ Voltar às trilhas';}
+  $('fullscreen').hidden=false;
+  $('catalog-extras').hidden=true;
   const tabs=['Conteúdo','Slides','Simulações','Vídeo'];
   $('present-tabs').innerHTML=tabs.map(t=>'<button data-tab="'+t+'" aria-pressed="'+(tab===t)+'">'+t+'</button>').join('');
   const stage=$('present-stage'), controls=$('present-controls');
@@ -38,15 +47,41 @@ function display(){
     stage.innerHTML=video?'<div class="present-video">'+(/\.(mp4|webm)(?:$|[?#])/i.test(video)||video.startsWith('blob:')?'<video src="'+T.esc(video)+'" controls playsinline preload="metadata"></video>':'<a class="primary video-open" href="'+T.esc(video)+'" target="_blank" rel="noopener">Assistir ao vídeo</a>')+'</div>':'<div class="present-empty">O vídeo deste treinamento ainda não foi publicado.</div>';
   }
 }
-function showTrainingCatalog(lessons,trails,published){
-  $('present-title').textContent='Trilhas de treinamento';
+function availableLesson(l,published) {
+  const edit=published.aulas?.[l.key];
+  return !l.planned||!!(edit&&(T.plain(edit.documentHtml)||edit.slides?.length||edit.video||edit.pdf));
+}
+function countLabel(n){return n+' '+(n===1?'treinamento':'treinamentos');}
+function showTrainingCatalog(groups,published,selectedId){
+  document.body.classList.add(selectedId?'trail-view':'catalog-view');
+  document.body.classList.remove('lesson-view');
+  $('present-title').textContent='Escola da Casa';
   $('present-tabs').hidden=true;
-  const groups=T.groups(lessons,trails);
-  $('present-stage').innerHTML=groups.map(g=>{
-    const available=g.lessons.filter(l=>!l.planned||published.aulas?.[l.key]?.documentHtml||published.aulas?.[l.key]?.slides?.length);
-    if(!available.length)return '';
-    return '<section class="training-group"><div class="training-group-head"><h2>'+T.esc(g.title)+'</h2></div><div class="training-card-grid">'+available.map(l=>'<a class="training-card" style="text-decoration:none" href="treinamento.html?lesson='+encodeURIComponent(l.key)+'"><span class="training-card-icon" aria-hidden="true">▧</span><span class="training-card-body"><strong>'+T.esc(l.title)+'</strong><small>'+T.esc(l.group)+'</small></span></a>').join('')+'</div></section>';
-  }).join('');
+  $('present-controls').innerHTML='';
+  $('fullscreen').hidden=true;
+  $('catalog-extras').hidden=false;
+  $('back-school').href=selectedId?'treinamento.html':'index.html';
+  $('back-school').textContent=selectedId?'‹ Trilhas':'‹ Início';
+  const stage=$('present-stage');
+  if(selectedId){
+    const group=groups.find(g=>g.id===selectedId);
+    if(!group){
+      stage.innerHTML='<section class="catalog-heading"><h1>Trilha não encontrada</h1><a class="catalog-return" href="treinamento.html">Voltar às trilhas</a></section>';
+      document.title='Trilha não encontrada · Escola da Casa';return;
+    }
+    document.title=group.title+' · Escola da Casa';
+    stage.innerHTML='<section class="catalog-heading"><h1>'+T.esc(group.title)+'</h1><p>'+T.esc(group.goal||'')+'</p></section><div class="formation-grid lesson-grid">'+group.lessons.map(l=>{
+      const complete=availableLesson(l,published);
+      const inner='<div class="formation-card-text"><strong>'+T.esc(l.title)+'</strong><span>'+(complete?'Abrir treinamento':'Em desenvolvimento')+'</span></div>'+(complete?'<span class="formation-arrow" aria-hidden="true">›</span>':'');
+      return complete?'<a class="formation-card lesson-card" href="'+trainingLink(l.key,group.id)+'">'+inner+'</a>':'<article class="formation-card lesson-card pending">'+inner+'</article>';
+    }).join('')+'</div>';
+  }else{
+    document.title='Trilhas · Escola da Casa';
+    stage.innerHTML='<section class="catalog-heading"><h1>Trilhas</h1></section><div class="formation-grid">'+groups.map(g=>{
+      const total=g.lessons.length,ready=g.lessons.filter(l=>availableLesson(l,published)).length;
+      return '<a class="formation-card" href="'+trailLink(g.id)+'"><div class="formation-card-text"><strong>'+T.esc(g.title)+'</strong><span>'+countLabel(total)+(ready===0?' · Em desenvolvimento':'')+'</span></div><span class="formation-arrow" aria-hidden="true">›</span></a>';
+    }).join('')+'</div>';
+  }
 }
 function start(r,d){record=r;data=d;display();}
 $('present-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;display();window.scrollTo(0,0);}});
@@ -55,14 +90,16 @@ document.addEventListener('keydown',e=>{if(tab!=='Slides'||!data||/INPUT|TEXTARE
 $('fullscreen').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.();};
 if(preview&&window!==parent&&parent.escolaTreinoPrevia){$('back-school').hidden=true;tab=parent.escolaTreinoPrevia.tab||'Conteúdo';start(parent.escolaTreinoPrevia.record,parent.escolaTreinoPrevia.data);}
 else {
-  const key=new URLSearchParams(location.search).get('lesson');
+  const key=params.get('lesson');
   const iframe=document.createElement('iframe');iframe.hidden=true;iframe.title='Catálogo de aulas';
   const catalogPromise=new Promise((resolve,reject)=>{iframe.onload=()=>{const value=iframe.contentWindow.escolaAulas;value?resolve(value):reject(Error('Catálogo indisponível.'));};iframe.onerror=()=>reject(Error('Catálogo indisponível.'));});
-  iframe.src='index.html?v=conteudo-20261214';document.body.append(iframe);
+  iframe.src='index.html?v=trilhas-20261214';document.body.append(iframe);
   Promise.all([catalogPromise,escolaEditorial.read,fetch('escola-trilhas.json').then(r=>r.json())]).then(([lessons,published,trails])=>{
-    const r=T.registry(lessons,trails).find(l=>l.key===key);
-    if(!key){showTrainingCatalog(T.registry(lessons,trails),trails,published);iframe.remove();return;}
-    if(!r)throw Error('Treinamento não encontrado.');
+    const registry=T.registry(lessons,trails),groups=T.groups(registry,trails);
+    if(!key){showTrainingCatalog(groups,published,originTrail);iframe.remove();return;}
+    const r=registry.find(l=>l.key===key);
+    if(!r||!availableLesson(r,published))throw Error('Treinamento ainda não disponível.');
+    if(!groups.some(g=>g.id===originTrail&&g.lessons.some(l=>l.key===key)))originTrail=groups.find(g=>g.lessons.some(l=>l.key===key))?.id||'';
     start(r,T.dataFor(r,published.aulas?.[key],{},encontrosDaCasa));
     iframe.remove();
   }).catch(error=>{$('present-stage').textContent=error.message;});

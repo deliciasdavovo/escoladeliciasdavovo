@@ -1,0 +1,97 @@
+/* Escola da Casa · identidade visual da Delícias da Vovó */
+:root {
+ --escola-font:"Proxima Nova","proxima-nova","DM Sans",Arial,sans-serif;
+ --escola-creme:#f4f1e7; --escola-card:#faf8f2; --escola-verde:#5e743b;
+ --escola-verde-escuro:#344b25; --escola-oliva:#627516; --escola-tinta:#202d20;
+ --escola-muted:#65705a; --escola-linha:#dedfd2; --escola-sage:#e7eadc;
+}
+body.school-home,body.presentation-page,body.admin-page,body.library-page{font-family:var(--escola-font);color:var(--escola-tinta)}
+/* A página antiga permanece como fonte dos dados e acesso legado por links diretos. */
+body.school-home:not(.legacy-view)>header,body.school-home:not(.legacy-view)>nav,body.school-home:not(.legacy-view)>section.hero,body.school-home:not(.legacy-view)>main,body.school-home:not(.legacy-view)>footer{display:none}
+body.school-home.legacy-view>.school-entry{display:none}
+body.school-home{background:var(--escola-creme)}
+.school-entry{font-family:var(--escola-font)}
+body.school-home.legacy-view h1,body.school-home.legacy-view h2,body.school-home.legacy-view h3,body.school-home.legacy-view .brand{font-family:var(--escola-font)}
+body.school-home.legacy-view{--forest:var(--escola-verde);--cream:var(--escola-creme);--ink:var(--escola-tinta);--sage:var(--escola-sage)}
+body.school-home.legacy-view .hero{background:var(--escola-verde)}
+/* Catálogo público, navegação em três níveis: trilhas, aulas e conteúdo. */
+body.presentation-page,body.admin-page{
+ --paper:var(--escola-creme);--card:var(--escola-card);--forest:var(--escola-verde-escuro);
+ --ink:var(--escola-tinta);--line:var(--escola-linha);--muted:var(--escola-muted);--sage:var(--escola-sage);--accent:#d4ac64;
+ background:var(--escola-creme)
+}
+.presentation-header,.school-bar{background:var(--escola-verde);color:#fff}
+.presentation-header{min-height:76px;padding:16px clamp(20px,4.5vw,64px);gap:12px}
+.presentation-header small,.school-bar small{color:#f1f2e7;letter-spacing:.095em}
+.presentation-header strong,.school-bar strong{font-family:var(--escola-font);font-size:clamp(17px,2.6vw,24px);font-weight:700;letter-spacing:-.025em}
+.presentation-header .actions{justify-content:flex-end;gap:12px}
+.presentation-header a{font-size:14px;text-decoration:none;font-weight:700}
+.presentation-header a:hover{text-decoration:underline;text-underline-offset:4px}
+.presentation-header #back-school{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #ffffff65;border-radius:100px}
+.presentation-header #back-school:hover{background:#ffffff1a;text-decoration:none}
+#catalog-extras{display:flex;gap:18px;align-items:center}
+.presentation-page.catalog-view,.presentation-page.trail-view{background:var(--escola-verde);min-height:100svh;color:var(--escola-creme)}
+.catalog-view .presentation-header,.trail-view .presentation-header{border-bottom:1px solid #ffffff26}
+.catalog-view .presentation-main,.trail-view .presentation-main{width:min(1280px,100%);margin:0 auto;padding:0 clamp(20px,4.4vw,55px) 50px}
+.catalog-view #present-controls,.trail-view #present-controls{display:none}
+.catalog-heading{text-align:center;padding:clamp(30px,5vh,58px) 0 clamp(25px,4.5vh,48px)}
+.catalog-heading h1{font-family:var(--escola-font);font-size:clamp(38px,5vw,65px);font-weight:800;letter-spacing:-.045em;margin:0;color:var(--escola-creme);line-height:1.08}
+.trail-view .catalog-heading h1{font-size:clamp(32px,4.5vw,55px);max-width:900px;margin:0 auto}
+.catalog-heading p{max-width:690px;margin:16px auto 0;font-size:clamp(14px,1.5vw,17px);line-height:1.55;color:#f3f2e9}
+.catalog-return{color:#fff}
+.formation-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.formation-card{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;min-width:0;min-height:clamp(130px,13.6vw,170px);padding:clamp(16px,2.2vw,26px);border-radius:19px;background:var(--escola-creme);color:var(--escola-tinta);text-decoration:none;border:1px solid #ffffff31;transition:transform .18s,background .18s;box-shadow:0 2px 2px #1c2d1730}
+.formation-card:hover{background:#fffdf8;transform:translateY(-2px)}
+.formation-card:active{transform:translateY(1px)}
+.formation-card:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.formation-card-text{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:12px;align-self:stretch}
+.formation-card-text strong{font-size:clamp(18px,1.85vw,25px);font-weight:700;line-height:1.16;letter-spacing:-.025em;overflow-wrap:break-word}
+.formation-card-text span{font-size:13px;line-height:1.3;color:#59664e;font-weight:500}
+.formation-arrow{font-size:29px;line-height:1;color:var(--escola-verde-escuro);flex:none;align-self:flex-end}
+.lesson-card{min-height:143px}
+.formation-card.pending{background:#e2e4d8;box-shadow:none;border:1px solid #f4f1e775;cursor:default}
+.formation-card.pending:hover{transform:none;background:#e2e4d8}
+.lesson-view .presentation-main{margin:20px auto}
+.lesson-view .presentation-main .training-tabs{background:#e8e8dc;border:none;border-radius:14px;padding:6px;justify-content:center;gap:6px}
+.lesson-view .training-tabs button{padding:12px 24px;border:0;border-radius:10px;color:#45533b}
+.lesson-view .training-tabs button[aria-pressed=true]{background:var(--escola-verde);color:#fff}
+.lesson-view .rich-doc-paper{border-radius:15px;border-color:var(--escola-linha);background:#fffefa;box-shadow:0 4px 12px #2b38270d}
+.rich-doc-heading h1,.rich-doc-content,.rich-doc-content h1,.rich-doc-content h2,.rich-doc-content h3,.rich-doc-content h4,.present-written h1,.present-simulation h1,.document-head h1,.slide-title,.sim-title{font-family:var(--escola-font)}
+.rich-doc-heading h1,.present-written h1,.present-simulation h1,.document-head h1{font-weight:700;color:var(--escola-verde-escuro)}
+.rich-doc-content h1,.rich-doc-content h2,.rich-doc-content h3,.rich-doc-content h4{color:var(--escola-verde-escuro)}
+.lesson-view .present-slide,.lesson-view .present-simulation,.lesson-view .present-empty,.lesson-view .present-video{border-radius:15px}
+body.presentation-page button.primary,body.admin-page button.primary{background:var(--escola-oliva);border-color:var(--escola-oliva);border-radius:100px}
+body.presentation-page button.primary:hover,body.admin-page button.primary:hover{background:#485911}
+body.admin-page .team-link{border-radius:100px;border-color:#ffffff70}
+body.admin-page .workspace-navigation,body.admin-page .training-tabs{background:var(--escola-card)}
+body.admin-page .workspace-card,body.admin-page .encounter-card,body.admin-page .trail-card,body.admin-page .training-track,body.admin-page .training-card{border-radius:16px;background:var(--escola-card);border-color:var(--escola-linha)}
+body.admin-page .training-track[aria-pressed=true]{background:var(--escola-sage);border-color:var(--escola-verde)}
+body.admin-page .training-card:hover,body.admin-page .workspace-card:hover{background:#fffdf7;border-color:var(--escola-verde)}
+body.admin-page .training-document,body.admin-page .training-stage{background:#eeeee4}
+body.admin-page .training-editor{border-radius:16px}
+body.admin-page .rich-doc-paper{background:#fffefa}
+body.admin-page .brand-mark{background:var(--escola-creme);color:var(--escola-verde-escuro)}
+body.library-page{--cream:var(--escola-creme);--ink:var(--escola-tinta);--forest:var(--escola-verde-escuro);--line:var(--escola-linha);--muted:var(--escola-muted);--orange:var(--escola-oliva);background:var(--escola-creme)}
+body.library-page header{background:var(--escola-verde);color:#fff}
+body.library-page header .brand,body.library-page header a{color:var(--escola-creme);font-family:var(--escola-font)}
+body.library-page h1,body.library-page h2,body.library-page h3{font-family:var(--escola-font)}
+body.library-page .hero{background:var(--escola-sage);border-radius:18px}
+body.library-page .study,body.library-page .collection-detail{background:#fffefa;border-radius:16px}
+body.library-page .study details[open] summary{background:var(--escola-sage)}
+@media(max-width:1000px){.formation-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .presentation-header{padding:14px 16px;min-height:60px}
+ .presentation-header .actions{gap:8px;justify-content:flex-start}
+ .presentation-header a{font-size:12px}
+ #catalog-extras{gap:12px}
+ .catalog-view .presentation-main,.trail-view .presentation-main{padding:0 15px 32px}
+ .formation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .formation-card{min-height:132px;padding:14px;border-radius:15px;gap:5px}
+ .formation-card-text strong{font-size:17px}
+ .formation-card-text span{font-size:11.5px}
+ .formation-arrow{font-size:24px}
+ .lesson-view .presentation-main .training-tabs{justify-content:flex-start}
+ .lesson-view .training-tabs button{padding:10px 13px}
+}
+@media(max-width:360px){.formation-card{min-height:128px;padding:12px}.formation-card-text strong{font-size:16px}.formation-arrow{display:none}}
+@media(prefers-reduced-motion:reduce){.formation-card{transition:none}}
