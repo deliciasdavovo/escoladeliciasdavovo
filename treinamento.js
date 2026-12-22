@@ -52,6 +52,44 @@ function availableLesson(l,published) {
   return !l.planned||!!(edit&&(T.plain(edit.documentHtml)||edit.slides?.length||edit.video||edit.pdf));
 }
 function countLabel(n){return n+' '+(n===1?'treinamento':'treinamentos');}
+
+function cafuneRoute(group,published){
+  if(!group.lessons.length)return '';
+  const lessons=group.lessons,count=lessons.length,ready=lessons.map(l=>availableLesson(l,published));
+  let last='';try{last=localStorage.getItem('escola:cafune:'+group.id)||'';}catch{}
+  let active=lessons.findIndex((l,i)=>l.key===last&&ready[i]);const visited=active>=0;
+  if(active<0)active=Math.max(0,ready.findIndex(Boolean));
+  const pos=i=>((i+.5)/count*100).toFixed(4)+'%';
+  const stations=lessons.map((l,i)=>{
+    const label=T.esc(l.title+(ready[i]?'':' — em desenvolvimento'));
+    return ready[i]?'<a class="cafune-station '+(i===active?'active':'')+'" data-cafune-stop="'+i+'" href="'+trainingLink(l.key,group.id)+'" aria-label="'+label+'" title="'+label+'">'+(i+1)+'</a>':'<span class="cafune-station pending" aria-label="'+label+'" title="'+label+'">'+(i+1)+'</span>';
+  }).join('');
+  return '<section class="cafune-route" aria-label="Caminho da Cafuné"><div class="cafune-route-top"><strong>Seu caminho com a Cafuné</strong><span id="cafune-status">'+(visited?'Último treinamento aberto: '+T.esc(lessons[active].title):'Escolha um treinamento para começar')+'</span></div><div class="cafune-track-window"><div class="cafune-track" style="--route-count:'+count+';--route-min:'+Math.max(250,count*110)+'px;--route-edge:'+(50/count)+'%;--cafune-pos:'+pos(active)+'"><div class="cafune-walker" aria-hidden="true"><span class="cafune-sprite"></span></div><div class="cafune-stations">'+stations+'</div></div></div></section>';
+}
+function bindCafune(group,published,stage){
+  const track=stage.querySelector('.cafune-track');if(!track)return;
+  const walker=track.querySelector('.cafune-walker'),viewport=stage.querySelector('.cafune-track-window');
+  const lessons=group.lessons,count=lessons.length;let leaving=false;
+  const pos=i=>((i+.5)/count*100).toFixed(4)+'%';
+  const scrollToStop=(i,behavior)=>viewport.scrollTo({left:Math.max(0,(i+.5)/count*track.clientWidth-viewport.clientWidth/2),behavior});
+  const initial=track.querySelector('.cafune-station.active[data-cafune-stop]');if(initial)requestAnimationFrame(()=>scrollToStop(Number(initial.dataset.cafuneStop),'auto'));
+  stage.querySelectorAll('a[data-cafune-stop],a[data-cafune-lesson]').forEach(link=>link.addEventListener('click',e=>{
+    if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented)return;
+    const i=Number(link.dataset.cafuneStop??link.dataset.cafuneLesson),lesson=lessons[i];
+    if(!lesson||!availableLesson(lesson,published))return;
+    e.preventDefault();if(leaving)return;leaving=true;
+    try{localStorage.setItem('escola:cafune:'+group.id,lesson.key);}catch{}
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches,href=link.href;
+    track.style.setProperty('--cafune-pos',pos(i));track.querySelectorAll('.cafune-station').forEach(s=>s.classList.toggle('active',s.dataset.cafuneStop!==undefined&&Number(s.dataset.cafuneStop)===i));
+    $('cafune-status').textContent='Abrindo: '+lesson.title;
+    if(reduced){location.assign(href);return;}
+    walker.classList.add('is-walking');scrollToStop(i,'smooth');
+    stage.querySelector('.cafune-route').scrollIntoView({behavior:'smooth',block:'nearest'});
+    setTimeout(()=>location.assign(href),720);
+  }));
+  window.addEventListener('pageshow',()=>{if(leaving){const active=track.querySelector('.cafune-station.active[data-cafune-stop]');if(active)$('cafune-status').textContent='Último treinamento aberto: '+lessons[Number(active.dataset.cafuneStop)].title;}leaving=false;walker.classList.remove('is-walking');});
+}
+
 function showTrainingCatalog(groups,published,selectedId){
   document.body.classList.add(selectedId?'trail-view':'catalog-view');
   document.body.classList.remove('lesson-view');
@@ -70,14 +108,15 @@ function showTrainingCatalog(groups,published,selectedId){
       document.title='Trilha não encontrada · Escola da Casa';return;
     }
     document.title=group.title+' · Escola da Casa';
-    stage.innerHTML='<section class="catalog-heading"><h1>'+T.esc(group.title)+'</h1><p>'+T.esc(group.goal||'')+'</p></section><div class="formation-grid lesson-grid">'+group.lessons.map(l=>{
+    stage.innerHTML='<section class="catalog-heading"><h1>'+T.esc(group.title)+'</h1><p>'+T.esc(group.goal||'')+'</p></section>'+cafuneRoute(group,published)+'<div class="formation-grid lesson-grid">'+group.lessons.map((l,i)=>{
       const complete=availableLesson(l,published);
       const inner='<div class="formation-card-text"><strong>'+T.esc(l.title)+'</strong><span>'+(complete?'Abrir treinamento':'Em desenvolvimento')+'</span></div>'+(complete?'<span class="formation-arrow" aria-hidden="true">›</span>':'');
-      return complete?'<a class="formation-card lesson-card" href="'+trainingLink(l.key,group.id)+'">'+inner+'</a>':'<article class="formation-card lesson-card pending">'+inner+'</article>';
+      return complete?'<a class="formation-card lesson-card" data-cafune-lesson="'+i+'" href="'+trainingLink(l.key,group.id)+'">'+inner+'</a>':'<article class="formation-card lesson-card pending">'+inner+'</article>';
     }).join('')+'</div>';
+    bindCafune(group,published,stage);
   }else{
     document.title='Trilhas · Escola da Casa';
-    stage.innerHTML='<section class="catalog-heading"><h1>Trilhas</h1></section><div class="formation-grid">'+groups.map(g=>{
+    stage.innerHTML='<section class="catalog-heading"><h1>Trilhas</h1></section><div class="cafune-greeting"><span class="cafune-sprite" aria-hidden="true"></span><p>Oi, eu sou a Cafuné! Escolha sua trilha.</p></div><div class="formation-grid">'+groups.map(g=>{
       const total=g.lessons.length,ready=g.lessons.filter(l=>availableLesson(l,published)).length;
       return '<a class="formation-card" href="'+trailLink(g.id)+'"><div class="formation-card-text"><strong>'+T.esc(g.title)+'</strong><span>'+countLabel(total)+(ready===0?' · Em desenvolvimento':'')+'</span></div><span class="formation-arrow" aria-hidden="true">›</span></a>';
     }).join('')+'</div>';

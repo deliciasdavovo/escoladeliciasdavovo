@@ -1,9 +1,9 @@
 /* Escola da Casa · identidade visual da Delícias da Vovó */
 :root {
  --escola-font:"Proxima Nova","proxima-nova","DM Sans",Arial,sans-serif;
- --escola-creme:#f4f1e7; --escola-card:#faf8f2; --escola-verde:#5e743b;
- --escola-verde-escuro:#344b25; --escola-oliva:#627516; --escola-tinta:#202d20;
- --escola-muted:#65705a; --escola-linha:#dedfd2; --escola-sage:#e7eadc;
+ --escola-creme:#f4f1e7; --escola-card:#faf8f2; --escola-verde:#28594d;
+ --escola-verde-escuro:#1c4038; --escola-oliva:#28594d; --escola-tinta:#20382f;
+ --escola-muted:#586b62; --escola-linha:#dedfd2; --escola-sage:#e1eae4;
 }
 body.school-home,body.presentation-page,body.admin-page,body.library-page{font-family:var(--escola-font);color:var(--escola-tinta)}
 /* A página antiga permanece como fonte dos dados e acesso legado por links diretos. */
@@ -46,14 +46,14 @@ body.presentation-page,body.admin-page{
 .formation-card:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .formation-card-text{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:12px;align-self:stretch}
 .formation-card-text strong{font-size:clamp(18px,1.85vw,25px);font-weight:700;line-height:1.16;letter-spacing:-.025em;overflow-wrap:break-word}
-.formation-card-text span{font-size:13px;line-height:1.3;color:#59664e;font-weight:500}
+.formation-card-text span{font-size:13px;line-height:1.3;color:#52675d;font-weight:500}
 .formation-arrow{font-size:29px;line-height:1;color:var(--escola-verde-escuro);flex:none;align-self:flex-end}
 .lesson-card{min-height:143px}
 .formation-card.pending{background:#e2e4d8;box-shadow:none;border:1px solid #f4f1e775;cursor:default}
 .formation-card.pending:hover{transform:none;background:#e2e4d8}
 .lesson-view .presentation-main{margin:20px auto}
 .lesson-view .presentation-main .training-tabs{background:#e8e8dc;border:none;border-radius:14px;padding:6px;justify-content:center;gap:6px}
-.lesson-view .training-tabs button{padding:12px 24px;border:0;border-radius:10px;color:#45533b}
+.lesson-view .training-tabs button{padding:12px 24px;border:0;border-radius:10px;color:#1c4038}
 .lesson-view .training-tabs button[aria-pressed=true]{background:var(--escola-verde);color:#fff}
 .lesson-view .rich-doc-paper{border-radius:15px;border-color:var(--escola-linha);background:#fffefa;box-shadow:0 4px 12px #2b38270d}
 .rich-doc-heading h1,.rich-doc-content,.rich-doc-content h1,.rich-doc-content h2,.rich-doc-content h3,.rich-doc-content h4,.present-written h1,.present-simulation h1,.document-head h1,.slide-title,.sim-title{font-family:var(--escola-font)}
@@ -61,7 +61,7 @@ body.presentation-page,body.admin-page{
 .rich-doc-content h1,.rich-doc-content h2,.rich-doc-content h3,.rich-doc-content h4{color:var(--escola-verde-escuro)}
 .lesson-view .present-slide,.lesson-view .present-simulation,.lesson-view .present-empty,.lesson-view .present-video{border-radius:15px}
 body.presentation-page button.primary,body.admin-page button.primary{background:var(--escola-oliva);border-color:var(--escola-oliva);border-radius:100px}
-body.presentation-page button.primary:hover,body.admin-page button.primary:hover{background:#485911}
+body.presentation-page button.primary:hover,body.admin-page button.primary:hover{background:#1c4038}
 body.admin-page .team-link{border-radius:100px;border-color:#ffffff70}
 body.admin-page .workspace-navigation,body.admin-page .training-tabs{background:var(--escola-card)}
 body.admin-page .workspace-card,body.admin-page .encounter-card,body.admin-page .trail-card,body.admin-page .training-track,body.admin-page .training-card{border-radius:16px;background:var(--escola-card);border-color:var(--escola-linha)}
@@ -103,3 +103,26 @@ body.catalog-view,body.trail-view{position:relative;isolation:isolate;overflow-x
 .catalog-view .formation-grid,.trail-view .formation-grid{position:relative;z-index:1}
 
 .catalog-view .presentation-header,.trail-view .presentation-header{position:relative;z-index:3}
+
+/* Cafuné · navegação visual; não representa avaliação ou conclusão. */
+.cafune-sprite{display:block;width:106px;aspect-ratio:1;background-image:url("cafune-poses.webp?v=20261222");background-repeat:no-repeat;background-size:300% 200%;background-position:0 0}
+.cafune-greeting{display:flex;justify-content:center;align-items:center;gap:14px;color:var(--escola-creme);margin:0 auto 22px}
+.cafune-greeting .cafune-sprite{width:92px;flex:none;background-color:var(--escola-card);border-radius:50%}
+.cafune-greeting p{font-size:16px;line-height:1.4;max-width:240px;margin:0;text-align:left}
+.cafune-route{background:var(--escola-card);color:var(--escola-tinta);border-radius:19px;padding:14px 16px 15px;margin:0 0 24px;box-shadow:0 2px 2px #112c2330}
+.cafune-route-top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.cafune-route-top strong{font-size:16px;color:var(--escola-verde-escuro)}
+.cafune-route-top span{font-size:13px;color:var(--escola-muted)}
+.cafune-track-window{overflow-x:auto;overscroll-behavior-x:contain}
+.cafune-track{position:relative;min-width:max(100%,var(--route-min));height:134px}
+.cafune-track:before{content:"";position:absolute;top:98px;left:var(--route-edge);right:var(--route-edge);border-top:3px dashed #adbbb0}
+.cafune-walker{position:absolute;width:106px;top:0;left:var(--cafune-pos);transform:translateX(-50%);transition:left .65s ease-in-out;pointer-events:none;z-index:1}
+.cafune-walker.is-walking .cafune-sprite{animation:cafune-walk .26s steps(1) infinite}
+@keyframes cafune-walk{0%,100%{background-position:50% 0}50%{background-position:100% 0}}
+.cafune-stations{position:absolute;top:84px;left:0;right:0;display:grid;grid-template-columns:repeat(var(--route-count),minmax(0,1fr));justify-items:center;align-items:center}
+.cafune-station{display:grid;place-items:center;width:34px;height:34px;background:#fffefa;color:var(--escola-verde-escuro);border:2px solid #adc1b5;border-radius:100%;font:700 14px var(--escola-font);cursor:pointer;position:relative;z-index:2;text-decoration:none}
+.cafune-station.active{background:var(--escola-verde);color:#fff;border-color:var(--escola-verde)}
+.cafune-station.pending{opacity:.46;cursor:not-allowed}
+.cafune-station:focus-visible{outline:3px solid #b88d45;outline-offset:3px}
+@media(max-width:650px){.cafune-route{padding:12px 10px;margin-bottom:16px}.cafune-track{height:126px}.cafune-track:before{top:91px}.cafune-stations{top:76px}.cafune-walker,.cafune-walker .cafune-sprite{width:94px}.cafune-greeting{margin-bottom:16px}.cafune-greeting .cafune-sprite{width:75px}}
+@media(prefers-reduced-motion:reduce){.cafune-walker{transition:none}.cafune-walker.is-walking .cafune-sprite{animation:none}}
