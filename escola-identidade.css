@@ -97,39 +97,9 @@ body.library-page .study details[open] summary{background:var(--escola-sage)}
 @media(prefers-reduced-motion:reduce){.formation-card{transition:none}}
 
 
-/* Folhagem de recorte artesanal, em silhueta tom sobre tom. Só nas páginas das trilhas. */
 body.catalog-view,body.trail-view{position:relative;isolation:isolate;overflow-x:clip}
 .catalog-view .catalog-heading,.trail-view .catalog-heading{position:relative;isolation:isolate}
-.catalog-view .catalog-heading::before,.catalog-view .catalog-heading::after,
-.trail-view .catalog-heading::before,.trail-view .catalog-heading::after,
-body.catalog-view::before,body.catalog-view::after,body.trail-view::before,body.trail-view::after{
- content:"";position:absolute;pointer-events:none;z-index:-1;display:block;
- background-color:#304e29;
- -webkit-mask:url("materiais/inicio/folhagem.webp") center/contain no-repeat;
- mask:url("materiais/inicio/folhagem.webp") center/contain no-repeat;
-}
-.catalog-view .catalog-heading::before,.trail-view .catalog-heading::before{
- width:clamp(160px,25vw,370px);aspect-ratio:673/720;top:-115px;
- left:calc(50% - 50vw - 55px);transform:rotate(70deg);opacity:.76;
-}
-.catalog-view .catalog-heading::after,.trail-view .catalog-heading::after{
- width:clamp(150px,23vw,330px);aspect-ratio:673/720;top:-105px;
- right:calc(50% - 50vw - 32px);transform:scaleX(-1) rotate(50deg);opacity:.72;
-}
-body.catalog-view::before,body.trail-view::before{
- width:clamp(170px,24vw,340px);aspect-ratio:673/720;left:-65px;bottom:0;
- transform:rotate(24deg);opacity:.42;
-}
-body.catalog-view::after,body.trail-view::after{
- width:clamp(190px,27vw,390px);aspect-ratio:673/720;right:-72px;bottom:0;
- transform:scaleX(-1) rotate(18deg);opacity:.45;
-}
 .catalog-view .catalog-heading h1,.trail-view .catalog-heading h1,.catalog-view .catalog-heading p,.trail-view .catalog-heading p{position:relative;z-index:1}
 .catalog-view .formation-grid,.trail-view .formation-grid{position:relative;z-index:1}
-@media(max-width:650px){
- .catalog-view .catalog-heading::before,.trail-view .catalog-heading::before{width:160px;top:-50px;left:calc(50% - 50vw - 60px);opacity:.55}
- .catalog-view .catalog-heading::after,.trail-view .catalog-heading::after{width:155px;top:-46px;right:calc(50% - 50vw - 62px);opacity:.55}
- body.catalog-view::before,body.trail-view::before,body.catalog-view::after,body.trail-view::after{opacity:.33}
-}
 
 .catalog-view .presentation-header,.trail-view .presentation-header{position:relative;z-index:3}
