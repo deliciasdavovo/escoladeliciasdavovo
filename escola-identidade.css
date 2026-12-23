@@ -1,7 +1,7 @@
 /* Escola da Casa · identidade visual da Delícias da Vovó */
 :root {
  --escola-font:"Proxima Nova","proxima-nova","DM Sans",Arial,sans-serif;
- --escola-creme:#f4f1e7; --escola-card:#faf8f2; --escola-verde:#28594d; --escola-cabecalho:#183b32;
+ --escola-creme:#f4f1e7; --escola-card:#faf8f2; --escola-verde:#28594d; --escola-cabecalho:#ad6248;
  --escola-verde-escuro:#1c4038; --escola-oliva:#28594d; --escola-tinta:#20382f;
  --escola-muted:#586b62; --escola-linha:#dedfd2; --escola-sage:#e1eae4;
 }
@@ -22,7 +22,7 @@ body.presentation-page,body.admin-page{
 }
 .presentation-header,.school-bar{background:var(--escola-cabecalho);color:#fff}
 .presentation-header{min-height:76px;padding:16px clamp(20px,4.5vw,64px);gap:12px}
-.presentation-header small,.school-bar small{color:#f1f2e7;letter-spacing:.095em}
+.presentation-header small,.school-bar small{color:#fff;letter-spacing:.095em}
 .presentation-header strong,.school-bar strong{font-family:var(--escola-font);font-size:clamp(17px,2.6vw,24px);font-weight:700;letter-spacing:-.025em}
 .presentation-header .actions{justify-content:flex-end;gap:12px}
 .presentation-header a{font-size:14px;text-decoration:none;font-weight:700}
@@ -73,7 +73,7 @@ body.admin-page .rich-doc-paper{background:#fffefa}
 body.admin-page .brand-mark{background:var(--escola-creme);color:var(--escola-verde-escuro)}
 body.library-page{--cream:var(--escola-creme);--ink:var(--escola-tinta);--forest:var(--escola-verde-escuro);--line:var(--escola-linha);--muted:var(--escola-muted);--orange:var(--escola-oliva);background:var(--escola-creme)}
 body.library-page header{background:var(--escola-cabecalho);color:#fff}
-body.library-page header .brand,body.library-page header a{color:var(--escola-creme);font-family:var(--escola-font)}
+body.library-page header .brand,body.library-page header a{color:#fff;font-family:var(--escola-font)}
 body.library-page h1,body.library-page h2,body.library-page h3{font-family:var(--escola-font)}
 body.library-page .hero{background:var(--escola-sage);border-radius:18px}
 body.library-page .study,body.library-page .collection-detail{background:#fffefa;border-radius:16px}
