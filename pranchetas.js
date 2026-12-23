@@ -20,6 +20,58 @@ const active=()=>boards.find(b=>b.id===activeId);
 const groupsFor=b=>b.units?b.units[$('unit').value]:b.groups;
 const items=gs=>gs.reduce((n,g)=>n+g.items.length,0);
 const amount=i=>i.quantity??i.portion??'';
+const cleanKey='escola-faxinas-execucao-v1';
+let cleanChecks=get(cleanKey,{}),period='month';
+const two=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate());
+const parseDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12);
+const monday=d=>addDays(d,-((d.getDay()+6)%7));
+const dayNames=['DOM','SEG','TER','QUA','QUI','SEX','SÁB'];
+let monthDate=iso(new Date()).slice(0,7),weekDate=iso(new Date());
+$('clean-month-input').value=monthDate;$('clean-week-input').value=weekDate;
+function periodDates(){
+ if(period==='week'){const first=monday(parseDate(weekDate));return Array.from({length:7},(_,i)=>addDays(first,i))}
+ const [y,m]=monthDate.split('-').map(Number),n=new Date(y,m,0).getDate();
+ return Array.from({length:n},(_,i)=>new Date(y,m-1,i+1,12));
+}
+function periodTitle(ds){
+ if(period==='week')return 'Semana de '+ds[0].toLocaleDateString('pt-BR')+' a '+ds.at(-1).toLocaleDateString('pt-BR');
+ return ds[0].toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+}
+function checkKey(b,info,date){return [b.id,$('unit').value,info,date].join('|')}
+function itemId(b,g,i,gi,ii){return i.checkId||b.id+'-'+(b.units?$('unit').value:'comum')+'-'+gi+'-'+ii}
+function renderCleaning(b,gs){
+ const ds=periodDates(),title=periodTitle(ds);
+ $('clean-week').setAttribute('aria-pressed',String(period==='week'));$('clean-month').setAttribute('aria-pressed',String(period==='month'));
+ $('clean-month-label').hidden=period!=='month';$('clean-week-label').hidden=period!=='week';
+ $('sheet-unit').textContent=unitName()+' • '+title;
+ $('board-scope').textContent='Registro de execução de '+unitName();
+ const colGroups=[];for(const d of ds){const wk=iso(monday(d));const prev=colGroups.at(-1);if(prev?.week===wk)prev.count++;else colGroups.push({week:wk,count:1})}
+ const weekHeading=period==='month'?'<tr class="week-head"><th scope="col">Atividade / área</th>'+colGroups.map((g,i)=>'<th colspan="'+g.count+'" scope="colgroup">SEM '+(i+1)+'</th>').join('')+'</tr>':'';
+ const dates='<tr class="date-head"><th scope="col">'+(period==='month'?'Data da execução':'Atividade / área')+'</th>'+ds.map(d=>'<th scope="col" class="'+(d.getDay()===0?'sunday':'')+'"><small>'+dayNames[d.getDay()]+'</small><strong>'+two(d.getDate())+(period==='week'?'/'+two(d.getMonth()+1):'')+'</strong></th>').join('')+'</tr>';
+ let marked=0;
+ const rows=gs.map((g,gi)=>'<tr class="group-row"><th colspan="'+(ds.length+1)+'" scope="rowgroup">'+esc(g.label||'Atividades')+'</th></tr>'+g.items.map((i,ii)=>{
+ const id=itemId(b,g,i,gi,ii);
+ return '<tr class="task-row"><th scope="row">'+esc(i.name)+'</th>'+ds.map(d=>{const dt=iso(d),check=!!cleanChecks[checkKey(b,id,dt)];if(check)marked++;return '<td class="'+(d.getDay()===0?'sunday':'')+'"><button class="clean-cell'+(check?' checked':'')+'" type="button" data-clean-item="'+esc(id)+'" data-clean-date="'+dt+'" aria-label="'+esc(i.name+' — '+d.toLocaleDateString('pt-BR'))+'" aria-pressed="'+check+'"><span aria-hidden="true">'+(check?'✓':'')+'</span></button></td>'}).join('')+'</tr>'
+ }).join('')).join('');
+ $('board-content').innerHTML='<div class="clean-table-scroll"><table class="clean-table '+(period==='month'?'monthly':'weekly')+'" aria-label="'+esc(b.title+' '+title)+'"><colgroup><col class="activity-col">'+ds.map(()=>'<col class="day-col">').join('')+'</colgroup><thead><tr class="print-period"><th colspan="'+(ds.length+1)+'">'+esc(b.title+' | '+unitName()+' | '+title)+'</th></tr>'+weekHeading+dates+'</thead><tbody>'+rows+'</tbody></table></div><p class="clean-legend"><span class="legend-square">✓</span> Faxina realizada <span class="legend-empty"></span> Sem registro de execução</p>';
+ $('clean-status').textContent=marked+' marcações no período. Marque a data da realização; os registros ficam neste navegador.';
+}
+$('clean-week').addEventListener('click',()=>{if(period==='month'&&!weekDate.startsWith(monthDate)){weekDate=monthDate+'-01';$('clean-week-input').value=weekDate}period='week';render()});
+$('clean-month').addEventListener('click',()=>{if(period==='week'){monthDate=weekDate.slice(0,7);$('clean-month-input').value=monthDate}period='month';render()});
+$('clean-month-input').addEventListener('change',()=>{if($('clean-month-input').value){monthDate=$('clean-month-input').value;render()}});
+$('clean-week-input').addEventListener('change',()=>{if($('clean-week-input').value){weekDate=$('clean-week-input').value;render()}});
+$('board-content').addEventListener('click',e=>{
+ const cell=e.target.closest('[data-clean-item]');if(!cell||active()?.type!=='faxina')return;
+ const k=checkKey(active(),cell.dataset.cleanItem,cell.dataset.cleanDate);if(cleanChecks[k])delete cleanChecks[k];else cleanChecks[k]=true;
+ const left=$('board-content').querySelector('.clean-table-scroll')?.scrollLeft||0;const ok=put(cleanKey,cleanChecks);render();const scroll=$('board-content').querySelector('.clean-table-scroll');if(scroll)scroll.scrollLeft=left;if(!ok)$('clean-status').textContent='O navegador não conseguiu salvar a marcação. Imprima antes de sair.';
+ // Preserve keyboard focus after rebuilding the table.
+ const next=[...$('board-content').querySelectorAll('[data-clean-item]')].find(x=>x.dataset.cleanItem===cell.dataset.cleanItem&&x.dataset.cleanDate===cell.dataset.cleanDate);next?.focus({preventScroll:true});
+});
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-blank'));
+$('clean-print-blank').addEventListener('click',()=>{document.body.classList.add('print-blank');window.print()});
+
 function partition(gs){
  const total=items(gs);
  if(total<=13)return [gs];
@@ -37,14 +89,16 @@ function render(){
  $('board-list').innerHTML=boards.filter(x=>x.type===b.type).map(x=>'<a class="board-link" href="#'+esc(x.id)+'" aria-current="'+String(x.id===activeId)+'">'+esc(x.title)+'</a>').join('');
  $('board-title').textContent=b.title;$('sheet-unit').textContent=b.units?unitName():'Matriz e Vila Nova';$('board-scope').textContent=b.units?'Lista específica de '+unitName():'Lista comum às duas unidades';
  $('draft-tools').hidden=!draft;
- const cols=partition(gs);
+ const cleaning=b.type==='faxina';document.body.classList.toggle('cleaning-mode',cleaning);$('clean-controls').hidden=!cleaning;$('print-page').textContent=cleaning?'@page { size: A4 landscape; margin: 8mm; }':'@page { size: A4 portrait; margin: 10mm; }';
+ if(cleaning){renderCleaning(b,gs);}else{const cols=partition(gs);
  $('board-content').innerHTML='<div class="sheet-columns '+(cols.length===1?'single':'')+'">'+cols.map(col=>'<div>'+col.map(g=>'<section class="sheet-group">'+(g.label?'<h3>'+esc(g.label)+'</h3>':'')+'<ul>'+g.items.map(i=>'<li class="sheet-item"><span>'+esc(i.name)+'</span>'+(amount(i)?'<span class="sheet-amount">'+esc(amount(i))+'</span>':'')+'</li>').join('')+'</ul></section>').join('')+'</div>').join('')+'</div>';
+ }
  prefs={board:activeId,unit:$('unit').value};put(prefsKey,prefs);
 }
 function choose(id){if(!boards.some(b=>b.id===id))return;activeId=id;render()}
 $('tabs').addEventListener('click',e=>{const t=e.target.closest('[data-type]');if(!t)return;const b=boards.find(x=>x.type===t.dataset.type);if(b)location.hash=b.id});
 window.addEventListener('hashchange',()=>choose(location.hash.slice(1)));
-$('unit').addEventListener('change',render);$('print').addEventListener('click',()=>window.print());
+$('unit').addEventListener('change',render);$('print').addEventListener('click',()=>{document.body.classList.remove('print-blank');window.print()});
 function workGroups(){return working.units?working.units[$('unit').value]:working.groups}
 function renderEditor(){
  $('editor-scope').textContent=working.units?'Alterando '+unitName()+'.':'Alterando a lista compartilhada entre Matriz e Vila Nova.';
@@ -54,8 +108,8 @@ function renderEditor(){
 $('edit').addEventListener('click',()=>{working=clone(active());$('edit-title').value=working.title;$('edit-error').textContent='';renderEditor();$('edit-dialog').showModal()});
 $('edit-title').addEventListener('input',()=>{if(working)working.title=$('edit-title').value});
 $('edit-groups').addEventListener('input',e=>{const el=e.target,f=el.dataset.field;if(!f)return;const g=workGroups()[Number(el.dataset.gi)];if(f==='group'){g.label=el.value;return}const item=g.items[Number(el.dataset.ii)];if(f==='name')item.name=el.value;else if(f==='amount'){if(Object.hasOwn(item,'portion'))item.portion=el.value;else item.quantity=el.value}});
-$('edit-groups').addEventListener('click',e=>{const button=e.target.closest('[data-act]');if(!button)return;const gs=workGroups(),gi=Number(button.dataset.gi),ii=Number(button.dataset.ii);if(button.dataset.act==='add-item')gs[gi].items.push({name:'',quantity:''});if(button.dataset.act==='remove-item')gs[gi].items.splice(ii,1);if(button.dataset.act==='remove-group')gs.splice(gi,1);renderEditor()});
-$('add-group').addEventListener('click',()=>{workGroups().push({label:'',items:[{name:'',quantity:''}]});renderEditor()});
+$('edit-groups').addEventListener('click',e=>{const button=e.target.closest('[data-act]');if(!button)return;const gs=workGroups(),gi=Number(button.dataset.gi),ii=Number(button.dataset.ii);if(button.dataset.act==='add-item')gs[gi].items.push({name:'',quantity:'',checkId:globalThis.crypto?.randomUUID?.()||'item-'+Date.now()+'-'+Math.random().toString(36).slice(2)});if(button.dataset.act==='remove-item')gs[gi].items.splice(ii,1);if(button.dataset.act==='remove-group')gs.splice(gi,1);renderEditor()});
+$('add-group').addEventListener('click',()=>{workGroups().push({label:'',items:[{name:'',quantity:'',checkId:globalThis.crypto?.randomUUID?.()||'item-'+Date.now()+'-'+Math.random().toString(36).slice(2)}]});renderEditor()});
 $('unit-customization').addEventListener('click',e=>{if(e.target.id!=='customize-unit'||working.units)return;working.units={matriz:clone(working.groups),vila:clone(working.groups)};delete working.groups;renderEditor()});
 function cancelEdit(){working=null;$('edit-dialog').close()}
 $('cancel-edit').addEventListener('click',cancelEdit);$('cancel-edit-bottom').addEventListener('click',cancelEdit);

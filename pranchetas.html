@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="escola-identidade.css?v=pranchetas-20261223">
-<link rel="stylesheet" href="pranchetas.css?v=pranchetas-visuais-20261223">
-<script src="pranchetas-dados.js?v=pranchetas-visuais-20261223" defer></script>
-<script src="pranchetas.js?v=pranchetas-visuais-20261223" defer></script>
+<link rel="stylesheet" href="pranchetas.css?v=faxina-registro-20261223">
+<script src="pranchetas-dados.js?v=faxina-registro-20261223" defer></script>
+<script src="pranchetas.js?v=faxina-registro-20261223" defer></script>
+<style id="print-page"></style>
 </head>
 <body class="boards-page">
 <header class="boards-header">
@@ -29,6 +30,7 @@
     <aside class="boards-sidebar" id="board-list" aria-label="Pranchetas disponíveis"></aside>
     <section class="board-workspace">
       <div class="board-toolbar"><label>Unidade <select id="unit"><option value="matriz">Matriz</option><option value="vila">Vila Nova</option></select></label><span id="board-scope"></span><div id="draft-tools" hidden><button id="publish" class="primary" type="button">Publicar alterações</button><button id="discard" class="secondary" type="button">Descartar rascunho</button></div></div>
+      <div class="cleaning-controls" id="clean-controls" hidden><div class="cleaning-options"><div class="period-choice" role="group" aria-label="Período do registro"><button id="clean-week" type="button" aria-pressed="false">Semanal</button><button id="clean-month" type="button" aria-pressed="true">Mensal</button></div><label id="clean-month-label">Mês<input id="clean-month-input" type="month"></label><label id="clean-week-label" hidden>Semana de<input id="clean-week-input" type="date"></label><button id="clean-print-blank" type="button" class="secondary">Imprimir em branco</button></div><p id="clean-status" role="status">Clique na data em que a faxina foi realizada. Os registros ficam neste navegador.</p></div>
       <article class="board-paper" id="paper" aria-label="Prancheta para impressão">
         <header class="sheet-header"><span>DELÍCIAS DA VOVÓ</span><h2 id="board-title"></h2><p id="sheet-unit"></p></header>
         <div id="board-content"></div>

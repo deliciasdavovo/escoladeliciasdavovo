@@ -338,28 +338,36 @@ window.PranchetasDaCasa = [
           "label": "Exposição e revendas",
           "items": [
             {
-              "name": "Vitrine de doces"
+              "name": "Vitrine de doces",
+              "checkId": "atendentes-matriz-0-0"
             },
             {
-              "name": "Vitrine de sobremesas"
+              "name": "Vitrine de sobremesas",
+              "checkId": "atendentes-matriz-0-1"
             },
             {
-              "name": "Vitrine de salgados 1"
+              "name": "Vitrine de salgados 1",
+              "checkId": "atendentes-matriz-0-2"
             },
             {
-              "name": "Vitrine de salgados 2"
+              "name": "Vitrine de salgados 2",
+              "checkId": "atendentes-matriz-0-3"
             },
             {
-              "name": "Revendas do caixa"
+              "name": "Revendas do caixa",
+              "checkId": "atendentes-matriz-0-4"
             },
             {
-              "name": "Revendas da prateleira ao lado do caixa"
+              "name": "Revendas da prateleira ao lado do caixa",
+              "checkId": "atendentes-matriz-0-5"
             },
             {
-              "name": "Ilha de bolachinhas"
+              "name": "Ilha de bolachinhas",
+              "checkId": "atendentes-matriz-0-6"
             },
             {
-              "name": "Quitanda"
+              "name": "Quitanda",
+              "checkId": "atendentes-matriz-0-7"
             }
           ]
         },
@@ -367,28 +375,36 @@ window.PranchetasDaCasa = [
           "label": "Estações e armazenamento",
           "items": [
             {
-              "name": "Embalagens"
+              "name": "Embalagens",
+              "checkId": "atendentes-matriz-1-0"
             },
             {
-              "name": "Mantimentos embaixo do café"
+              "name": "Mantimentos embaixo do café",
+              "checkId": "atendentes-matriz-1-1"
             },
             {
-              "name": "Geladeira de frios"
+              "name": "Geladeira de frios",
+              "checkId": "atendentes-matriz-1-2"
             },
             {
-              "name": "Geladeira embaixo da vitrine de sobremesas"
+              "name": "Geladeira embaixo da vitrine de sobremesas",
+              "checkId": "atendentes-matriz-1-3"
             },
             {
-              "name": "Geladeira embaixo do café"
+              "name": "Geladeira embaixo do café",
+              "checkId": "atendentes-matriz-1-4"
             },
             {
-              "name": "Freezer embaixo do café"
+              "name": "Freezer embaixo do café",
+              "checkId": "atendentes-matriz-1-5"
             },
             {
-              "name": "Freezer de polpas"
+              "name": "Freezer de polpas",
+              "checkId": "atendentes-matriz-1-6"
             },
             {
-              "name": "Geladeira de bebidas"
+              "name": "Geladeira de bebidas",
+              "checkId": "atendentes-matriz-1-7"
             }
           ]
         },
@@ -396,13 +412,16 @@ window.PranchetasDaCasa = [
           "label": "Estrutura",
           "items": [
             {
-              "name": "Portas de vidro"
+              "name": "Portas de vidro",
+              "checkId": "atendentes-matriz-2-0"
             },
             {
-              "name": "Lustres da varanda"
+              "name": "Lustres da varanda",
+              "checkId": "atendentes-matriz-2-1"
             },
             {
-              "name": "Armário embaixo do buffet de café da manhã"
+              "name": "Armário embaixo do buffet de café da manhã",
+              "checkId": "atendentes-matriz-2-2"
             }
           ]
         }
@@ -412,16 +431,20 @@ window.PranchetasDaCasa = [
           "label": "Exposição e revendas",
           "items": [
             {
-              "name": "Vitrine de doces"
+              "name": "Vitrine de doces",
+              "checkId": "atendentes-vila-0-0"
             },
             {
-              "name": "Vitrine de sobremesas"
+              "name": "Vitrine de sobremesas",
+              "checkId": "atendentes-vila-0-1"
             },
             {
-              "name": "Vitrine de salgados"
+              "name": "Vitrine de salgados",
+              "checkId": "atendentes-vila-0-2"
             },
             {
-              "name": "Bomboniere"
+              "name": "Bomboniere",
+              "checkId": "atendentes-vila-0-3"
             }
           ]
         },
@@ -429,22 +452,28 @@ window.PranchetasDaCasa = [
           "label": "Estações e armazenamento",
           "items": [
             {
-              "name": "Embalagens"
+              "name": "Embalagens",
+              "checkId": "atendentes-vila-1-0"
             },
             {
-              "name": "Mantimentos"
+              "name": "Mantimentos",
+              "checkId": "atendentes-vila-1-1"
             },
             {
-              "name": "Geladeira de frios"
+              "name": "Geladeira de frios",
+              "checkId": "atendentes-vila-1-2"
             },
             {
-              "name": "Geladeira de laranjas"
+              "name": "Geladeira de laranjas",
+              "checkId": "atendentes-vila-1-3"
             },
             {
-              "name": "Freezer de polpas"
+              "name": "Freezer de polpas",
+              "checkId": "atendentes-vila-1-4"
             },
             {
-              "name": "Geladeira de bebidas"
+              "name": "Geladeira de bebidas",
+              "checkId": "atendentes-vila-1-5"
             }
           ]
         },
@@ -452,7 +481,8 @@ window.PranchetasDaCasa = [
           "label": "Estrutura",
           "items": [
             {
-              "name": "Vidros"
+              "name": "Vidros",
+              "checkId": "atendentes-vila-2-0"
             }
           ]
         }
@@ -469,25 +499,32 @@ window.PranchetasDaCasa = [
         "label": "Banheiros e lavabos",
         "items": [
           {
-            "name": "Vasos sanitários"
+            "name": "Vasos sanitários",
+            "checkId": "limpeza-comum-0-0"
           },
           {
-            "name": "Pias e torneiras"
+            "name": "Pias e torneiras",
+            "checkId": "limpeza-comum-0-1"
           },
           {
-            "name": "Espelhos"
+            "name": "Espelhos",
+            "checkId": "limpeza-comum-0-2"
           },
           {
-            "name": "Pisos e revestimentos"
+            "name": "Pisos e revestimentos",
+            "checkId": "limpeza-comum-0-3"
           },
           {
-            "name": "Lixeiras"
+            "name": "Lixeiras",
+            "checkId": "limpeza-comum-0-4"
           },
           {
-            "name": "Portas e maçanetas"
+            "name": "Portas e maçanetas",
+            "checkId": "limpeza-comum-0-5"
           },
           {
-            "name": "Reposição de papel e sabonete"
+            "name": "Reposição de papel e sabonete",
+            "checkId": "limpeza-comum-0-6"
           }
         ]
       },
@@ -495,25 +532,32 @@ window.PranchetasDaCasa = [
         "label": "Salão e varanda",
         "items": [
           {
-            "name": "Pisos"
+            "name": "Pisos",
+            "checkId": "limpeza-comum-1-0"
           },
           {
-            "name": "Rodapés"
+            "name": "Rodapés",
+            "checkId": "limpeza-comum-1-1"
           },
           {
-            "name": "Pés das mesas e cadeiras"
+            "name": "Pés das mesas e cadeiras",
+            "checkId": "limpeza-comum-1-2"
           },
           {
-            "name": "Vidros e esquadrias"
+            "name": "Vidros e esquadrias",
+            "checkId": "limpeza-comum-1-3"
           },
           {
-            "name": "Cantos de difícil acesso"
+            "name": "Cantos de difícil acesso",
+            "checkId": "limpeza-comum-1-4"
           },
           {
-            "name": "Lixeiras"
+            "name": "Lixeiras",
+            "checkId": "limpeza-comum-1-5"
           },
           {
-            "name": "Ponto de recolhimento de louças"
+            "name": "Ponto de recolhimento de louças",
+            "checkId": "limpeza-comum-1-6"
           }
         ]
       },
@@ -521,25 +565,32 @@ window.PranchetasDaCasa = [
         "label": "Áreas comuns e externas",
         "items": [
           {
-            "name": "Entrada da padaria"
+            "name": "Entrada da padaria",
+            "checkId": "limpeza-comum-2-0"
           },
           {
-            "name": "Calçadas"
+            "name": "Calçadas",
+            "checkId": "limpeza-comum-2-1"
           },
           {
-            "name": "Jardim e acessos"
+            "name": "Jardim e acessos",
+            "checkId": "limpeza-comum-2-2"
           },
           {
-            "name": "Corredores"
+            "name": "Corredores",
+            "checkId": "limpeza-comum-2-3"
           },
           {
-            "name": "Área de descarte de lixo"
+            "name": "Área de descarte de lixo",
+            "checkId": "limpeza-comum-2-4"
           },
           {
-            "name": "Paredes laváveis"
+            "name": "Paredes laváveis",
+            "checkId": "limpeza-comum-2-5"
           },
           {
-            "name": "Ralos"
+            "name": "Ralos",
+            "checkId": "limpeza-comum-2-6"
           }
         ]
       },
@@ -547,19 +598,24 @@ window.PranchetasDaCasa = [
         "label": "Área de materiais de limpeza",
         "items": [
           {
-            "name": "Tanque"
+            "name": "Tanque",
+            "checkId": "limpeza-comum-3-0"
           },
           {
-            "name": "Armário de materiais"
+            "name": "Armário de materiais",
+            "checkId": "limpeza-comum-3-1"
           },
           {
-            "name": "Baldes e utensílios"
+            "name": "Baldes e utensílios",
+            "checkId": "limpeza-comum-3-2"
           },
           {
-            "name": "Organização dos produtos"
+            "name": "Organização dos produtos",
+            "checkId": "limpeza-comum-3-3"
           },
           {
-            "name": "Conferência dos itens para reposição"
+            "name": "Conferência dos itens para reposição",
+            "checkId": "limpeza-comum-3-4"
           }
         ]
       }
@@ -575,34 +631,44 @@ window.PranchetasDaCasa = [
         "label": "Padaria e confeitaria",
         "items": [
           {
-            "name": "Bancadas de produção"
+            "name": "Bancadas de produção",
+            "checkId": "producao-comum-0-0"
           },
           {
-            "name": "Batedeiras"
+            "name": "Batedeiras",
+            "checkId": "producao-comum-0-1"
           },
           {
-            "name": "Amassadeiras"
+            "name": "Amassadeiras",
+            "checkId": "producao-comum-0-2"
           },
           {
-            "name": "Fornos"
+            "name": "Fornos",
+            "checkId": "producao-comum-0-3"
           },
           {
-            "name": "Assadeiras e formas"
+            "name": "Assadeiras e formas",
+            "checkId": "producao-comum-0-4"
           },
           {
-            "name": "Carrinhos de produção"
+            "name": "Carrinhos de produção",
+            "checkId": "producao-comum-0-5"
           },
           {
-            "name": "Estantes"
+            "name": "Estantes",
+            "checkId": "producao-comum-0-6"
           },
           {
-            "name": "Balanças"
+            "name": "Balanças",
+            "checkId": "producao-comum-0-7"
           },
           {
-            "name": "Utensílios"
+            "name": "Utensílios",
+            "checkId": "producao-comum-0-8"
           },
           {
-            "name": "Recipientes de ingredientes"
+            "name": "Recipientes de ingredientes",
+            "checkId": "producao-comum-0-9"
           }
         ]
       },
@@ -610,28 +676,36 @@ window.PranchetasDaCasa = [
         "label": "Cozinha",
         "items": [
           {
-            "name": "Fogões"
+            "name": "Fogões",
+            "checkId": "producao-comum-1-0"
           },
           {
-            "name": "Coifas e filtros"
+            "name": "Coifas e filtros",
+            "checkId": "producao-comum-1-1"
           },
           {
-            "name": "Bancadas"
+            "name": "Bancadas",
+            "checkId": "producao-comum-1-2"
           },
           {
-            "name": "Pias"
+            "name": "Pias",
+            "checkId": "producao-comum-1-3"
           },
           {
-            "name": "Prateleiras"
+            "name": "Prateleiras",
+            "checkId": "producao-comum-1-4"
           },
           {
-            "name": "Armários"
+            "name": "Armários",
+            "checkId": "producao-comum-1-5"
           },
           {
-            "name": "Panelas e utensílios"
+            "name": "Panelas e utensílios",
+            "checkId": "producao-comum-1-6"
           },
           {
-            "name": "Equipamentos de preparo"
+            "name": "Equipamentos de preparo",
+            "checkId": "producao-comum-1-7"
           }
         ]
       },
@@ -639,25 +713,32 @@ window.PranchetasDaCasa = [
         "label": "Armazenamento",
         "items": [
           {
-            "name": "Geladeiras"
+            "name": "Geladeiras",
+            "checkId": "producao-comum-2-0"
           },
           {
-            "name": "Freezers"
+            "name": "Freezers",
+            "checkId": "producao-comum-2-1"
           },
           {
-            "name": "Estoque de farinha"
+            "name": "Estoque de farinha",
+            "checkId": "producao-comum-2-2"
           },
           {
-            "name": "Estoque de ingredientes secos"
+            "name": "Estoque de ingredientes secos",
+            "checkId": "producao-comum-2-3"
           },
           {
-            "name": "Recipientes de armazenamento"
+            "name": "Recipientes de armazenamento",
+            "checkId": "producao-comum-2-4"
           },
           {
-            "name": "Prateleiras"
+            "name": "Prateleiras",
+            "checkId": "producao-comum-2-5"
           },
           {
-            "name": "Conferência das identificações e validades"
+            "name": "Conferência das identificações e validades",
+            "checkId": "producao-comum-2-6"
           }
         ]
       },
@@ -665,22 +746,28 @@ window.PranchetasDaCasa = [
         "label": "Estrutura da produção",
         "items": [
           {
-            "name": "Pisos"
+            "name": "Pisos",
+            "checkId": "producao-comum-3-0"
           },
           {
-            "name": "Paredes laváveis"
+            "name": "Paredes laváveis",
+            "checkId": "producao-comum-3-1"
           },
           {
-            "name": "Rodapés"
+            "name": "Rodapés",
+            "checkId": "producao-comum-3-2"
           },
           {
-            "name": "Ralos"
+            "name": "Ralos",
+            "checkId": "producao-comum-3-3"
           },
           {
-            "name": "Lixeiras"
+            "name": "Lixeiras",
+            "checkId": "producao-comum-3-4"
           },
           {
-            "name": "Portas e maçanetas"
+            "name": "Portas e maçanetas",
+            "checkId": "producao-comum-3-5"
           }
         ]
       }
