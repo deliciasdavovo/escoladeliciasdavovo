@@ -126,3 +126,8 @@ body.catalog-view,body.trail-view{position:relative;isolation:isolate;overflow-x
 .cafune-station:focus-visible{outline:3px solid #b88d45;outline-offset:3px}
 @media(max-width:650px){.cafune-route{padding:12px 10px;margin-bottom:16px}.cafune-track{height:126px}.cafune-track:before{top:91px}.cafune-stations{top:76px}.cafune-walker,.cafune-walker .cafune-sprite{width:94px}.cafune-greeting{margin-bottom:16px}.cafune-greeting .cafune-sprite{width:75px}}
 @media(prefers-reduced-motion:reduce){.cafune-walker{transition:none}.cafune-walker.is-walking .cafune-sprite{animation:none}}
+
+/* Entradas da central de pranchetas. */
+.school-bar-links{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#catalog-extras{flex-wrap:wrap}
+@media(max-width:650px){.school-bar-links{gap:5px}.school-bar-links .team-link{min-height:38px}.school-bar{flex-wrap:wrap}}

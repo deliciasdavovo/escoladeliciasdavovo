@@ -44,3 +44,9 @@
  .school-entry{padding:58px 18px 80px;min-height:520px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.school-entry__button{transition:none}}
+
+/* Acesso direto às pranchetas, sem alterar a entrada das trilhas. */
+.school-entry__actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px}
+.school-entry__button{background:#ad6248}.school-entry__button:hover{background:#944d38}
+.school-entry__button--secondary{background:transparent;border:1px solid #28594d;color:#28594d}.school-entry__button--secondary:hover{background:#e1eae4;color:#1c4038}
+@media(max-width:400px){.school-entry__actions{gap:8px}.school-entry__button{padding:12px 20px;font-size:14px}}
