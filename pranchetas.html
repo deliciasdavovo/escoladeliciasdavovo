@@ -8,10 +8,10 @@
 <title>Pranchetas operacionais | Escola da Casa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="escola-identidade.css?v=cabecalho-terracota-20261223">
-<link rel="stylesheet" href="pranchetas.css?v=20261223">
-<script src="pranchetas-dados.js?v=20261223" defer></script>
-<script src="pranchetas.js?v=20261223" defer></script>
+<link rel="stylesheet" href="escola-identidade.css?v=pranchetas-20261223">
+<link rel="stylesheet" href="pranchetas.css?v=pranchetas-visuais-20261223">
+<script src="pranchetas-dados.js?v=pranchetas-visuais-20261223" defer></script>
+<script src="pranchetas.js?v=pranchetas-visuais-20261223" defer></script>
 </head>
 <body class="boards-page">
 <header class="boards-header">
@@ -20,37 +20,46 @@
 </header>
 <main class="boards-main">
   <section class="boards-intro">
-    <div><h1>Pranchetas operacionais</h1><p>Organize a reposição, a limpeza e as rotinas do seu setor.</p></div>
-    <button class="primary" id="print" type="button">Imprimir prancheta</button>
+    <div><h1>Pranchetas operacionais</h1><p>Materiais visuais de referência para imprimir e consultar nos setores.</p></div>
+    <div class="actions"><button class="secondary" id="edit" type="button">Editar prancheta</button><button class="primary" id="print" type="button">Imprimir A4</button></div>
   </section>
+  <p id="notice" role="status" hidden></p>
   <div class="board-tabs" id="tabs" role="group" aria-label="Tipo de prancheta"></div>
   <div class="boards-layout">
     <aside class="boards-sidebar" id="board-list" aria-label="Pranchetas disponíveis"></aside>
-    <section class="board-paper" id="paper" aria-label="Prancheta selecionada">
-      <div class="board-top">
-        <div><span class="print-brand">DELÍCIAS DA VOVÓ · ESCOLA DA CASA</span><h2 id="board-title"></h2><p id="board-desc"></p></div>
-        <div id="progress" class="progress" aria-live="polite"></div>
-      </div>
-      <div class="board-meta">
-        <label>Unidade<select id="unit"><option value="matriz">Matriz</option><option value="vila">Vila Nova</option></select></label>
-        <label>Data<input type="date" id="date" required></label>
-        <label>Turno<select id="shift"><option value="manha">Manhã</option><option value="tarde">Tarde</option><option value="integral">Integral</option></select></label>
-        <label>Responsável<input id="responsible" type="text" autocomplete="off" placeholder="Nome" maxlength="100"></label>
-        <label>Conferido por<input id="reviewer" type="text" autocomplete="off" placeholder="Nome" maxlength="100"></label>
-      </div>
-      <p class="board-note" id="board-note"></p>
-      <div id="board-content"></div>
-      <div class="board-observations"><label for="notes">Pendências e observações</label><textarea id="notes" rows="3" placeholder="Faltas, problemas ou solicitações..."></textarea><div id="print-notes" class="print-notes"></div></div>
-      <div class="board-footer"><p id="saved" role="status">Os registros ficam neste navegador.</p><div class="board-actions"><button id="clear" type="button" class="secondary">Limpar registro do turno</button><button id="print-bottom" type="button" class="primary">Imprimir</button></div></div>
+    <section class="board-workspace">
+      <div class="board-toolbar"><label>Unidade <select id="unit"><option value="matriz">Matriz</option><option value="vila">Vila Nova</option></select></label><span id="board-scope"></span><div id="draft-tools" hidden><button id="publish" class="primary" type="button">Publicar alterações</button><button id="discard" class="secondary" type="button">Descartar rascunho</button></div></div>
+      <article class="board-paper" id="paper" aria-label="Prancheta para impressão">
+        <header class="sheet-header"><span>DELÍCIAS DA VOVÓ</span><h2 id="board-title"></h2><p id="sheet-unit"></p></header>
+        <div id="board-content"></div>
+        <footer class="sheet-footer">ESCOLA DA CASA <span>Paixão em servir!</span></footer>
+      </article>
     </section>
   </div>
   <details class="drive-settings">
     <summary>Materiais no Google Drive</summary>
-    <p>Vincule a pasta ou o documento autorizado da Escola da Casa para acesso neste navegador. O site não altera as permissões do Google Drive nem sincroniza os registros automaticamente.</p>
+    <p>Vincule uma pasta ou documento autorizado para acesso neste navegador. A publicação das pranchetas não altera as permissões do Drive.</p>
     <form id="drive-form"><label for="drive-url">Link do Drive</label><div class="drive-controls"><input id="drive-url" type="url" placeholder="https://drive.google.com/..." autocomplete="off"><button class="primary" type="submit">Vincular</button><button class="secondary" id="remove-drive" type="button">Desvincular</button></div></form>
     <p id="drive-status" role="status"></p><a id="drive-open" target="_blank" rel="noopener noreferrer" hidden>Abrir materiais no Drive ↗</a>
   </details>
-  <noscript>Ative o JavaScript para preencher e imprimir as pranchetas.</noscript>
+  <noscript>Ative o JavaScript para visualizar as pranchetas.</noscript>
 </main>
+<dialog id="edit-dialog"><form id="edit-form">
+  <div class="dialog-heading"><div><h2>Editar prancheta</h2><p id="editor-scope"></p></div><button class="secondary" id="cancel-edit" type="button">Fechar</button></div>
+  <label>Título da prancheta<input id="edit-title" maxlength="100" required></label>
+  <div id="unit-customization"></div>
+  <div id="edit-groups"></div>
+  <button type="button" class="secondary" id="add-group">+ Adicionar grupo</button>
+  <p id="edit-error" role="alert"></p>
+  <div class="dialog-actions"><button class="secondary" id="cancel-edit-bottom" type="button">Cancelar</button><button class="primary" type="submit">Salvar rascunho</button></div>
+</form></dialog>
+<dialog id="publish-dialog"><form id="publish-form">
+  <h2>Publicar alterações</h2>
+  <p>As alterações serão enviadas à branch <strong>main</strong> do repositório público da Escola da Casa. Depois da atualização do GitHub Pages, todos verão a nova versão.</p>
+  <label>Token do GitHub<input type="password" id="github-token" autocomplete="off" required></label>
+  <p class="muted">Use um token restrito ao repositório <strong>escoladeliciasdavovo</strong> com permissão Contents de leitura e escrita. O token não é armazenado. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Criar token ↗</a></p>
+  <div class="dialog-actions"><button class="secondary" id="cancel-publish" type="button">Cancelar</button><button class="primary" id="confirm-publish" type="submit">Publicar</button></div>
+  <p role="status" id="publish-status"></p>
+</form></dialog>
 </body>
 </html>
