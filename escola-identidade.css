@@ -1,7 +1,7 @@
 /* Escola da Casa · identidade visual da Delícias da Vovó */
 :root {
  --escola-font:"Proxima Nova","proxima-nova","DM Sans",Arial,sans-serif;
- --escola-creme:#f4f1e7; --escola-card:#faf8f2; --escola-verde:#28594d; --escola-cabecalho:#ad6248;
+ --escola-creme:#f4f1e7; --escola-card:#faf8f2; --escola-verde:#28594d; --escola-cabecalho:#1c4038;
  --escola-verde-escuro:#1c4038; --escola-oliva:#28594d; --escola-tinta:#20382f;
  --escola-muted:#586b62; --escola-linha:#dedfd2; --escola-sage:#e1eae4;
 }
@@ -25,7 +25,7 @@ body.presentation-page,body.admin-page{
 .presentation-header small,.school-bar small{color:#fff;letter-spacing:.095em}
 .presentation-header strong,.school-bar strong{font-family:var(--escola-font);font-size:clamp(17px,2.6vw,24px);font-weight:700;letter-spacing:-.025em}
 .presentation-header .actions{justify-content:flex-end;gap:12px}
-.presentation-header a{font-size:14px;text-decoration:none;font-weight:700}
+.presentation-header a{font-size:15px;text-decoration:none;font-weight:700}
 .presentation-header a:hover{text-decoration:underline;text-underline-offset:4px}
 .presentation-header #back-school{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #ffffff65;border-radius:100px}
 .presentation-header #back-school:hover{background:#ffffff1a;text-decoration:none}
@@ -45,8 +45,8 @@ body.presentation-page,body.admin-page{
 .formation-card:active{transform:translateY(1px)}
 .formation-card:focus-visible{outline:3px solid #fff;outline-offset:4px}
 .formation-card-text{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:12px;align-self:stretch}
-.formation-card-text strong{font-size:clamp(18px,1.85vw,25px);font-weight:700;line-height:1.16;letter-spacing:-.025em;overflow-wrap:break-word}
-.formation-card-text span{font-size:13px;line-height:1.3;color:#52675d;font-weight:500}
+.formation-card-text strong{font-size:clamp(19px,1.95vw,26px);font-weight:700;line-height:1.16;letter-spacing:-.025em;overflow-wrap:break-word}
+.formation-card-text span{font-size:14px;line-height:1.3;color:#52675d;font-weight:500}
 .formation-arrow{font-size:29px;line-height:1;color:var(--escola-verde-escuro);flex:none;align-self:flex-end}
 .lesson-card{min-height:143px}
 .formation-card.pending{background:#e2e4d8;box-shadow:none;border:1px solid #f4f1e775;cursor:default}
@@ -82,13 +82,13 @@ body.library-page .study details[open] summary{background:var(--escola-sage)}
 @media(max-width:650px){
  .presentation-header{padding:14px 16px;min-height:60px}
  .presentation-header .actions{gap:8px;justify-content:flex-start}
- .presentation-header a{font-size:12px}
+ .presentation-header a{font-size:13px}
  #catalog-extras{gap:12px}
  .catalog-view .presentation-main,.trail-view .presentation-main{padding:0 15px 32px}
  .formation-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .formation-card{min-height:132px;padding:14px;border-radius:15px;gap:5px}
  .formation-card-text strong{font-size:17px}
- .formation-card-text span{font-size:11.5px}
+ .formation-card-text span{font-size:13px}
  .formation-arrow{font-size:24px}
  .lesson-view .presentation-main .training-tabs{justify-content:flex-start}
  .lesson-view .training-tabs button{padding:10px 13px}
@@ -131,3 +131,10 @@ body.catalog-view,body.trail-view{position:relative;isolation:isolate;overflow-x
 .school-bar-links{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 #catalog-extras{flex-wrap:wrap}
 @media(max-width:650px){.school-bar-links{gap:5px}.school-bar-links .team-link{min-height:38px}.school-bar{flex-wrap:wrap}}
+
+/* Leitura dos materiais: mais contraste e tamanho, sem alterar o conteúdo. */
+.rich-doc-content{font-size:1.12rem;line-height:1.8}
+body.school-home.legacy-view .top{background:var(--escola-cabecalho);color:#fff}
+body.school-home.legacy-view .top .brand,body.school-home.legacy-view .top .small-tag,body.school-home.legacy-view .top .icon-button{color:#fff}
+body.school-home.legacy-view .pdf-page-frame,body.school-home.legacy-view .pdf-pager,body.school-home.legacy-view .pdf-completion,body.school-home.legacy-view .pdf-help{max-width:560px}
+@media(max-width:700px){.rich-doc-content{font-size:1.08rem;line-height:1.7}}
