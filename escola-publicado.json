@@ -1,1 +1,52 @@
-{"aulas":{},"estudos":{}}
+{
+  "aulas": {
+    "welcome-0": {
+      "documentHtml": "<h2>Cuidado: pão quentinho saindo!</h2><p>Bem-vindo à casa onde todo mundo trabalha entregando coisa boa.</p><p><em>Trilha 01 · Boas-vindas e nossa história — Paixão em fazer &amp; servir</em></p><h2>Aqui, todo mundo entrega coisa boa</h2><p>Você vai ver gente tirando pão do forno, passando café, montando encomenda e arrumando a vitrine.</p><p>Não é correria por correria. É cada um cuidando da sua parte pra coisa sair boa do outro lado.</p><p>É esse o espírito da casa: ninguém entrega sozinho, e ninguém fica parado vendo o outro se virar.</p><h2>Uma padaria com nome de vó não pode ser fria</h2><p>A Delícias da Vovó é a padaria da família em Itu — feita pra parecer casa de vó: cheiro de pão saindo do forno e gente conhecida pelo nome.</p><p>Nossa história cresceu do jeito que casa cresce: um cliente de cada vez, uma entrega bem-feita de cada vez.</p><ul><li><strong>Onde estamos:</strong> Rua Padre Bartolomeu Tadei, 412 · Itu/SP</li><li><strong>Horário da casa:</strong> seg a sex, 6h–20h · sáb, 6h–19h30</li><li><strong>Encomendas:</strong> WhatsApp (11) 98892-1216</li></ul><h2>“Paixão em fazer &amp; servir” não é frase de parede</h2><p>É o combinado da casa. Na prática, é simples:</p><ul><li><strong>Fazer com capricho</strong> — o pão, o café e a vitrine saem do seu posto do jeito que você serviria na sua casa.</li><li><strong>Servir com acolhimento</strong> — quem entra é recebido pelo olhar. Cliente indeciso, a gente ajuda a escolher, sem pressionar.</li><li><strong>Cuidar da casa</strong> — estação limpa, utensílio no lugar e reposição feita antes de acabar.</li></ul><p>Se bateu a dúvida entre “tá bom assim” e “dá pra deixar melhor”, você já sabe a resposta.</p><h2>Mini-check</h2><p><strong>1. O que uma padaria com nome de vó precisa parecer?</strong><br>a) Uma loja fria e rápida<br>b) Casa de vó: cheiro de pão e gente conhecida pelo nome ✓<br>c) Um lugar onde ninguém conversa</p><p><strong>2. “Paixão em fazer &amp; servir” na prática é…</strong><br>a) Só a frase da parede<br>b) Fazer com capricho, servir com acolhimento e cuidar da casa ✓<br>c) Trabalhar correndo o tempo todo</p><p><strong>3. Cliente indeciso na vitrine. E aí?</strong><br>a) Pressiona pra escolher logo<br>b) Ignora até ele decidir sozinho<br>c) Ajuda a escolher, sem pressionar ✓</p><p><strong>Pronto. Agora sim: bem-vindo à casa.</strong></p>",
+      "slides": [
+        {
+          "id": "welcome-0-capa",
+          "title": "Cuidado: pão quentinho saindo!",
+          "body": "Bem-vindo à casa onde todo mundo trabalha entregando coisa boa.\n\nTrilha 01 · Boas-vindas e nossa história\nPaixão em fazer & servir",
+          "image": ""
+        },
+        {
+          "id": "welcome-0-todo-mundo",
+          "title": "Aqui, todo mundo entrega coisa boa",
+          "body": "Gente tirando pão do forno, passando café, montando encomenda e arrumando a vitrine.\n\nNão é correria por correria. É cada um cuidando da sua parte pra coisa sair boa do outro lado.\n\nNinguém entrega sozinho, e ninguém fica parado vendo o outro se virar.",
+          "image": ""
+        },
+        {
+          "id": "welcome-0-nome-de-vo",
+          "title": "Uma padaria com nome de vó não pode ser fria",
+          "body": "A Delícias da Vovó é a padaria da família em Itu — feita pra parecer casa de vó: cheiro de pão saindo do forno e gente conhecida pelo nome.\n\nNossa história cresceu do jeito que casa cresce: um cliente de cada vez, uma entrega bem-feita de cada vez.\n\nRua Padre Bartolomeu Tadei, 412 · Itu/SP\nSeg a sex, 6h–20h · Sáb, 6h–19h30\nEncomendas: WhatsApp (11) 98892-1216",
+          "image": ""
+        },
+        {
+          "id": "welcome-0-paixao",
+          "title": "“Paixão em fazer & servir” não é frase de parede",
+          "body": "Fazer com capricho — do jeito que você serviria na sua casa.\n\nServir com acolhimento — quem entra é recebido pelo olhar; cliente indeciso, a gente ajuda a escolher, sem pressionar.\n\nCuidar da casa — estação limpa, utensílio no lugar e reposição feita antes de acabar.\n\nEntre “tá bom assim” e “dá pra deixar melhor”, você já sabe a resposta.",
+          "image": ""
+        },
+        {
+          "id": "welcome-0-mini-check",
+          "title": "Mini-check",
+          "body": "1. Uma padaria com nome de vó precisa parecer casa de vó: cheiro de pão e gente conhecida pelo nome.\n\n2. “Paixão em fazer & servir” é fazer com capricho, servir com acolhimento e cuidar da casa.\n\n3. Cliente indeciso, a gente ajuda a escolher, sem pressionar.\n\nPronto. Agora sim: bem-vindo à casa.",
+          "image": ""
+        }
+      ],
+      "simulations": [
+        {
+          "id": "welcome-0-conta-a-casa",
+          "title": "Conta a casa com suas palavras",
+          "situation": "Um cliente pergunta o que a Delícias da Vovó tem de diferente.",
+          "decision": "Como você explica a casa sem decorar frase pronta?",
+          "action": "Conte, com suas palavras, o que significa uma padaria com nome de vó e como “Paixão em fazer & servir” aparece no seu posto.",
+          "observation": "A explicação soa como casa de vó — acolhimento e capricho — e não como frase de parede."
+        }
+      ],
+      "video": "",
+      "pdf": "materiais/boas-vindas-entender.pdf"
+    }
+  },
+  "estudos": {}
+}
