@@ -50,3 +50,6 @@
 .school-entry__button{background:#ad6248}.school-entry__button:hover{background:#944d38}
 .school-entry__button--secondary{background:transparent;border:1px solid #28594d;color:#28594d}.school-entry__button--secondary:hover{background:#e1eae4;color:#1c4038}
 @media(max-width:400px){.school-entry__actions{gap:8px}.school-entry__button{padding:12px 20px;font-size:14px}}
+
+/* Entrada direta para aulas e Notion. */
+.school-entry__button:not(.school-entry__button--secondary){background:#28594d}.school-entry__button:not(.school-entry__button--secondary):hover{background:#1c4038}
