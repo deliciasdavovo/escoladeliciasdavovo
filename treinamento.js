@@ -6,6 +6,48 @@ let originTrail=params.get('trilha')||'';
 const trainingLink=(key,trail)=>'treinamento.html?'+(trail?'trilha='+encodeURIComponent(trail)+'&':'')+'lesson='+encodeURIComponent(key);
 const trailLink=id=>'treinamento.html?trilha='+encodeURIComponent(id);
 let record,data,tab='Conteúdo',current=0;
+
+const NOTION_HOME='https://app.notion.com/p/407e7e924f8080368acade0b34690dc8';
+const NOTION_INDEX='https://app.notion.com/p/444e7e924f8081b79accfc76361f293f';
+const notionFor=()=>NOTION_INDEX;
+function lastOpened(){try{return JSON.parse(localStorage.getItem('escola:ultimo-acesso')||'null')}catch{return null}}
+function rememberOpened(r){try{localStorage.setItem('escola:ultimo-acesso',JSON.stringify({key:r.key,trail:originTrail,title:r.title}))}catch{}}
+function normalizeSearch(v){return String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function notionAnchor(k,label='Abrir no Notion'){return '<a class="notion-link" href="'+T.esc(notionFor(k))+'" target="_blank" rel="noopener noreferrer">'+T.esc(label)+' <span aria-hidden="true">↗</span></a>'}
+function lessonRow(l,g,index,published){
+ const ready=availableLesson(l,published),id=T.esc(l.key);
+ return '<li class="access-lesson"><span class="lesson-number">'+String(index+1).padStart(2,'0')+'</span><div class="lesson-info">'+(ready?'<a class="lesson-title" href="'+trainingLink(l.key,g.id)+'">'+T.esc(l.title)+'</a>':'<span class="lesson-title">'+T.esc(l.title)+'</span><span class="lesson-state">Em desenvolvimento</span>')+'</div><div class="lesson-actions">'+(ready?'<a class="read-link" href="'+trainingLink(l.key,g.id)+'">Ler aula <span aria-hidden="true">›</span></a>':'')+'</div></li>';
+}
+function showAccessCatalog(groups,published,selectedId){
+ document.body.classList.add(selectedId?'trail-view':'catalog-view','access-catalog');
+ document.body.classList.remove('lesson-view');
+ $('present-title').textContent='Escola da Casa'; $('present-tabs').hidden=true; $('present-controls').innerHTML=''; $('fullscreen').hidden=true; $('catalog-extras').hidden=false;
+ $('back-school').href=selectedId?'treinamento.html':'index.html'; $('back-school').textContent=selectedId?'‹ Todas as trilhas':'‹ Início';
+ const stage=$('present-stage'),sel=groups.find(g=>g.id===selectedId);
+ if(selectedId&&!sel){stage.innerHTML='<div class="access-empty"><h1>Trilha não encontrada</h1><a href="treinamento.html">Ver todas as trilhas</a></div>';return}
+ const selection=sel?[sel]:groups;
+ const total=selection.reduce((s,g)=>s+g.lessons.filter(l=>availableLesson(l,published)).length,0);
+ const last=lastOpened(),lastGroup=last&&groups.find(g=>g.lessons.some(l=>l.key===last.key&&availableLesson(l,published)));
+ document.title=(sel?sel.title:'Treinamentos')+' · Escola da Casa';
+ stage.innerHTML='<section class="access-hero"><div><p class="access-kicker">Delícias da Vovó · Escola da Casa</p><h1>'+T.esc(sel?sel.title:'O que vamos aprender hoje?')+'</h1><p>'+T.esc(sel?sel.goal||'Escolha uma aula para ler o conteúdo.':'Encontre uma aula, consulte os materiais e pratique o jeito da nossa casa.')+'</p><div class="hero-actions">'+(lastGroup?'<a class="access-primary" href="'+trainingLink(last.key,lastGroup.id)+'">Retomar última aula: '+T.esc(last.title)+'</a>':'')+'<a class="access-secondary" href="'+NOTION_HOME+'" target="_blank" rel="noopener noreferrer">Biblioteca no Notion ↗</a></div></div><div class="access-mascot" aria-hidden="true"><span class="cafune-sprite"></span></div></section><div class="access-search"><div class="access-field"><label for="lesson-search">Buscar treinamento</label><input id="lesson-search" type="search" placeholder="Ex.: acolhimento, vitrine, comandas…" autocomplete="off"></div>'+(!sel?'<div class="access-field"><label for="lesson-filter">Trilha</label><select id="lesson-filter"><option value="">Todas as trilhas</option>'+groups.map(g=>'<option value="'+T.esc(g.id)+'">'+T.esc(g.title)+'</option>').join('')+'</select></div>':'')+'</div><div class="access-section-head"><h2>'+(sel?'Aulas da trilha':'Trilhas de aprendizagem')+'</h2><p id="lesson-result" role="status">'+total+' aulas disponíveis</p></div><div id="access-results"></div><aside class="access-support"><div><h2>Materiais de apoio</h2><p>Estudos, fichas e checklists para consultar quando precisar.</p></div><div><a href="biblioteca.html">Biblioteca</a><a href="pranchetas.html">Pranchetas</a><a href="painel.html">Painel da gestora</a></div></aside><p class="access-note">Aulas em desenvolvimento não são orientações validadas. A versão do portal e a do Notion podem diferir; editar no Notion não publica automaticamente no site.</p>';
+ const search=$('lesson-search'),filter=$('lesson-filter'),results=$('access-results');
+ function refresh(){
+  const q=normalizeSearch(search.value),chosen=filter?.value||'';
+  let count=0,html='';
+  selection.filter(g=>!chosen||chosen===g.id).forEach((g)=>{
+   const list=g.lessons.map((l,i)=>({l,i})).filter(({l})=>!q||normalizeSearch([l.title,g.title,l.key,l.text,l.principle].join(' ')).includes(q));
+   if(!list.length)return;
+   count+=list.length;
+   const ready=list.filter(({l})=>availableLesson(l,published)).length,open=!!q||!!chosen||!!sel||g===selection[0];
+   html+='<details class="access-group" '+(open?'open':'')+'><summary><div class="group-main"><span class="group-icon" aria-hidden="true">▦</span><div><strong>'+T.esc(g.title)+'</strong><span>'+ready+' de '+list.length+' aulas disponíveis</span></div></div><span class="group-toggle" aria-hidden="true">⌄</span></summary><ol class="access-lessons">'+list.map(({l,i})=>lessonRow(l,g,i,published)).join('')+'</ol></details>';
+  });
+  results.innerHTML=html||'<div class="access-empty"><strong>Nenhum treinamento encontrado.</strong><p>Tente outro termo ou escolha uma trilha diferente.</p><button id="clear-lesson-search">Limpar filtros</button></div>';
+  $('lesson-result').textContent=q||chosen?count+' '+(count===1?'resultado':'resultados'):total+' aulas disponíveis';
+  $('clear-lesson-search')?.addEventListener('click',()=>{search.value='';if(filter)filter.value='';refresh();search.focus()});
+ }
+ search.addEventListener('input',refresh);filter?.addEventListener('change',refresh);refresh();
+}
+
 function safe(value){return T.safeUrl(value,preview);}
 function display(){
   $('present-title').textContent=record.title;
@@ -16,6 +58,7 @@ function display(){
   if(!preview){$('back-school').href=originTrail?trailLink(originTrail):'treinamento.html';$('back-school').textContent=originTrail?'‹ Voltar à trilha':'‹ Voltar às trilhas';}
   $('fullscreen').hidden=false;
   $('catalog-extras').hidden=true;
+  const notion=$('lesson-notion');if(notion){notion.hidden=preview;notion.href=notionFor(record.key);notion.textContent='Biblioteca no Notion ↗';}
   const tabs=['Conteúdo','Slides','Simulações','Vídeo'];
   $('present-tabs').innerHTML=tabs.map(t=>'<button data-tab="'+t+'" aria-pressed="'+(tab===t)+'">'+t+'</button>').join('');
   const stage=$('present-stage'), controls=$('present-controls');
@@ -122,7 +165,7 @@ function showTrainingCatalog(groups,published,selectedId){
     }).join('')+'</div>';
   }
 }
-function start(r,d){record=r;data=d;display();}
+function start(r,d){record=r;data=d;if(!preview)rememberOpened(r);display();}
 $('present-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;display();window.scrollTo(0,0);}});
 $('present-controls').addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b)return;current=Math.max(0,Math.min(data.slides.length-1,current+Number(b.dataset.move)));display();});
 document.addEventListener('keydown',e=>{if(tab!=='Slides'||!data||/INPUT|TEXTAREA|VIDEO/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();current=Math.max(0,Math.min(data.slides.length-1,current+(e.key==='ArrowRight'?1:-1)));display();}});
@@ -135,7 +178,7 @@ else {
   iframe.src='index.html?v=trilhas-20261214';document.body.append(iframe);
   Promise.all([catalogPromise,escolaEditorial.read,fetch('escola-trilhas.json').then(r=>r.json())]).then(([lessons,published,trails])=>{
     const registry=T.registry(lessons,trails),groups=T.groups(registry,trails);
-    if(!key){showTrainingCatalog(groups,published,originTrail);iframe.remove();return;}
+    if(!key){showAccessCatalog(groups,published,originTrail);iframe.remove();return;}
     const r=registry.find(l=>l.key===key);
     if(!r||!availableLesson(r,published))throw Error('Treinamento ainda não disponível.');
     if(!groups.some(g=>g.id===originTrail&&g.lessons.some(l=>l.key===key)))originTrail=groups.find(g=>g.lessons.some(l=>l.key===key))?.id||'';
