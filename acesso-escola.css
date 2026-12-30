@@ -1,0 +1,78 @@
+
+/* Escola da Casa: acesso à biblioteca e leitura em telas pequenas. */
+[hidden]{display:none!important}
+body.access-catalog{background:#f4f1e7;color:#20382f}
+body.access-catalog .presentation-header{border-bottom:0}
+body.access-catalog .presentation-main{max-width:1080px;padding:26px clamp(16px,4vw,50px) 50px}
+body.access-catalog .presentation-main, .lesson-view .presentation-main{font-family:var(--escola-font)}
+.access-hero{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:clamp(22px,4vw,44px);border-radius:22px;background:#1c4038;color:#fff9ed;margin:0 0 28px;box-shadow:0 10px 32px #1c403812}
+.access-kicker{font-size:13px;font-weight:700;letter-spacing:.04em;margin:0 0 10px;color:#dce6de}
+.access-hero h1{font-size:clamp(30px,5vw,51px);line-height:1.07;letter-spacing:-.035em;margin:0 0 14px;color:#fff9ed;font-weight:800}
+.access-hero p:not(.access-kicker){max-width:58ch;font-size:17px;line-height:1.55;margin:0;color:#e9efe7}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.hero-actions a{display:inline-flex;align-items:center;min-height:46px;padding:11px 16px;text-decoration:none;border-radius:9px;font-size:15px;font-weight:700;line-height:1.3}
+.access-primary{background:#fff8e9;color:#1c4038}
+.access-secondary{border:1px solid #ffffff77;color:#fff9ed}
+.access-mascot{flex:0 0 134px;border-radius:50%;background:#ebeee5;padding:13px;display:grid;place-items:center}
+.access-mascot .cafune-sprite{width:108px}
+.access-search{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:14px;align-items:end;padding:0;margin-bottom:23px}
+.access-search:has(.access-field:only-child){grid-template-columns:1fr}
+.access-field{min-width:0;display:flex;flex-direction:column;gap:7px}
+.access-field label{font-size:14px;font-weight:700;color:#26483e}
+.access-field input,.access-field select{box-sizing:border-box;min-width:0;width:100%;height:50px;border:1px solid #a8b8ab;border-radius:10px;background:#fffefa;color:#20382f;padding:12px;font:inherit;font-size:16px}
+.access-field input:focus,.access-field select:focus,.access-catalog a:focus-visible,.access-catalog summary:focus-visible{outline:3px solid #91aa95;outline-offset:3px}
+.access-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.access-section-head h2,.access-support h2{font-size:clamp(21px,3vw,27px);font-weight:750;color:#20382f;letter-spacing:-.02em;margin:0}
+.access-section-head p{font-size:14px;color:#546b60;font-weight:600;margin:0}
+.access-group{border:1px solid #d4ddd1;background:#fffefa;border-radius:12px;margin:0 0 12px;overflow:hidden}
+.access-group summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:76px;padding:14px 20px;cursor:pointer;gap:15px}
+.access-group summary::-webkit-details-marker{display:none}
+.access-group[open] summary{background:#e6eee7;border-bottom:1px solid #d5e0d6}
+.group-main{display:flex;gap:13px;align-items:center;min-width:0}
+.group-icon{width:42px;height:42px;flex:none;background:#d5e6da;border-radius:8px;color:#28594d;display:grid;place-items:center;font-size:28px}
+.group-main strong{display:block;font-size:18px;line-height:1.3;color:#1c4038}
+.group-main div>span{display:block;font-size:13px;color:#52675d;margin-top:4px}
+.group-toggle{font-size:25px;color:#28594d;font-weight:700;transition:transform .16s;flex:none}
+.access-group[open] .group-toggle{transform:rotate(180deg)}
+.access-lessons{padding:0;margin:0;list-style:none}
+.access-lesson{display:flex;align-items:center;gap:12px;min-height:78px;padding:13px 20px;border-bottom:1px solid #e6e8df}
+.access-lesson:last-child{border-bottom:0}
+.lesson-number{background:#f0f0e7;border-radius:8px;color:#38594a;font-size:14px;font-weight:700;min-width:36px;align-self:center;padding:9px 7px;text-align:center}
+.lesson-info{min-width:0;flex:1}
+.lesson-title{display:block;font-size:16px;font-weight:700;color:#20382f;line-height:1.4;text-decoration:none}
+a.lesson-title:hover{text-decoration:underline}
+.lesson-state{display:block;font-size:13px;color:#687267;margin-top:4px}
+.lesson-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.read-link,.notion-link{display:inline-flex;align-items:center;gap:5px;min-height:42px;border-radius:8px;padding:9px 12px;font-weight:700;font-size:13px;text-decoration:none}
+.read-link{color:#fff;background:#28594d}
+.notion-link{border:1px solid #cad4ca;color:#28594d;background:#fffefa}
+.read-link:hover{background:#163b30}
+.notion-link:hover{background:#e7eee7}
+.access-support{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding:22px 20px;margin-top:32px;border:1px solid #d4ddd1;border-radius:13px;background:#e3ebe4}
+.access-support p{margin:7px 0 0;color:#52675d;font-size:15px;line-height:1.5}
+.access-support>div:last-child{display:flex;flex-wrap:wrap;gap:9px}
+.access-support a,.access-empty button{min-height:44px;display:inline-flex;align-items:center;font:inherit;font-size:14px;font-weight:700;border:1px solid #aabaae;color:#1c4038;background:#fffefa;padding:10px 13px;border-radius:8px;text-decoration:none}
+.access-note{font-size:13px;line-height:1.5;color:#56685d;margin:18px 0 0}
+.access-empty{background:#fffefa;padding:26px;border-radius:14px;color:#20382f;line-height:1.6}
+.access-empty h1{font-size:26px}
+#lesson-notion{display:inline-flex;min-height:40px;align-items:center;padding:8px 13px;border:1px solid #ffffff65;border-radius:8px}
+@media(max-width:650px){
+ body.access-catalog .presentation-main{padding:17px 14px 32px}
+ .access-hero{padding:22px 17px;gap:4px;margin-bottom:20px;border-radius:16px}
+ .access-hero h1{font-size:30px}
+ .access-hero p:not(.access-kicker){font-size:15px}
+ .access-mascot{flex:0 0 65px;padding:4px;align-self:flex-start;margin-top:4px}
+ .access-mascot .cafune-sprite{width:57px}
+ .hero-actions{flex-direction:column;align-items:stretch;margin-top:16px}
+ .hero-actions a{font-size:14px}
+ .access-search{grid-template-columns:1fr;gap:10px}
+ .access-section-head{align-items:flex-start;flex-wrap:wrap}
+ .access-group summary{padding:13px 12px;min-height:70px}
+ .group-main{gap:10px}.group-icon{width:37px;height:37px}.group-main strong{font-size:17px}
+ .access-lesson{display:grid;grid-template-columns:34px minmax(0,1fr);gap:9px;padding:12px}
+ .lesson-actions{grid-column:2;justify-content:flex-start;flex-wrap:wrap;gap:6px}
+ .lesson-number{padding:8px 4px;min-width:32px}
+ .read-link,.notion-link{font-size:13px;min-height:42px;padding:9px 10px}
+ .access-support{padding:18px 13px}
+ #lesson-notion{font-size:13px}
+}
